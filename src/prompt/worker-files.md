@@ -1,0 +1,1 @@
+The plan document directory shared by all sessions of this project; the main agent can read it directly. Put only plan documents here: when the task brief gives a file name, write the file here under that name. Keep progress logs, research notes, temporary scripts, and logs elsewhere, wherever you choose. When you mention a file here, give its full absolute path.

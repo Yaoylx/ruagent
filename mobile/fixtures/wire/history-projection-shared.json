@@ -1,0 +1,9695 @@
+{
+  "cases": [
+    {
+      "length": 0,
+      "name": "len-0",
+      "pages": [
+        {
+          "hasMoreBefore": false,
+          "legacyFormat": false,
+          "rows": []
+        }
+      ]
+    },
+    {
+      "length": 1,
+      "name": "len-1",
+      "pages": [
+        {
+          "firstMessageId": 1,
+          "hasMoreBefore": false,
+          "lastMessageId": 1,
+          "legacyFormat": false,
+          "rows": [
+            {
+              "kind": "user",
+              "messageId": 1,
+              "text": "用户消息1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 99,
+      "name": "len-99",
+      "pages": [
+        {
+          "firstMessageId": 1,
+          "hasMoreBefore": false,
+          "lastMessageId": 99,
+          "legacyFormat": false,
+          "rows": [
+            {
+              "kind": "user",
+              "messageId": 1,
+              "text": "用户消息1"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 2,
+              "text": "助手回复2"
+            },
+            {
+              "kind": "user",
+              "messageId": 3,
+              "text": "用户消息3"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 4,
+              "text": "助手回复4"
+            },
+            {
+              "kind": "user",
+              "messageId": 5,
+              "text": "同文不同ID的相同文本"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 6,
+              "text": "助手回复6"
+            },
+            {
+              "kind": "user",
+              "messageId": 7,
+              "text": "用户消息7"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 8,
+              "text": "助手回复8"
+            },
+            {
+              "kind": "user",
+              "messageId": 9,
+              "text": "用户消息9"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 10,
+              "text": "助手回复10"
+            },
+            {
+              "kind": "user",
+              "messageId": 11,
+              "text": "用户消息11"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 12,
+              "text": "助手回复12"
+            },
+            {
+              "kind": "user",
+              "messageId": 13,
+              "text": "用户消息13"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 14,
+              "text": "助手回复14"
+            },
+            {
+              "kind": "user",
+              "messageId": 15,
+              "text": "用户消息15"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 16,
+              "text": "助手回复16"
+            },
+            {
+              "kind": "user",
+              "messageId": 17,
+              "text": "用户消息17"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 18,
+              "text": "助手回复18"
+            },
+            {
+              "kind": "user",
+              "messageId": 19,
+              "text": "用户消息19"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 20,
+              "text": "助手回复20"
+            },
+            {
+              "kind": "user",
+              "messageId": 21,
+              "text": "用户消息21"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 22,
+              "text": "助手回复22"
+            },
+            {
+              "kind": "user",
+              "messageId": 23,
+              "text": "用户消息23"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 24,
+              "text": "助手回复24"
+            },
+            {
+              "kind": "user",
+              "messageId": 25,
+              "text": "用户消息25"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 26,
+              "text": "助手回复26"
+            },
+            {
+              "kind": "user",
+              "messageId": 27,
+              "text": "用户消息27"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 28,
+              "text": "助手回复28"
+            },
+            {
+              "kind": "user",
+              "messageId": 29,
+              "text": "用户消息29"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 30,
+              "text": "助手回复30"
+            },
+            {
+              "kind": "user",
+              "messageId": 31,
+              "text": "用户消息31"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 32,
+              "text": "助手回复32"
+            },
+            {
+              "kind": "user",
+              "messageId": 33,
+              "text": "用户消息33"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 34,
+              "text": "助手回复34"
+            },
+            {
+              "kind": "user",
+              "messageId": 35,
+              "text": "用户消息35"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 36,
+              "text": "助手回复36"
+            },
+            {
+              "kind": "user",
+              "messageId": 37,
+              "text": "用户消息37"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 38,
+              "text": "助手回复38"
+            },
+            {
+              "kind": "user",
+              "messageId": 39,
+              "text": "用户消息39"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 40,
+              "text": "助手回复40"
+            },
+            {
+              "kind": "user",
+              "messageId": 41,
+              "text": "用户消息41"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 42,
+              "text": "助手回复42"
+            },
+            {
+              "kind": "user",
+              "messageId": 43,
+              "text": "用户消息43"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 44,
+              "text": "助手回复44"
+            },
+            {
+              "kind": "user",
+              "messageId": 45,
+              "text": "用户消息45"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 46,
+              "text": "助手回复46"
+            },
+            {
+              "kind": "user",
+              "messageId": 47,
+              "text": "用户消息47"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 48,
+              "text": "助手回复48"
+            },
+            {
+              "kind": "user",
+              "messageId": 49,
+              "text": "用户消息49"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 50,
+              "text": "助手回复50"
+            },
+            {
+              "kind": "user",
+              "messageId": 51,
+              "text": "用户消息51"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 52,
+              "text": "助手回复52"
+            },
+            {
+              "kind": "user",
+              "messageId": 53,
+              "text": "用户消息53"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 54,
+              "text": "助手回复54"
+            },
+            {
+              "kind": "user",
+              "messageId": 55,
+              "text": "用户消息55"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 56,
+              "text": "助手回复56"
+            },
+            {
+              "kind": "user",
+              "messageId": 57,
+              "text": "用户消息57"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 58,
+              "text": "助手回复58"
+            },
+            {
+              "kind": "user",
+              "messageId": 59,
+              "text": "用户消息59"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 60,
+              "text": "助手回复60"
+            },
+            {
+              "kind": "user",
+              "messageId": 61,
+              "text": "用户消息61"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 62,
+              "text": "助手回复62"
+            },
+            {
+              "kind": "user",
+              "messageId": 63,
+              "text": "用户消息63"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 64,
+              "text": "助手回复64"
+            },
+            {
+              "kind": "user",
+              "messageId": 65,
+              "text": "用户消息65"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 66,
+              "text": "助手回复66"
+            },
+            {
+              "kind": "user",
+              "messageId": 67,
+              "text": "用户消息67"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 68,
+              "text": "助手回复68"
+            },
+            {
+              "kind": "user",
+              "messageId": 69,
+              "text": "用户消息69"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 70,
+              "text": "助手回复70"
+            },
+            {
+              "kind": "user",
+              "messageId": 71,
+              "text": "用户消息71"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 72,
+              "text": "助手回复72"
+            },
+            {
+              "kind": "user",
+              "messageId": 73,
+              "text": "用户消息73"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 74,
+              "text": "助手回复74"
+            },
+            {
+              "kind": "user",
+              "messageId": 75,
+              "text": "用户消息75"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 76,
+              "text": "助手回复76"
+            },
+            {
+              "kind": "user",
+              "messageId": 77,
+              "text": "用户消息77"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 78,
+              "text": "助手回复78"
+            },
+            {
+              "kind": "user",
+              "messageId": 79,
+              "text": "用户消息79"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 80,
+              "text": "助手回复80"
+            },
+            {
+              "kind": "user",
+              "messageId": 81,
+              "text": "用户消息81"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 82,
+              "text": "助手回复82"
+            },
+            {
+              "kind": "user",
+              "messageId": 83,
+              "text": "用户消息83"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 84,
+              "text": "助手回复84"
+            },
+            {
+              "kind": "user",
+              "messageId": 85,
+              "text": "用户消息85"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 86,
+              "text": "助手回复86"
+            },
+            {
+              "kind": "user",
+              "messageId": 87,
+              "text": "用户消息87"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 88,
+              "text": "助手回复88"
+            },
+            {
+              "kind": "user",
+              "messageId": 89,
+              "text": "用户消息89"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 90,
+              "text": "助手回复90"
+            },
+            {
+              "kind": "user",
+              "messageId": 91,
+              "text": "用户消息91"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 92,
+              "text": "助手回复92"
+            },
+            {
+              "kind": "user",
+              "messageId": 93,
+              "text": "用户消息93"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 94,
+              "text": "助手回复94"
+            },
+            {
+              "kind": "user",
+              "messageId": 95,
+              "text": "用户消息95"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 96,
+              "text": "助手回复96"
+            },
+            {
+              "kind": "user",
+              "messageId": 97,
+              "text": "用户消息97"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 98,
+              "text": "助手回复98"
+            },
+            {
+              "kind": "user",
+              "messageId": 99,
+              "text": "用户消息99"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 100,
+      "name": "len-100",
+      "pages": [
+        {
+          "firstMessageId": 1,
+          "hasMoreBefore": false,
+          "lastMessageId": 100,
+          "legacyFormat": false,
+          "rows": [
+            {
+              "kind": "user",
+              "messageId": 1,
+              "text": "用户消息1"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 2,
+              "text": "助手回复2"
+            },
+            {
+              "kind": "user",
+              "messageId": 3,
+              "text": "用户消息3"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 4,
+              "text": "助手回复4"
+            },
+            {
+              "kind": "user",
+              "messageId": 5,
+              "text": "同文不同ID的相同文本"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 6,
+              "text": "助手回复6"
+            },
+            {
+              "kind": "user",
+              "messageId": 7,
+              "text": "用户消息7"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 8,
+              "text": "助手回复8"
+            },
+            {
+              "kind": "user",
+              "messageId": 9,
+              "text": "用户消息9"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 10,
+              "text": "助手回复10"
+            },
+            {
+              "kind": "user",
+              "messageId": 11,
+              "text": "用户消息11"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 12,
+              "text": "助手回复12"
+            },
+            {
+              "kind": "user",
+              "messageId": 13,
+              "text": "用户消息13"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 14,
+              "text": "助手回复14"
+            },
+            {
+              "kind": "user",
+              "messageId": 15,
+              "text": "用户消息15"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 16,
+              "text": "助手回复16"
+            },
+            {
+              "kind": "user",
+              "messageId": 17,
+              "text": "用户消息17"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 18,
+              "text": "助手回复18"
+            },
+            {
+              "kind": "user",
+              "messageId": 19,
+              "text": "用户消息19"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 20,
+              "text": "助手回复20"
+            },
+            {
+              "kind": "user",
+              "messageId": 21,
+              "text": "用户消息21"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 22,
+              "text": "助手回复22"
+            },
+            {
+              "kind": "user",
+              "messageId": 23,
+              "text": "用户消息23"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 24,
+              "text": "助手回复24"
+            },
+            {
+              "kind": "user",
+              "messageId": 25,
+              "text": "用户消息25"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 26,
+              "text": "助手回复26"
+            },
+            {
+              "kind": "user",
+              "messageId": 27,
+              "text": "用户消息27"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 28,
+              "text": "助手回复28"
+            },
+            {
+              "kind": "user",
+              "messageId": 29,
+              "text": "用户消息29"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 30,
+              "text": "助手回复30"
+            },
+            {
+              "kind": "user",
+              "messageId": 31,
+              "text": "用户消息31"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 32,
+              "text": "助手回复32"
+            },
+            {
+              "kind": "user",
+              "messageId": 33,
+              "text": "用户消息33"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 34,
+              "text": "助手回复34"
+            },
+            {
+              "kind": "user",
+              "messageId": 35,
+              "text": "用户消息35"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 36,
+              "text": "助手回复36"
+            },
+            {
+              "kind": "user",
+              "messageId": 37,
+              "text": "用户消息37"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 38,
+              "text": "助手回复38"
+            },
+            {
+              "kind": "user",
+              "messageId": 39,
+              "text": "用户消息39"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 40,
+              "text": "助手回复40"
+            },
+            {
+              "kind": "user",
+              "messageId": 41,
+              "text": "用户消息41"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 42,
+              "text": "助手回复42"
+            },
+            {
+              "kind": "user",
+              "messageId": 43,
+              "text": "用户消息43"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 44,
+              "text": "助手回复44"
+            },
+            {
+              "kind": "user",
+              "messageId": 45,
+              "text": "用户消息45"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 46,
+              "text": "助手回复46"
+            },
+            {
+              "kind": "user",
+              "messageId": 47,
+              "text": "用户消息47"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 48,
+              "text": "助手回复48"
+            },
+            {
+              "kind": "user",
+              "messageId": 49,
+              "text": "用户消息49"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 50,
+              "text": "助手回复50"
+            },
+            {
+              "kind": "user",
+              "messageId": 51,
+              "text": "用户消息51"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 52,
+              "text": "助手回复52"
+            },
+            {
+              "kind": "user",
+              "messageId": 53,
+              "text": "用户消息53"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 54,
+              "text": "助手回复54"
+            },
+            {
+              "kind": "user",
+              "messageId": 55,
+              "text": "用户消息55"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 56,
+              "text": "助手回复56"
+            },
+            {
+              "kind": "user",
+              "messageId": 57,
+              "text": "用户消息57"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 58,
+              "text": "助手回复58"
+            },
+            {
+              "kind": "user",
+              "messageId": 59,
+              "text": "用户消息59"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 60,
+              "text": "助手回复60"
+            },
+            {
+              "kind": "user",
+              "messageId": 61,
+              "text": "用户消息61"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 62,
+              "text": "助手回复62"
+            },
+            {
+              "kind": "user",
+              "messageId": 63,
+              "text": "用户消息63"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 64,
+              "text": "助手回复64"
+            },
+            {
+              "kind": "user",
+              "messageId": 65,
+              "text": "用户消息65"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 66,
+              "text": "助手回复66"
+            },
+            {
+              "kind": "user",
+              "messageId": 67,
+              "text": "用户消息67"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 68,
+              "text": "助手回复68"
+            },
+            {
+              "kind": "user",
+              "messageId": 69,
+              "text": "用户消息69"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 70,
+              "text": "助手回复70"
+            },
+            {
+              "kind": "user",
+              "messageId": 71,
+              "text": "用户消息71"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 72,
+              "text": "助手回复72"
+            },
+            {
+              "kind": "user",
+              "messageId": 73,
+              "text": "用户消息73"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 74,
+              "text": "助手回复74"
+            },
+            {
+              "kind": "user",
+              "messageId": 75,
+              "text": "用户消息75"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 76,
+              "text": "助手回复76"
+            },
+            {
+              "kind": "user",
+              "messageId": 77,
+              "text": "用户消息77"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 78,
+              "text": "助手回复78"
+            },
+            {
+              "kind": "user",
+              "messageId": 79,
+              "text": "用户消息79"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 80,
+              "text": "助手回复80"
+            },
+            {
+              "kind": "user",
+              "messageId": 81,
+              "text": "用户消息81"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 82,
+              "text": "助手回复82"
+            },
+            {
+              "kind": "user",
+              "messageId": 83,
+              "text": "用户消息83"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 84,
+              "text": "助手回复84"
+            },
+            {
+              "kind": "user",
+              "messageId": 85,
+              "text": "用户消息85"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 86,
+              "text": "助手回复86"
+            },
+            {
+              "kind": "user",
+              "messageId": 87,
+              "text": "用户消息87"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 88,
+              "text": "助手回复88"
+            },
+            {
+              "kind": "user",
+              "messageId": 89,
+              "text": "用户消息89"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 90,
+              "text": "助手回复90"
+            },
+            {
+              "kind": "user",
+              "messageId": 91,
+              "text": "用户消息91"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 92,
+              "text": "助手回复92"
+            },
+            {
+              "kind": "user",
+              "messageId": 93,
+              "text": "用户消息93"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 94,
+              "text": "助手回复94"
+            },
+            {
+              "kind": "user",
+              "messageId": 95,
+              "text": "用户消息95"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 96,
+              "text": "助手回复96"
+            },
+            {
+              "kind": "user",
+              "messageId": 97,
+              "text": "用户消息97"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 98,
+              "text": "助手回复98"
+            },
+            {
+              "kind": "user",
+              "messageId": 99,
+              "text": "用户消息99"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 100,
+              "text": "助手回复100"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "length": 101,
+      "name": "len-101",
+      "pages": [
+        {
+          "firstMessageId": 2,
+          "hasMoreBefore": true,
+          "lastMessageId": 101,
+          "legacyFormat": false,
+          "rows": [
+            {
+              "kind": "assistantText",
+              "messageId": 2,
+              "text": "助手回复2"
+            },
+            {
+              "kind": "user",
+              "messageId": 3,
+              "text": "用户消息3"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 4,
+              "text": "助手回复4"
+            },
+            {
+              "kind": "user",
+              "messageId": 5,
+              "text": "同文不同ID的相同文本"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 6,
+              "text": "助手回复6"
+            },
+            {
+              "kind": "user",
+              "messageId": 7,
+              "text": "用户消息7"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 8,
+              "text": "助手回复8"
+            },
+            {
+              "kind": "user",
+              "messageId": 9,
+              "text": "用户消息9"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 10,
+              "text": "助手回复10"
+            },
+            {
+              "kind": "user",
+              "messageId": 11,
+              "text": "用户消息11"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 12,
+              "text": "助手回复12"
+            },
+            {
+              "kind": "user",
+              "messageId": 13,
+              "text": "用户消息13"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 14,
+              "text": "助手回复14"
+            },
+            {
+              "kind": "user",
+              "messageId": 15,
+              "text": "用户消息15"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 16,
+              "text": "助手回复16"
+            },
+            {
+              "kind": "user",
+              "messageId": 17,
+              "text": "用户消息17"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 18,
+              "text": "助手回复18"
+            },
+            {
+              "kind": "user",
+              "messageId": 19,
+              "text": "用户消息19"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 20,
+              "text": "助手回复20"
+            },
+            {
+              "kind": "user",
+              "messageId": 21,
+              "text": "用户消息21"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 22,
+              "text": "助手回复22"
+            },
+            {
+              "kind": "user",
+              "messageId": 23,
+              "text": "用户消息23"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 24,
+              "text": "助手回复24"
+            },
+            {
+              "kind": "user",
+              "messageId": 25,
+              "text": "用户消息25"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 26,
+              "text": "助手回复26"
+            },
+            {
+              "kind": "user",
+              "messageId": 27,
+              "text": "用户消息27"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 28,
+              "text": "助手回复28"
+            },
+            {
+              "kind": "user",
+              "messageId": 29,
+              "text": "用户消息29"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 30,
+              "text": "助手回复30"
+            },
+            {
+              "kind": "user",
+              "messageId": 31,
+              "text": "用户消息31"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 32,
+              "text": "助手回复32"
+            },
+            {
+              "kind": "user",
+              "messageId": 33,
+              "text": "用户消息33"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 34,
+              "text": "助手回复34"
+            },
+            {
+              "kind": "user",
+              "messageId": 35,
+              "text": "用户消息35"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 36,
+              "text": "助手回复36"
+            },
+            {
+              "kind": "user",
+              "messageId": 37,
+              "text": "用户消息37"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 38,
+              "text": "助手回复38"
+            },
+            {
+              "kind": "user",
+              "messageId": 39,
+              "text": "用户消息39"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 40,
+              "text": "助手回复40"
+            },
+            {
+              "kind": "user",
+              "messageId": 41,
+              "text": "用户消息41"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 42,
+              "text": "助手回复42"
+            },
+            {
+              "kind": "user",
+              "messageId": 43,
+              "text": "用户消息43"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 44,
+              "text": "助手回复44"
+            },
+            {
+              "kind": "user",
+              "messageId": 45,
+              "text": "用户消息45"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 46,
+              "text": "助手回复46"
+            },
+            {
+              "kind": "user",
+              "messageId": 47,
+              "text": "用户消息47"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 48,
+              "text": "助手回复48"
+            },
+            {
+              "kind": "user",
+              "messageId": 49,
+              "text": "用户消息49"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 50,
+              "text": "助手回复50"
+            },
+            {
+              "kind": "user",
+              "messageId": 51,
+              "text": "用户消息51"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 52,
+              "text": "助手回复52"
+            },
+            {
+              "kind": "user",
+              "messageId": 53,
+              "text": "用户消息53"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 54,
+              "text": "助手回复54"
+            },
+            {
+              "kind": "user",
+              "messageId": 55,
+              "text": "用户消息55"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 56,
+              "text": "助手回复56"
+            },
+            {
+              "kind": "user",
+              "messageId": 57,
+              "text": "用户消息57"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 58,
+              "text": "助手回复58"
+            },
+            {
+              "kind": "user",
+              "messageId": 59,
+              "text": "用户消息59"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 60,
+              "text": "助手回复60"
+            },
+            {
+              "kind": "user",
+              "messageId": 61,
+              "text": "用户消息61"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 62,
+              "text": "助手回复62"
+            },
+            {
+              "kind": "user",
+              "messageId": 63,
+              "text": "用户消息63"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 64,
+              "text": "助手回复64"
+            },
+            {
+              "kind": "user",
+              "messageId": 65,
+              "text": "用户消息65"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 66,
+              "text": "助手回复66"
+            },
+            {
+              "kind": "user",
+              "messageId": 67,
+              "text": "用户消息67"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 68,
+              "text": "助手回复68"
+            },
+            {
+              "kind": "user",
+              "messageId": 69,
+              "text": "用户消息69"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 70,
+              "text": "助手回复70"
+            },
+            {
+              "kind": "user",
+              "messageId": 71,
+              "text": "用户消息71"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 72,
+              "text": "助手回复72"
+            },
+            {
+              "kind": "user",
+              "messageId": 73,
+              "text": "用户消息73"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 74,
+              "text": "助手回复74"
+            },
+            {
+              "kind": "user",
+              "messageId": 75,
+              "text": "用户消息75"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 76,
+              "text": "助手回复76"
+            },
+            {
+              "kind": "user",
+              "messageId": 77,
+              "text": "用户消息77"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 78,
+              "text": "助手回复78"
+            },
+            {
+              "kind": "user",
+              "messageId": 79,
+              "text": "用户消息79"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 80,
+              "text": "助手回复80"
+            },
+            {
+              "kind": "user",
+              "messageId": 81,
+              "text": "用户消息81"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 82,
+              "text": "助手回复82"
+            },
+            {
+              "kind": "user",
+              "messageId": 83,
+              "text": "用户消息83"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 84,
+              "text": "助手回复84"
+            },
+            {
+              "kind": "user",
+              "messageId": 85,
+              "text": "用户消息85"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 86,
+              "text": "助手回复86"
+            },
+            {
+              "kind": "user",
+              "messageId": 87,
+              "text": "用户消息87"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 88,
+              "text": "助手回复88"
+            },
+            {
+              "kind": "user",
+              "messageId": 89,
+              "text": "用户消息89"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 90,
+              "text": "助手回复90"
+            },
+            {
+              "kind": "user",
+              "messageId": 91,
+              "text": "用户消息91"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 92,
+              "text": "助手回复92"
+            },
+            {
+              "kind": "user",
+              "messageId": 93,
+              "text": "用户消息93"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 94,
+              "text": "助手回复94"
+            },
+            {
+              "kind": "user",
+              "messageId": 95,
+              "text": "用户消息95"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 96,
+              "text": "助手回复96"
+            },
+            {
+              "kind": "user",
+              "messageId": 97,
+              "text": "用户消息97"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 98,
+              "text": "助手回复98"
+            },
+            {
+              "kind": "user",
+              "messageId": 99,
+              "text": "用户消息99"
+            },
+            {
+              "kind": "assistantText",
+              "messageId": 100,
+              "text": "助手回复100"
+            },
+            {
+              "kind": "user",
+              "messageId": 101,
+              "text": "用户消息101"
+            }
+          ]
+        },
+        {
+          "firstMessageId": 1,
+          "hasMoreBefore": false,
+          "lastMessageId": 1,
+          "legacyFormat": false,
+          "rows": [
+            {
+              "kind": "user",
+              "messageId": 1,
+              "text": "用户消息1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "compressionBlocks": [
+    {
+      "active": true,
+      "archivesUserOriginals": true,
+      "id": "cb-1",
+      "messageIds": [
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "summary": "压缩了150到160的探索对话",
+      "topic": "早期探索"
+    }
+  ],
+  "description": "Shared raw session for the Rust project_history projection comparison (iphone-loading-design §8.3). The Rust test re-projects these messages and verifies `pages` exactly (drift guard); the Swift test serves `pages` as session/history wire truth and compares the fully-assembled window key-by-key. Regenerate pages with RUAGENT_HISTORY_REGEN=1 cargo test.",
+  "format": 1,
+  "messages": [
+    {
+      "blocks": [
+        {
+          "text": "用户消息1",
+          "type": "text"
+        }
+      ],
+      "id": 1,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复2",
+          "type": "text"
+        }
+      ],
+      "id": 2,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息3",
+          "type": "text"
+        }
+      ],
+      "id": 3,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复4",
+          "type": "text"
+        }
+      ],
+      "id": 4,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "同文不同ID的相同文本",
+          "type": "text"
+        }
+      ],
+      "id": 5,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复6",
+          "type": "text"
+        }
+      ],
+      "id": 6,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息7",
+          "type": "text"
+        }
+      ],
+      "id": 7,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复8",
+          "type": "text"
+        }
+      ],
+      "id": 8,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息9",
+          "type": "text"
+        }
+      ],
+      "id": 9,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复10",
+          "type": "text"
+        }
+      ],
+      "id": 10,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息11",
+          "type": "text"
+        }
+      ],
+      "id": 11,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复12",
+          "type": "text"
+        }
+      ],
+      "id": 12,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息13",
+          "type": "text"
+        }
+      ],
+      "id": 13,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复14",
+          "type": "text"
+        }
+      ],
+      "id": 14,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息15",
+          "type": "text"
+        }
+      ],
+      "id": 15,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复16",
+          "type": "text"
+        }
+      ],
+      "id": 16,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息17",
+          "type": "text"
+        }
+      ],
+      "id": 17,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复18",
+          "type": "text"
+        }
+      ],
+      "id": 18,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息19",
+          "type": "text"
+        }
+      ],
+      "id": 19,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复20",
+          "type": "text"
+        }
+      ],
+      "id": 20,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息21",
+          "type": "text"
+        }
+      ],
+      "id": 21,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复22",
+          "type": "text"
+        }
+      ],
+      "id": 22,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息23",
+          "type": "text"
+        }
+      ],
+      "id": 23,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复24",
+          "type": "text"
+        }
+      ],
+      "id": 24,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息25",
+          "type": "text"
+        }
+      ],
+      "id": 25,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复26",
+          "type": "text"
+        }
+      ],
+      "id": 26,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息27",
+          "type": "text"
+        }
+      ],
+      "id": 27,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复28",
+          "type": "text"
+        }
+      ],
+      "id": 28,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息29",
+          "type": "text"
+        }
+      ],
+      "id": 29,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复30",
+          "type": "text"
+        }
+      ],
+      "id": 30,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息31",
+          "type": "text"
+        }
+      ],
+      "id": 31,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复32",
+          "type": "text"
+        }
+      ],
+      "id": 32,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息33",
+          "type": "text"
+        }
+      ],
+      "id": 33,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复34",
+          "type": "text"
+        }
+      ],
+      "id": 34,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息35",
+          "type": "text"
+        }
+      ],
+      "id": 35,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复36",
+          "type": "text"
+        }
+      ],
+      "id": 36,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息37",
+          "type": "text"
+        }
+      ],
+      "id": 37,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复38",
+          "type": "text"
+        }
+      ],
+      "id": 38,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息39",
+          "type": "text"
+        }
+      ],
+      "id": 39,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复40",
+          "type": "text"
+        }
+      ],
+      "id": 40,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息41",
+          "type": "text"
+        }
+      ],
+      "id": 41,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复42",
+          "type": "text"
+        }
+      ],
+      "id": 42,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息43",
+          "type": "text"
+        }
+      ],
+      "id": 43,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复44",
+          "type": "text"
+        }
+      ],
+      "id": 44,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息45",
+          "type": "text"
+        }
+      ],
+      "id": 45,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复46",
+          "type": "text"
+        }
+      ],
+      "id": 46,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息47",
+          "type": "text"
+        }
+      ],
+      "id": 47,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复48",
+          "type": "text"
+        }
+      ],
+      "id": 48,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息49",
+          "type": "text"
+        }
+      ],
+      "id": 49,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复50",
+          "type": "text"
+        }
+      ],
+      "id": 50,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息51",
+          "type": "text"
+        }
+      ],
+      "id": 51,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复52",
+          "type": "text"
+        }
+      ],
+      "id": 52,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息53",
+          "type": "text"
+        }
+      ],
+      "id": 53,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复54",
+          "type": "text"
+        }
+      ],
+      "id": 54,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息55",
+          "type": "text"
+        }
+      ],
+      "id": 55,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复56",
+          "type": "text"
+        }
+      ],
+      "id": 56,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息57",
+          "type": "text"
+        }
+      ],
+      "id": 57,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复58",
+          "type": "text"
+        }
+      ],
+      "id": 58,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息59",
+          "type": "text"
+        }
+      ],
+      "id": 59,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复60",
+          "type": "text"
+        }
+      ],
+      "id": 60,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息61",
+          "type": "text"
+        }
+      ],
+      "id": 61,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复62",
+          "type": "text"
+        }
+      ],
+      "id": 62,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息63",
+          "type": "text"
+        }
+      ],
+      "id": 63,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复64",
+          "type": "text"
+        }
+      ],
+      "id": 64,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息65",
+          "type": "text"
+        }
+      ],
+      "id": 65,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复66",
+          "type": "text"
+        }
+      ],
+      "id": 66,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息67",
+          "type": "text"
+        }
+      ],
+      "id": 67,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复68",
+          "type": "text"
+        }
+      ],
+      "id": 68,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息69",
+          "type": "text"
+        }
+      ],
+      "id": 69,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复70",
+          "type": "text"
+        }
+      ],
+      "id": 70,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息71",
+          "type": "text"
+        }
+      ],
+      "id": 71,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复72",
+          "type": "text"
+        }
+      ],
+      "id": 72,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息73",
+          "type": "text"
+        }
+      ],
+      "id": 73,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复74",
+          "type": "text"
+        }
+      ],
+      "id": 74,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息75",
+          "type": "text"
+        }
+      ],
+      "id": 75,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复76",
+          "type": "text"
+        }
+      ],
+      "id": 76,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息77",
+          "type": "text"
+        }
+      ],
+      "id": 77,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复78",
+          "type": "text"
+        }
+      ],
+      "id": 78,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息79",
+          "type": "text"
+        }
+      ],
+      "id": 79,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复80",
+          "type": "text"
+        }
+      ],
+      "id": 80,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息81",
+          "type": "text"
+        }
+      ],
+      "id": 81,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复82",
+          "type": "text"
+        }
+      ],
+      "id": 82,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息83",
+          "type": "text"
+        }
+      ],
+      "id": 83,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复84",
+          "type": "text"
+        }
+      ],
+      "id": 84,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息85",
+          "type": "text"
+        }
+      ],
+      "id": 85,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复86",
+          "type": "text"
+        }
+      ],
+      "id": 86,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息87",
+          "type": "text"
+        }
+      ],
+      "id": 87,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复88",
+          "type": "text"
+        }
+      ],
+      "id": 88,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息89",
+          "type": "text"
+        }
+      ],
+      "id": 89,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复90",
+          "type": "text"
+        }
+      ],
+      "id": 90,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息91",
+          "type": "text"
+        }
+      ],
+      "id": 91,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复92",
+          "type": "text"
+        }
+      ],
+      "id": 92,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息93",
+          "type": "text"
+        }
+      ],
+      "id": 93,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复94",
+          "type": "text"
+        }
+      ],
+      "id": 94,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息95",
+          "type": "text"
+        }
+      ],
+      "id": 95,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复96",
+          "type": "text"
+        }
+      ],
+      "id": 96,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息97",
+          "type": "text"
+        }
+      ],
+      "id": 97,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复98",
+          "type": "text"
+        }
+      ],
+      "id": 98,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息99",
+          "type": "text"
+        }
+      ],
+      "id": 99,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复100",
+          "type": "text"
+        }
+      ],
+      "id": 100,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息101",
+          "type": "text"
+        }
+      ],
+      "id": 101,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "kind": "thinking",
+          "payload": {
+            "text": "消息102的思考块"
+          },
+          "type": "opaque"
+        },
+        {
+          "text": "消息102的正文块",
+          "type": "text"
+        }
+      ],
+      "id": 102,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息103",
+          "type": "text"
+        }
+      ],
+      "id": 103,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复104",
+          "type": "text"
+        }
+      ],
+      "id": 104,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "同文不同ID的相同文本",
+          "type": "text"
+        }
+      ],
+      "id": 105,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复106",
+          "type": "text"
+        }
+      ],
+      "id": 106,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息107",
+          "type": "text"
+        }
+      ],
+      "id": 107,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复108",
+          "type": "text"
+        }
+      ],
+      "id": 108,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息109",
+          "type": "text"
+        }
+      ],
+      "id": 109,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复110",
+          "type": "text"
+        }
+      ],
+      "id": 110,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息111",
+          "type": "text"
+        }
+      ],
+      "id": 111,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复112",
+          "type": "text"
+        }
+      ],
+      "id": 112,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息113",
+          "type": "text"
+        }
+      ],
+      "id": 113,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复114",
+          "type": "text"
+        }
+      ],
+      "id": 114,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息115",
+          "type": "text"
+        }
+      ],
+      "id": 115,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复116",
+          "type": "text"
+        }
+      ],
+      "id": 116,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息117",
+          "type": "text"
+        }
+      ],
+      "id": 117,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复118",
+          "type": "text"
+        }
+      ],
+      "id": 118,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息119",
+          "type": "text"
+        }
+      ],
+      "id": 119,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复120",
+          "type": "text"
+        }
+      ],
+      "id": 120,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息121",
+          "type": "text"
+        }
+      ],
+      "id": 121,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复122",
+          "type": "text"
+        }
+      ],
+      "id": 122,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息123",
+          "type": "text"
+        }
+      ],
+      "id": 123,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复124",
+          "type": "text"
+        }
+      ],
+      "id": 124,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息125",
+          "type": "text"
+        }
+      ],
+      "id": 125,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复126",
+          "type": "text"
+        }
+      ],
+      "id": 126,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息127",
+          "type": "text"
+        }
+      ],
+      "id": 127,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复128",
+          "type": "text"
+        }
+      ],
+      "id": 128,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息129",
+          "type": "text"
+        }
+      ],
+      "id": 129,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复130",
+          "type": "text"
+        }
+      ],
+      "id": 130,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息131",
+          "type": "text"
+        }
+      ],
+      "id": 131,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复132",
+          "type": "text"
+        }
+      ],
+      "id": 132,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息133",
+          "type": "text"
+        }
+      ],
+      "id": 133,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复134",
+          "type": "text"
+        }
+      ],
+      "id": 134,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息135",
+          "type": "text"
+        }
+      ],
+      "id": 135,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复136",
+          "type": "text"
+        }
+      ],
+      "id": 136,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息137",
+          "type": "text"
+        }
+      ],
+      "id": 137,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复138",
+          "type": "text"
+        }
+      ],
+      "id": 138,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息139",
+          "type": "text"
+        }
+      ],
+      "id": 139,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复140",
+          "type": "text"
+        }
+      ],
+      "id": 140,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息141",
+          "type": "text"
+        }
+      ],
+      "id": 141,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复142",
+          "type": "text"
+        }
+      ],
+      "id": 142,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息143",
+          "type": "text"
+        }
+      ],
+      "id": 143,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复144",
+          "type": "text"
+        }
+      ],
+      "id": 144,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息145",
+          "type": "text"
+        }
+      ],
+      "id": 145,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复146",
+          "type": "text"
+        }
+      ],
+      "id": 146,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息147",
+          "type": "text"
+        }
+      ],
+      "id": 147,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复148",
+          "type": "text"
+        }
+      ],
+      "id": 148,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息149",
+          "type": "text"
+        }
+      ],
+      "id": 149,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复150",
+          "type": "text"
+        }
+      ],
+      "id": 150,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息151",
+          "type": "text"
+        }
+      ],
+      "id": 151,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复152",
+          "type": "text"
+        }
+      ],
+      "id": 152,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息153",
+          "type": "text"
+        }
+      ],
+      "id": 153,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复154",
+          "type": "text"
+        }
+      ],
+      "id": 154,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息155",
+          "type": "text"
+        }
+      ],
+      "id": 155,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复156",
+          "type": "text"
+        }
+      ],
+      "id": 156,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息157",
+          "type": "text"
+        }
+      ],
+      "id": 157,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复158",
+          "type": "text"
+        }
+      ],
+      "id": 158,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息159",
+          "type": "text"
+        }
+      ],
+      "id": 159,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复160",
+          "type": "text"
+        }
+      ],
+      "id": 160,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息161",
+          "type": "text"
+        }
+      ],
+      "id": 161,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复162",
+          "type": "text"
+        }
+      ],
+      "id": 162,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息163",
+          "type": "text"
+        }
+      ],
+      "id": 163,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复164",
+          "type": "text"
+        }
+      ],
+      "id": 164,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息165",
+          "type": "text"
+        }
+      ],
+      "id": 165,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复166",
+          "type": "text"
+        }
+      ],
+      "id": 166,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息167",
+          "type": "text"
+        }
+      ],
+      "id": 167,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复168",
+          "type": "text"
+        }
+      ],
+      "id": 168,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息169",
+          "type": "text"
+        }
+      ],
+      "id": 169,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复170",
+          "type": "text"
+        }
+      ],
+      "id": 170,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息171",
+          "type": "text"
+        }
+      ],
+      "id": 171,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复172",
+          "type": "text"
+        }
+      ],
+      "id": 172,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息173",
+          "type": "text"
+        }
+      ],
+      "id": 173,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复174",
+          "type": "text"
+        }
+      ],
+      "id": 174,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息175",
+          "type": "text"
+        }
+      ],
+      "id": 175,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复176",
+          "type": "text"
+        }
+      ],
+      "id": 176,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息177",
+          "type": "text"
+        }
+      ],
+      "id": 177,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复178",
+          "type": "text"
+        }
+      ],
+      "id": 178,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息179",
+          "type": "text"
+        }
+      ],
+      "id": 179,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复180",
+          "type": "text"
+        }
+      ],
+      "id": 180,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息181",
+          "type": "text"
+        }
+      ],
+      "id": 181,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复182",
+          "type": "text"
+        }
+      ],
+      "id": 182,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息183",
+          "type": "text"
+        }
+      ],
+      "id": 183,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复184",
+          "type": "text"
+        }
+      ],
+      "id": 184,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息185",
+          "type": "text"
+        }
+      ],
+      "id": 185,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复186",
+          "type": "text"
+        }
+      ],
+      "id": 186,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息187",
+          "type": "text"
+        }
+      ],
+      "id": 187,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复188",
+          "type": "text"
+        }
+      ],
+      "id": 188,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息189",
+          "type": "text"
+        }
+      ],
+      "id": 189,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复190",
+          "type": "text"
+        }
+      ],
+      "id": 190,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息191",
+          "type": "text"
+        }
+      ],
+      "id": 191,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复192",
+          "type": "text"
+        }
+      ],
+      "id": 192,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息193",
+          "type": "text"
+        }
+      ],
+      "id": 193,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复194",
+          "type": "text"
+        }
+      ],
+      "id": 194,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息195",
+          "type": "text"
+        }
+      ],
+      "id": 195,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复196",
+          "type": "text"
+        }
+      ],
+      "id": 196,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息197",
+          "type": "text"
+        }
+      ],
+      "id": 197,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复198",
+          "type": "text"
+        }
+      ],
+      "id": 198,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息199",
+          "type": "text"
+        }
+      ],
+      "id": 199,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复200",
+          "type": "text"
+        }
+      ],
+      "id": 200,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息201",
+          "type": "text"
+        }
+      ],
+      "id": 201,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复202",
+          "type": "text"
+        }
+      ],
+      "id": 202,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息203",
+          "type": "text"
+        }
+      ],
+      "id": 203,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复204",
+          "type": "text"
+        }
+      ],
+      "id": 204,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息205",
+          "type": "text"
+        }
+      ],
+      "id": 205,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复206",
+          "type": "text"
+        }
+      ],
+      "id": 206,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息207",
+          "type": "text"
+        }
+      ],
+      "id": 207,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复208",
+          "type": "text"
+        }
+      ],
+      "id": 208,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息209",
+          "type": "text"
+        }
+      ],
+      "id": 209,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复210",
+          "type": "text"
+        }
+      ],
+      "id": 210,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息211",
+          "type": "text"
+        }
+      ],
+      "id": 211,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复212",
+          "type": "text"
+        }
+      ],
+      "id": 212,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息213",
+          "type": "text"
+        }
+      ],
+      "id": 213,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复214",
+          "type": "text"
+        }
+      ],
+      "id": 214,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息215",
+          "type": "text"
+        }
+      ],
+      "id": 215,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复216",
+          "type": "text"
+        }
+      ],
+      "id": 216,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息217",
+          "type": "text"
+        }
+      ],
+      "id": 217,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复218",
+          "type": "text"
+        }
+      ],
+      "id": 218,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息219",
+          "type": "text"
+        }
+      ],
+      "id": 219,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复220",
+          "type": "text"
+        }
+      ],
+      "id": 220,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息221",
+          "type": "text"
+        }
+      ],
+      "id": 221,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复222",
+          "type": "text"
+        }
+      ],
+      "id": 222,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息223",
+          "type": "text"
+        }
+      ],
+      "id": 223,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复224",
+          "type": "text"
+        }
+      ],
+      "id": 224,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息225",
+          "type": "text"
+        }
+      ],
+      "id": 225,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复226",
+          "type": "text"
+        }
+      ],
+      "id": 226,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息227",
+          "type": "text"
+        }
+      ],
+      "id": 227,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复228",
+          "type": "text"
+        }
+      ],
+      "id": 228,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息229",
+          "type": "text"
+        }
+      ],
+      "id": 229,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复230",
+          "type": "text"
+        }
+      ],
+      "id": 230,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息231",
+          "type": "text"
+        }
+      ],
+      "id": 231,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复232",
+          "type": "text"
+        }
+      ],
+      "id": 232,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息233",
+          "type": "text"
+        }
+      ],
+      "id": 233,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复234",
+          "type": "text"
+        }
+      ],
+      "id": 234,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息235",
+          "type": "text"
+        }
+      ],
+      "id": 235,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复236",
+          "type": "text"
+        }
+      ],
+      "id": 236,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息237",
+          "type": "text"
+        }
+      ],
+      "id": 237,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复238",
+          "type": "text"
+        }
+      ],
+      "id": 238,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息239",
+          "type": "text"
+        }
+      ],
+      "id": 239,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复240",
+          "type": "text"
+        }
+      ],
+      "id": 240,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息241",
+          "type": "text"
+        }
+      ],
+      "id": 241,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复242",
+          "type": "text"
+        }
+      ],
+      "id": 242,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息243",
+          "type": "text"
+        }
+      ],
+      "id": 243,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复244",
+          "type": "text"
+        }
+      ],
+      "id": 244,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息245",
+          "type": "text"
+        }
+      ],
+      "id": 245,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复246",
+          "type": "text"
+        }
+      ],
+      "id": 246,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息247",
+          "type": "text"
+        }
+      ],
+      "id": 247,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复248",
+          "type": "text"
+        }
+      ],
+      "id": 248,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息249",
+          "type": "text"
+        }
+      ],
+      "id": 249,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复250",
+          "type": "text"
+        }
+      ],
+      "id": 250,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息251",
+          "type": "text"
+        }
+      ],
+      "id": 251,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复252",
+          "type": "text"
+        }
+      ],
+      "id": 252,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息253",
+          "type": "text"
+        }
+      ],
+      "id": 253,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复254",
+          "type": "text"
+        }
+      ],
+      "id": 254,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息255",
+          "type": "text"
+        }
+      ],
+      "id": 255,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复256",
+          "type": "text"
+        }
+      ],
+      "id": 256,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息257",
+          "type": "text"
+        }
+      ],
+      "id": 257,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复258",
+          "type": "text"
+        }
+      ],
+      "id": 258,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息259",
+          "type": "text"
+        }
+      ],
+      "id": 259,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复260",
+          "type": "text"
+        }
+      ],
+      "id": 260,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息261",
+          "type": "text"
+        }
+      ],
+      "id": 261,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复262",
+          "type": "text"
+        }
+      ],
+      "id": 262,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息263",
+          "type": "text"
+        }
+      ],
+      "id": 263,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复264",
+          "type": "text"
+        }
+      ],
+      "id": 264,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息265",
+          "type": "text"
+        }
+      ],
+      "id": 265,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复266",
+          "type": "text"
+        }
+      ],
+      "id": 266,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息267",
+          "type": "text"
+        }
+      ],
+      "id": 267,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复268",
+          "type": "text"
+        }
+      ],
+      "id": 268,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息269",
+          "type": "text"
+        }
+      ],
+      "id": 269,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复270",
+          "type": "text"
+        }
+      ],
+      "id": 270,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息271",
+          "type": "text"
+        }
+      ],
+      "id": 271,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复272",
+          "type": "text"
+        }
+      ],
+      "id": 272,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息273",
+          "type": "text"
+        }
+      ],
+      "id": 273,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复274",
+          "type": "text"
+        }
+      ],
+      "id": 274,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息275",
+          "type": "text"
+        }
+      ],
+      "id": 275,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复276",
+          "type": "text"
+        }
+      ],
+      "id": 276,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息277",
+          "type": "text"
+        }
+      ],
+      "id": 277,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复278",
+          "type": "text"
+        }
+      ],
+      "id": 278,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息279",
+          "type": "text"
+        }
+      ],
+      "id": 279,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复280",
+          "type": "text"
+        }
+      ],
+      "id": 280,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息281",
+          "type": "text"
+        }
+      ],
+      "id": 281,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复282",
+          "type": "text"
+        }
+      ],
+      "id": 282,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息283",
+          "type": "text"
+        }
+      ],
+      "id": 283,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复284",
+          "type": "text"
+        }
+      ],
+      "id": 284,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息285",
+          "type": "text"
+        }
+      ],
+      "id": 285,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复286",
+          "type": "text"
+        }
+      ],
+      "id": 286,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息287",
+          "type": "text"
+        }
+      ],
+      "id": 287,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复288",
+          "type": "text"
+        }
+      ],
+      "id": 288,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息289",
+          "type": "text"
+        }
+      ],
+      "id": 289,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复290",
+          "type": "text"
+        }
+      ],
+      "id": 290,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息291",
+          "type": "text"
+        }
+      ],
+      "id": 291,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复292",
+          "type": "text"
+        }
+      ],
+      "id": 292,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息293",
+          "type": "text"
+        }
+      ],
+      "id": 293,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复294",
+          "type": "text"
+        }
+      ],
+      "id": 294,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息295",
+          "type": "text"
+        }
+      ],
+      "id": 295,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复296",
+          "type": "text"
+        }
+      ],
+      "id": 296,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息297",
+          "type": "text"
+        }
+      ],
+      "id": 297,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复298",
+          "type": "text"
+        }
+      ],
+      "id": 298,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息299",
+          "type": "text"
+        }
+      ],
+      "id": 299,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复300",
+          "type": "text"
+        }
+      ],
+      "id": 300,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息301",
+          "type": "text"
+        }
+      ],
+      "id": 301,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复302",
+          "type": "text"
+        }
+      ],
+      "id": 302,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息303",
+          "type": "text"
+        }
+      ],
+      "id": 303,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复304",
+          "type": "text"
+        }
+      ],
+      "id": 304,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息305",
+          "type": "text"
+        }
+      ],
+      "id": 305,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复306",
+          "type": "text"
+        }
+      ],
+      "id": 306,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息307",
+          "type": "text"
+        }
+      ],
+      "id": 307,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复308",
+          "type": "text"
+        }
+      ],
+      "id": 308,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息309",
+          "type": "text"
+        }
+      ],
+      "id": 309,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复310",
+          "type": "text"
+        }
+      ],
+      "id": 310,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息311",
+          "type": "text"
+        }
+      ],
+      "id": 311,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复312",
+          "type": "text"
+        }
+      ],
+      "id": 312,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息313",
+          "type": "text"
+        }
+      ],
+      "id": 313,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复314",
+          "type": "text"
+        }
+      ],
+      "id": 314,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息315",
+          "type": "text"
+        }
+      ],
+      "id": 315,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复316",
+          "type": "text"
+        }
+      ],
+      "id": 316,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息317",
+          "type": "text"
+        }
+      ],
+      "id": 317,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复318",
+          "type": "text"
+        }
+      ],
+      "id": 318,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息319",
+          "type": "text"
+        }
+      ],
+      "id": 319,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复320",
+          "type": "text"
+        }
+      ],
+      "id": 320,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息321",
+          "type": "text"
+        }
+      ],
+      "id": 321,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复322",
+          "type": "text"
+        }
+      ],
+      "id": 322,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息323",
+          "type": "text"
+        }
+      ],
+      "id": 323,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复324",
+          "type": "text"
+        }
+      ],
+      "id": 324,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息325",
+          "type": "text"
+        }
+      ],
+      "id": 325,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复326",
+          "type": "text"
+        }
+      ],
+      "id": 326,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息327",
+          "type": "text"
+        }
+      ],
+      "id": 327,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复328",
+          "type": "text"
+        }
+      ],
+      "id": 328,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息329",
+          "type": "text"
+        }
+      ],
+      "id": 329,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复330",
+          "type": "text"
+        }
+      ],
+      "id": 330,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息331",
+          "type": "text"
+        }
+      ],
+      "id": 331,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复332",
+          "type": "text"
+        }
+      ],
+      "id": 332,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息333",
+          "type": "text"
+        }
+      ],
+      "id": 333,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复334",
+          "type": "text"
+        }
+      ],
+      "id": 334,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息335",
+          "type": "text"
+        }
+      ],
+      "id": 335,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复336",
+          "type": "text"
+        }
+      ],
+      "id": 336,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息337",
+          "type": "text"
+        }
+      ],
+      "id": 337,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复338",
+          "type": "text"
+        }
+      ],
+      "id": 338,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息339",
+          "type": "text"
+        }
+      ],
+      "id": 339,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复340",
+          "type": "text"
+        }
+      ],
+      "id": 340,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息341",
+          "type": "text"
+        }
+      ],
+      "id": 341,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复342",
+          "type": "text"
+        }
+      ],
+      "id": 342,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息343",
+          "type": "text"
+        }
+      ],
+      "id": 343,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复344",
+          "type": "text"
+        }
+      ],
+      "id": 344,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息345",
+          "type": "text"
+        }
+      ],
+      "id": 345,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复346",
+          "type": "text"
+        }
+      ],
+      "id": 346,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息347",
+          "type": "text"
+        }
+      ],
+      "id": 347,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复348",
+          "type": "text"
+        }
+      ],
+      "id": 348,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息349",
+          "type": "text"
+        }
+      ],
+      "id": 349,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复350",
+          "type": "text"
+        }
+      ],
+      "id": 350,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息351",
+          "type": "text"
+        }
+      ],
+      "id": 351,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复352",
+          "type": "text"
+        }
+      ],
+      "id": 352,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息353",
+          "type": "text"
+        }
+      ],
+      "id": 353,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复354",
+          "type": "text"
+        }
+      ],
+      "id": 354,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息355",
+          "type": "text"
+        }
+      ],
+      "id": 355,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复356",
+          "type": "text"
+        }
+      ],
+      "id": 356,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息357",
+          "type": "text"
+        }
+      ],
+      "id": 357,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复358",
+          "type": "text"
+        }
+      ],
+      "id": 358,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息359",
+          "type": "text"
+        }
+      ],
+      "id": 359,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复360",
+          "type": "text"
+        }
+      ],
+      "id": 360,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息361",
+          "type": "text"
+        }
+      ],
+      "id": 361,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复362",
+          "type": "text"
+        }
+      ],
+      "id": 362,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息363",
+          "type": "text"
+        }
+      ],
+      "id": 363,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复364",
+          "type": "text"
+        }
+      ],
+      "id": 364,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息365",
+          "type": "text"
+        }
+      ],
+      "id": 365,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复366",
+          "type": "text"
+        }
+      ],
+      "id": 366,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息367",
+          "type": "text"
+        }
+      ],
+      "id": 367,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复368",
+          "type": "text"
+        }
+      ],
+      "id": 368,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息369",
+          "type": "text"
+        }
+      ],
+      "id": 369,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复370",
+          "type": "text"
+        }
+      ],
+      "id": 370,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息371",
+          "type": "text"
+        }
+      ],
+      "id": 371,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复372",
+          "type": "text"
+        }
+      ],
+      "id": 372,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息373",
+          "type": "text"
+        }
+      ],
+      "id": 373,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复374",
+          "type": "text"
+        }
+      ],
+      "id": 374,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息375",
+          "type": "text"
+        }
+      ],
+      "id": 375,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复376",
+          "type": "text"
+        }
+      ],
+      "id": 376,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息377",
+          "type": "text"
+        }
+      ],
+      "id": 377,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复378",
+          "type": "text"
+        }
+      ],
+      "id": 378,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息379",
+          "type": "text"
+        }
+      ],
+      "id": 379,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复380",
+          "type": "text"
+        }
+      ],
+      "id": 380,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息381",
+          "type": "text"
+        }
+      ],
+      "id": 381,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复382",
+          "type": "text"
+        }
+      ],
+      "id": 382,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息383",
+          "type": "text"
+        }
+      ],
+      "id": 383,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复384",
+          "type": "text"
+        }
+      ],
+      "id": 384,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息385",
+          "type": "text"
+        }
+      ],
+      "id": 385,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复386",
+          "type": "text"
+        }
+      ],
+      "id": 386,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息387",
+          "type": "text"
+        }
+      ],
+      "id": 387,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复388",
+          "type": "text"
+        }
+      ],
+      "id": 388,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息389",
+          "type": "text"
+        }
+      ],
+      "id": 389,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复390",
+          "type": "text"
+        }
+      ],
+      "id": 390,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息391",
+          "type": "text"
+        }
+      ],
+      "id": 391,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复392",
+          "type": "text"
+        }
+      ],
+      "id": 392,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息393",
+          "type": "text"
+        }
+      ],
+      "id": 393,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复394",
+          "type": "text"
+        }
+      ],
+      "id": 394,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息395",
+          "type": "text"
+        }
+      ],
+      "id": 395,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复396",
+          "type": "text"
+        }
+      ],
+      "id": 396,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息397",
+          "type": "text"
+        }
+      ],
+      "id": 397,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复398",
+          "type": "text"
+        }
+      ],
+      "id": 398,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "call_id": "call-x",
+          "input": {
+            "path": "/tmp/cross-page-a"
+          },
+          "name": "file_read",
+          "type": "tool_use"
+        }
+      ],
+      "id": 399,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复400",
+          "type": "text"
+        }
+      ],
+      "id": 400,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "call_id": "call-x",
+          "content": "cross-page result content for call-x",
+          "type": "tool_result"
+        }
+      ],
+      "id": 401,
+      "origin": "tool_output",
+      "role": "tool"
+    },
+    {
+      "blocks": [
+        {
+          "call_id": "call-y",
+          "input": {
+            "path": "/tmp/same-page"
+          },
+          "name": "file_read",
+          "type": "tool_use"
+        }
+      ],
+      "id": 402,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "call_id": "call-y",
+          "content": "same-page result for call-y",
+          "type": "tool_result"
+        }
+      ],
+      "id": 403,
+      "origin": "tool_output",
+      "role": "tool"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复404",
+          "type": "text"
+        }
+      ],
+      "id": 404,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息405",
+          "type": "text"
+        }
+      ],
+      "id": 405,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复406",
+          "type": "text"
+        }
+      ],
+      "id": 406,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息407",
+          "type": "text"
+        }
+      ],
+      "id": 407,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复408",
+          "type": "text"
+        }
+      ],
+      "id": 408,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息409",
+          "type": "text"
+        }
+      ],
+      "id": 409,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复410",
+          "type": "text"
+        }
+      ],
+      "id": 410,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息411",
+          "type": "text"
+        }
+      ],
+      "id": 411,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复412",
+          "type": "text"
+        }
+      ],
+      "id": 412,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息413",
+          "type": "text"
+        }
+      ],
+      "id": 413,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复414",
+          "type": "text"
+        }
+      ],
+      "id": 414,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息415",
+          "type": "text"
+        }
+      ],
+      "id": 415,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复416",
+          "type": "text"
+        }
+      ],
+      "id": 416,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息417",
+          "type": "text"
+        }
+      ],
+      "id": 417,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复418",
+          "type": "text"
+        }
+      ],
+      "id": 418,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息419",
+          "type": "text"
+        }
+      ],
+      "id": 419,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复420",
+          "type": "text"
+        }
+      ],
+      "id": 420,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息421",
+          "type": "text"
+        }
+      ],
+      "id": 421,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复422",
+          "type": "text"
+        }
+      ],
+      "id": 422,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息423",
+          "type": "text"
+        }
+      ],
+      "id": 423,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复424",
+          "type": "text"
+        }
+      ],
+      "id": 424,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息425",
+          "type": "text"
+        }
+      ],
+      "id": 425,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复426",
+          "type": "text"
+        }
+      ],
+      "id": 426,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息427",
+          "type": "text"
+        }
+      ],
+      "id": 427,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复428",
+          "type": "text"
+        }
+      ],
+      "id": 428,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息429",
+          "type": "text"
+        }
+      ],
+      "id": 429,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复430",
+          "type": "text"
+        }
+      ],
+      "id": 430,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息431",
+          "type": "text"
+        }
+      ],
+      "id": 431,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复432",
+          "type": "text"
+        }
+      ],
+      "id": 432,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息433",
+          "type": "text"
+        }
+      ],
+      "id": 433,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复434",
+          "type": "text"
+        }
+      ],
+      "id": 434,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息435",
+          "type": "text"
+        }
+      ],
+      "id": 435,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复436",
+          "type": "text"
+        }
+      ],
+      "id": 436,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息437",
+          "type": "text"
+        }
+      ],
+      "id": 437,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复438",
+          "type": "text"
+        }
+      ],
+      "id": 438,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息439",
+          "type": "text"
+        }
+      ],
+      "id": 439,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复440",
+          "type": "text"
+        }
+      ],
+      "id": 440,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息441",
+          "type": "text"
+        }
+      ],
+      "id": 441,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复442",
+          "type": "text"
+        }
+      ],
+      "id": 442,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息443",
+          "type": "text"
+        }
+      ],
+      "id": 443,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复444",
+          "type": "text"
+        }
+      ],
+      "id": 444,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息445",
+          "type": "text"
+        }
+      ],
+      "id": 445,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复446",
+          "type": "text"
+        }
+      ],
+      "id": 446,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息447",
+          "type": "text"
+        }
+      ],
+      "id": 447,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复448",
+          "type": "text"
+        }
+      ],
+      "id": 448,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息449",
+          "type": "text"
+        }
+      ],
+      "id": 449,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复450",
+          "type": "text"
+        }
+      ],
+      "id": 450,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息451",
+          "type": "text"
+        }
+      ],
+      "id": 451,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复452",
+          "type": "text"
+        }
+      ],
+      "id": 452,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息453",
+          "type": "text"
+        }
+      ],
+      "id": 453,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复454",
+          "type": "text"
+        }
+      ],
+      "id": 454,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息455",
+          "type": "text"
+        }
+      ],
+      "id": 455,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复456",
+          "type": "text"
+        }
+      ],
+      "id": 456,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息457",
+          "type": "text"
+        }
+      ],
+      "id": 457,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复458",
+          "type": "text"
+        }
+      ],
+      "id": 458,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息459",
+          "type": "text"
+        }
+      ],
+      "id": 459,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复460",
+          "type": "text"
+        }
+      ],
+      "id": 460,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息461",
+          "type": "text"
+        }
+      ],
+      "id": 461,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复462",
+          "type": "text"
+        }
+      ],
+      "id": 462,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息463",
+          "type": "text"
+        }
+      ],
+      "id": 463,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复464",
+          "type": "text"
+        }
+      ],
+      "id": 464,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息465",
+          "type": "text"
+        }
+      ],
+      "id": 465,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复466",
+          "type": "text"
+        }
+      ],
+      "id": 466,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息467",
+          "type": "text"
+        }
+      ],
+      "id": 467,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复468",
+          "type": "text"
+        }
+      ],
+      "id": 468,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息469",
+          "type": "text"
+        }
+      ],
+      "id": 469,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复470",
+          "type": "text"
+        }
+      ],
+      "id": 470,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息471",
+          "type": "text"
+        }
+      ],
+      "id": 471,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复472",
+          "type": "text"
+        }
+      ],
+      "id": 472,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息473",
+          "type": "text"
+        }
+      ],
+      "id": 473,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复474",
+          "type": "text"
+        }
+      ],
+      "id": 474,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息475",
+          "type": "text"
+        }
+      ],
+      "id": 475,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复476",
+          "type": "text"
+        }
+      ],
+      "id": 476,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息477",
+          "type": "text"
+        }
+      ],
+      "id": 477,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复478",
+          "type": "text"
+        }
+      ],
+      "id": 478,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息479",
+          "type": "text"
+        }
+      ],
+      "id": 479,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复480",
+          "type": "text"
+        }
+      ],
+      "id": 480,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息481",
+          "type": "text"
+        }
+      ],
+      "id": 481,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复482",
+          "type": "text"
+        }
+      ],
+      "id": 482,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息483",
+          "type": "text"
+        }
+      ],
+      "id": 483,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复484",
+          "type": "text"
+        }
+      ],
+      "id": 484,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息485",
+          "type": "text"
+        }
+      ],
+      "id": 485,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复486",
+          "type": "text"
+        }
+      ],
+      "id": 486,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息487",
+          "type": "text"
+        }
+      ],
+      "id": 487,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复488",
+          "type": "text"
+        }
+      ],
+      "id": 488,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息489",
+          "type": "text"
+        }
+      ],
+      "id": 489,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复490",
+          "type": "text"
+        }
+      ],
+      "id": 490,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息491",
+          "type": "text"
+        }
+      ],
+      "id": 491,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复492",
+          "type": "text"
+        }
+      ],
+      "id": 492,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息493",
+          "type": "text"
+        }
+      ],
+      "id": 493,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复494",
+          "type": "text"
+        }
+      ],
+      "id": 494,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息495",
+          "type": "text"
+        }
+      ],
+      "id": 495,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复496",
+          "type": "text"
+        }
+      ],
+      "id": 496,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息497",
+          "type": "text"
+        }
+      ],
+      "id": 497,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复498",
+          "type": "text"
+        }
+      ],
+      "id": 498,
+      "origin": "model_output",
+      "role": "assistant"
+    },
+    {
+      "blocks": [
+        {
+          "text": "用户消息499",
+          "type": "text"
+        }
+      ],
+      "id": 499,
+      "origin": "user_input",
+      "role": "user"
+    },
+    {
+      "blocks": [
+        {
+          "text": "助手回复500",
+          "type": "text"
+        }
+      ],
+      "id": 500,
+      "origin": "model_output",
+      "role": "assistant"
+    }
+  ],
+  "pageSize": 100,
+  "pages": [
+    {
+      "firstMessageId": 401,
+      "hasMoreBefore": true,
+      "lastMessageId": 500,
+      "legacyFormat": false,
+      "rows": [
+        {
+          "callId": "call-y",
+          "input": {
+            "path": "/tmp/same-page"
+          },
+          "kind": "toolCall",
+          "messageId": 402,
+          "name": "file_read",
+          "result": {
+            "isError": false,
+            "messageId": 403,
+            "preview": "same-page result for call-y",
+            "truncated": false
+          }
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 404,
+          "text": "助手回复404"
+        },
+        {
+          "kind": "user",
+          "messageId": 405,
+          "text": "用户消息405"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 406,
+          "text": "助手回复406"
+        },
+        {
+          "kind": "user",
+          "messageId": 407,
+          "text": "用户消息407"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 408,
+          "text": "助手回复408"
+        },
+        {
+          "kind": "user",
+          "messageId": 409,
+          "text": "用户消息409"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 410,
+          "text": "助手回复410"
+        },
+        {
+          "kind": "user",
+          "messageId": 411,
+          "text": "用户消息411"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 412,
+          "text": "助手回复412"
+        },
+        {
+          "kind": "user",
+          "messageId": 413,
+          "text": "用户消息413"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 414,
+          "text": "助手回复414"
+        },
+        {
+          "kind": "user",
+          "messageId": 415,
+          "text": "用户消息415"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 416,
+          "text": "助手回复416"
+        },
+        {
+          "kind": "user",
+          "messageId": 417,
+          "text": "用户消息417"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 418,
+          "text": "助手回复418"
+        },
+        {
+          "kind": "user",
+          "messageId": 419,
+          "text": "用户消息419"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 420,
+          "text": "助手回复420"
+        },
+        {
+          "kind": "user",
+          "messageId": 421,
+          "text": "用户消息421"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 422,
+          "text": "助手回复422"
+        },
+        {
+          "kind": "user",
+          "messageId": 423,
+          "text": "用户消息423"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 424,
+          "text": "助手回复424"
+        },
+        {
+          "kind": "user",
+          "messageId": 425,
+          "text": "用户消息425"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 426,
+          "text": "助手回复426"
+        },
+        {
+          "kind": "user",
+          "messageId": 427,
+          "text": "用户消息427"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 428,
+          "text": "助手回复428"
+        },
+        {
+          "kind": "user",
+          "messageId": 429,
+          "text": "用户消息429"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 430,
+          "text": "助手回复430"
+        },
+        {
+          "kind": "user",
+          "messageId": 431,
+          "text": "用户消息431"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 432,
+          "text": "助手回复432"
+        },
+        {
+          "kind": "user",
+          "messageId": 433,
+          "text": "用户消息433"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 434,
+          "text": "助手回复434"
+        },
+        {
+          "kind": "user",
+          "messageId": 435,
+          "text": "用户消息435"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 436,
+          "text": "助手回复436"
+        },
+        {
+          "kind": "user",
+          "messageId": 437,
+          "text": "用户消息437"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 438,
+          "text": "助手回复438"
+        },
+        {
+          "kind": "user",
+          "messageId": 439,
+          "text": "用户消息439"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 440,
+          "text": "助手回复440"
+        },
+        {
+          "kind": "user",
+          "messageId": 441,
+          "text": "用户消息441"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 442,
+          "text": "助手回复442"
+        },
+        {
+          "kind": "user",
+          "messageId": 443,
+          "text": "用户消息443"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 444,
+          "text": "助手回复444"
+        },
+        {
+          "kind": "user",
+          "messageId": 445,
+          "text": "用户消息445"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 446,
+          "text": "助手回复446"
+        },
+        {
+          "kind": "user",
+          "messageId": 447,
+          "text": "用户消息447"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 448,
+          "text": "助手回复448"
+        },
+        {
+          "kind": "user",
+          "messageId": 449,
+          "text": "用户消息449"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 450,
+          "text": "助手回复450"
+        },
+        {
+          "kind": "user",
+          "messageId": 451,
+          "text": "用户消息451"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 452,
+          "text": "助手回复452"
+        },
+        {
+          "kind": "user",
+          "messageId": 453,
+          "text": "用户消息453"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 454,
+          "text": "助手回复454"
+        },
+        {
+          "kind": "user",
+          "messageId": 455,
+          "text": "用户消息455"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 456,
+          "text": "助手回复456"
+        },
+        {
+          "kind": "user",
+          "messageId": 457,
+          "text": "用户消息457"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 458,
+          "text": "助手回复458"
+        },
+        {
+          "kind": "user",
+          "messageId": 459,
+          "text": "用户消息459"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 460,
+          "text": "助手回复460"
+        },
+        {
+          "kind": "user",
+          "messageId": 461,
+          "text": "用户消息461"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 462,
+          "text": "助手回复462"
+        },
+        {
+          "kind": "user",
+          "messageId": 463,
+          "text": "用户消息463"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 464,
+          "text": "助手回复464"
+        },
+        {
+          "kind": "user",
+          "messageId": 465,
+          "text": "用户消息465"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 466,
+          "text": "助手回复466"
+        },
+        {
+          "kind": "user",
+          "messageId": 467,
+          "text": "用户消息467"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 468,
+          "text": "助手回复468"
+        },
+        {
+          "kind": "user",
+          "messageId": 469,
+          "text": "用户消息469"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 470,
+          "text": "助手回复470"
+        },
+        {
+          "kind": "user",
+          "messageId": 471,
+          "text": "用户消息471"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 472,
+          "text": "助手回复472"
+        },
+        {
+          "kind": "user",
+          "messageId": 473,
+          "text": "用户消息473"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 474,
+          "text": "助手回复474"
+        },
+        {
+          "kind": "user",
+          "messageId": 475,
+          "text": "用户消息475"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 476,
+          "text": "助手回复476"
+        },
+        {
+          "kind": "user",
+          "messageId": 477,
+          "text": "用户消息477"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 478,
+          "text": "助手回复478"
+        },
+        {
+          "kind": "user",
+          "messageId": 479,
+          "text": "用户消息479"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 480,
+          "text": "助手回复480"
+        },
+        {
+          "kind": "user",
+          "messageId": 481,
+          "text": "用户消息481"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 482,
+          "text": "助手回复482"
+        },
+        {
+          "kind": "user",
+          "messageId": 483,
+          "text": "用户消息483"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 484,
+          "text": "助手回复484"
+        },
+        {
+          "kind": "user",
+          "messageId": 485,
+          "text": "用户消息485"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 486,
+          "text": "助手回复486"
+        },
+        {
+          "kind": "user",
+          "messageId": 487,
+          "text": "用户消息487"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 488,
+          "text": "助手回复488"
+        },
+        {
+          "kind": "user",
+          "messageId": 489,
+          "text": "用户消息489"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 490,
+          "text": "助手回复490"
+        },
+        {
+          "kind": "user",
+          "messageId": 491,
+          "text": "用户消息491"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 492,
+          "text": "助手回复492"
+        },
+        {
+          "kind": "user",
+          "messageId": 493,
+          "text": "用户消息493"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 494,
+          "text": "助手回复494"
+        },
+        {
+          "kind": "user",
+          "messageId": 495,
+          "text": "用户消息495"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 496,
+          "text": "助手回复496"
+        },
+        {
+          "kind": "user",
+          "messageId": 497,
+          "text": "用户消息497"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 498,
+          "text": "助手回复498"
+        },
+        {
+          "kind": "user",
+          "messageId": 499,
+          "text": "用户消息499"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 500,
+          "text": "助手回复500"
+        }
+      ]
+    },
+    {
+      "firstMessageId": 301,
+      "hasMoreBefore": true,
+      "lastMessageId": 400,
+      "legacyFormat": false,
+      "rows": [
+        {
+          "kind": "user",
+          "messageId": 301,
+          "text": "用户消息301"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 302,
+          "text": "助手回复302"
+        },
+        {
+          "kind": "user",
+          "messageId": 303,
+          "text": "用户消息303"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 304,
+          "text": "助手回复304"
+        },
+        {
+          "kind": "user",
+          "messageId": 305,
+          "text": "用户消息305"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 306,
+          "text": "助手回复306"
+        },
+        {
+          "kind": "user",
+          "messageId": 307,
+          "text": "用户消息307"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 308,
+          "text": "助手回复308"
+        },
+        {
+          "kind": "user",
+          "messageId": 309,
+          "text": "用户消息309"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 310,
+          "text": "助手回复310"
+        },
+        {
+          "kind": "user",
+          "messageId": 311,
+          "text": "用户消息311"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 312,
+          "text": "助手回复312"
+        },
+        {
+          "kind": "user",
+          "messageId": 313,
+          "text": "用户消息313"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 314,
+          "text": "助手回复314"
+        },
+        {
+          "kind": "user",
+          "messageId": 315,
+          "text": "用户消息315"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 316,
+          "text": "助手回复316"
+        },
+        {
+          "kind": "user",
+          "messageId": 317,
+          "text": "用户消息317"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 318,
+          "text": "助手回复318"
+        },
+        {
+          "kind": "user",
+          "messageId": 319,
+          "text": "用户消息319"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 320,
+          "text": "助手回复320"
+        },
+        {
+          "kind": "user",
+          "messageId": 321,
+          "text": "用户消息321"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 322,
+          "text": "助手回复322"
+        },
+        {
+          "kind": "user",
+          "messageId": 323,
+          "text": "用户消息323"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 324,
+          "text": "助手回复324"
+        },
+        {
+          "kind": "user",
+          "messageId": 325,
+          "text": "用户消息325"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 326,
+          "text": "助手回复326"
+        },
+        {
+          "kind": "user",
+          "messageId": 327,
+          "text": "用户消息327"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 328,
+          "text": "助手回复328"
+        },
+        {
+          "kind": "user",
+          "messageId": 329,
+          "text": "用户消息329"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 330,
+          "text": "助手回复330"
+        },
+        {
+          "kind": "user",
+          "messageId": 331,
+          "text": "用户消息331"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 332,
+          "text": "助手回复332"
+        },
+        {
+          "kind": "user",
+          "messageId": 333,
+          "text": "用户消息333"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 334,
+          "text": "助手回复334"
+        },
+        {
+          "kind": "user",
+          "messageId": 335,
+          "text": "用户消息335"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 336,
+          "text": "助手回复336"
+        },
+        {
+          "kind": "user",
+          "messageId": 337,
+          "text": "用户消息337"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 338,
+          "text": "助手回复338"
+        },
+        {
+          "kind": "user",
+          "messageId": 339,
+          "text": "用户消息339"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 340,
+          "text": "助手回复340"
+        },
+        {
+          "kind": "user",
+          "messageId": 341,
+          "text": "用户消息341"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 342,
+          "text": "助手回复342"
+        },
+        {
+          "kind": "user",
+          "messageId": 343,
+          "text": "用户消息343"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 344,
+          "text": "助手回复344"
+        },
+        {
+          "kind": "user",
+          "messageId": 345,
+          "text": "用户消息345"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 346,
+          "text": "助手回复346"
+        },
+        {
+          "kind": "user",
+          "messageId": 347,
+          "text": "用户消息347"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 348,
+          "text": "助手回复348"
+        },
+        {
+          "kind": "user",
+          "messageId": 349,
+          "text": "用户消息349"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 350,
+          "text": "助手回复350"
+        },
+        {
+          "kind": "user",
+          "messageId": 351,
+          "text": "用户消息351"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 352,
+          "text": "助手回复352"
+        },
+        {
+          "kind": "user",
+          "messageId": 353,
+          "text": "用户消息353"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 354,
+          "text": "助手回复354"
+        },
+        {
+          "kind": "user",
+          "messageId": 355,
+          "text": "用户消息355"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 356,
+          "text": "助手回复356"
+        },
+        {
+          "kind": "user",
+          "messageId": 357,
+          "text": "用户消息357"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 358,
+          "text": "助手回复358"
+        },
+        {
+          "kind": "user",
+          "messageId": 359,
+          "text": "用户消息359"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 360,
+          "text": "助手回复360"
+        },
+        {
+          "kind": "user",
+          "messageId": 361,
+          "text": "用户消息361"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 362,
+          "text": "助手回复362"
+        },
+        {
+          "kind": "user",
+          "messageId": 363,
+          "text": "用户消息363"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 364,
+          "text": "助手回复364"
+        },
+        {
+          "kind": "user",
+          "messageId": 365,
+          "text": "用户消息365"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 366,
+          "text": "助手回复366"
+        },
+        {
+          "kind": "user",
+          "messageId": 367,
+          "text": "用户消息367"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 368,
+          "text": "助手回复368"
+        },
+        {
+          "kind": "user",
+          "messageId": 369,
+          "text": "用户消息369"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 370,
+          "text": "助手回复370"
+        },
+        {
+          "kind": "user",
+          "messageId": 371,
+          "text": "用户消息371"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 372,
+          "text": "助手回复372"
+        },
+        {
+          "kind": "user",
+          "messageId": 373,
+          "text": "用户消息373"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 374,
+          "text": "助手回复374"
+        },
+        {
+          "kind": "user",
+          "messageId": 375,
+          "text": "用户消息375"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 376,
+          "text": "助手回复376"
+        },
+        {
+          "kind": "user",
+          "messageId": 377,
+          "text": "用户消息377"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 378,
+          "text": "助手回复378"
+        },
+        {
+          "kind": "user",
+          "messageId": 379,
+          "text": "用户消息379"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 380,
+          "text": "助手回复380"
+        },
+        {
+          "kind": "user",
+          "messageId": 381,
+          "text": "用户消息381"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 382,
+          "text": "助手回复382"
+        },
+        {
+          "kind": "user",
+          "messageId": 383,
+          "text": "用户消息383"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 384,
+          "text": "助手回复384"
+        },
+        {
+          "kind": "user",
+          "messageId": 385,
+          "text": "用户消息385"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 386,
+          "text": "助手回复386"
+        },
+        {
+          "kind": "user",
+          "messageId": 387,
+          "text": "用户消息387"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 388,
+          "text": "助手回复388"
+        },
+        {
+          "kind": "user",
+          "messageId": 389,
+          "text": "用户消息389"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 390,
+          "text": "助手回复390"
+        },
+        {
+          "kind": "user",
+          "messageId": 391,
+          "text": "用户消息391"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 392,
+          "text": "助手回复392"
+        },
+        {
+          "kind": "user",
+          "messageId": 393,
+          "text": "用户消息393"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 394,
+          "text": "助手回复394"
+        },
+        {
+          "kind": "user",
+          "messageId": 395,
+          "text": "用户消息395"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 396,
+          "text": "助手回复396"
+        },
+        {
+          "kind": "user",
+          "messageId": 397,
+          "text": "用户消息397"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 398,
+          "text": "助手回复398"
+        },
+        {
+          "callId": "call-x",
+          "input": {
+            "path": "/tmp/cross-page-a"
+          },
+          "kind": "toolCall",
+          "messageId": 399,
+          "name": "file_read",
+          "result": {
+            "isError": false,
+            "messageId": 401,
+            "preview": "cross-page result content for call-x",
+            "truncated": false
+          }
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 400,
+          "text": "助手回复400"
+        }
+      ]
+    },
+    {
+      "firstMessageId": 201,
+      "hasMoreBefore": true,
+      "lastMessageId": 300,
+      "legacyFormat": false,
+      "rows": [
+        {
+          "kind": "user",
+          "messageId": 201,
+          "text": "用户消息201"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 202,
+          "text": "助手回复202"
+        },
+        {
+          "kind": "user",
+          "messageId": 203,
+          "text": "用户消息203"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 204,
+          "text": "助手回复204"
+        },
+        {
+          "kind": "user",
+          "messageId": 205,
+          "text": "用户消息205"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 206,
+          "text": "助手回复206"
+        },
+        {
+          "kind": "user",
+          "messageId": 207,
+          "text": "用户消息207"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 208,
+          "text": "助手回复208"
+        },
+        {
+          "kind": "user",
+          "messageId": 209,
+          "text": "用户消息209"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 210,
+          "text": "助手回复210"
+        },
+        {
+          "kind": "user",
+          "messageId": 211,
+          "text": "用户消息211"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 212,
+          "text": "助手回复212"
+        },
+        {
+          "kind": "user",
+          "messageId": 213,
+          "text": "用户消息213"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 214,
+          "text": "助手回复214"
+        },
+        {
+          "kind": "user",
+          "messageId": 215,
+          "text": "用户消息215"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 216,
+          "text": "助手回复216"
+        },
+        {
+          "kind": "user",
+          "messageId": 217,
+          "text": "用户消息217"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 218,
+          "text": "助手回复218"
+        },
+        {
+          "kind": "user",
+          "messageId": 219,
+          "text": "用户消息219"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 220,
+          "text": "助手回复220"
+        },
+        {
+          "kind": "user",
+          "messageId": 221,
+          "text": "用户消息221"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 222,
+          "text": "助手回复222"
+        },
+        {
+          "kind": "user",
+          "messageId": 223,
+          "text": "用户消息223"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 224,
+          "text": "助手回复224"
+        },
+        {
+          "kind": "user",
+          "messageId": 225,
+          "text": "用户消息225"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 226,
+          "text": "助手回复226"
+        },
+        {
+          "kind": "user",
+          "messageId": 227,
+          "text": "用户消息227"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 228,
+          "text": "助手回复228"
+        },
+        {
+          "kind": "user",
+          "messageId": 229,
+          "text": "用户消息229"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 230,
+          "text": "助手回复230"
+        },
+        {
+          "kind": "user",
+          "messageId": 231,
+          "text": "用户消息231"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 232,
+          "text": "助手回复232"
+        },
+        {
+          "kind": "user",
+          "messageId": 233,
+          "text": "用户消息233"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 234,
+          "text": "助手回复234"
+        },
+        {
+          "kind": "user",
+          "messageId": 235,
+          "text": "用户消息235"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 236,
+          "text": "助手回复236"
+        },
+        {
+          "kind": "user",
+          "messageId": 237,
+          "text": "用户消息237"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 238,
+          "text": "助手回复238"
+        },
+        {
+          "kind": "user",
+          "messageId": 239,
+          "text": "用户消息239"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 240,
+          "text": "助手回复240"
+        },
+        {
+          "kind": "user",
+          "messageId": 241,
+          "text": "用户消息241"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 242,
+          "text": "助手回复242"
+        },
+        {
+          "kind": "user",
+          "messageId": 243,
+          "text": "用户消息243"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 244,
+          "text": "助手回复244"
+        },
+        {
+          "kind": "user",
+          "messageId": 245,
+          "text": "用户消息245"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 246,
+          "text": "助手回复246"
+        },
+        {
+          "kind": "user",
+          "messageId": 247,
+          "text": "用户消息247"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 248,
+          "text": "助手回复248"
+        },
+        {
+          "kind": "user",
+          "messageId": 249,
+          "text": "用户消息249"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 250,
+          "text": "助手回复250"
+        },
+        {
+          "kind": "user",
+          "messageId": 251,
+          "text": "用户消息251"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 252,
+          "text": "助手回复252"
+        },
+        {
+          "kind": "user",
+          "messageId": 253,
+          "text": "用户消息253"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 254,
+          "text": "助手回复254"
+        },
+        {
+          "kind": "user",
+          "messageId": 255,
+          "text": "用户消息255"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 256,
+          "text": "助手回复256"
+        },
+        {
+          "kind": "user",
+          "messageId": 257,
+          "text": "用户消息257"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 258,
+          "text": "助手回复258"
+        },
+        {
+          "kind": "user",
+          "messageId": 259,
+          "text": "用户消息259"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 260,
+          "text": "助手回复260"
+        },
+        {
+          "kind": "user",
+          "messageId": 261,
+          "text": "用户消息261"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 262,
+          "text": "助手回复262"
+        },
+        {
+          "kind": "user",
+          "messageId": 263,
+          "text": "用户消息263"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 264,
+          "text": "助手回复264"
+        },
+        {
+          "kind": "user",
+          "messageId": 265,
+          "text": "用户消息265"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 266,
+          "text": "助手回复266"
+        },
+        {
+          "kind": "user",
+          "messageId": 267,
+          "text": "用户消息267"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 268,
+          "text": "助手回复268"
+        },
+        {
+          "kind": "user",
+          "messageId": 269,
+          "text": "用户消息269"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 270,
+          "text": "助手回复270"
+        },
+        {
+          "kind": "user",
+          "messageId": 271,
+          "text": "用户消息271"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 272,
+          "text": "助手回复272"
+        },
+        {
+          "kind": "user",
+          "messageId": 273,
+          "text": "用户消息273"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 274,
+          "text": "助手回复274"
+        },
+        {
+          "kind": "user",
+          "messageId": 275,
+          "text": "用户消息275"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 276,
+          "text": "助手回复276"
+        },
+        {
+          "kind": "user",
+          "messageId": 277,
+          "text": "用户消息277"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 278,
+          "text": "助手回复278"
+        },
+        {
+          "kind": "user",
+          "messageId": 279,
+          "text": "用户消息279"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 280,
+          "text": "助手回复280"
+        },
+        {
+          "kind": "user",
+          "messageId": 281,
+          "text": "用户消息281"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 282,
+          "text": "助手回复282"
+        },
+        {
+          "kind": "user",
+          "messageId": 283,
+          "text": "用户消息283"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 284,
+          "text": "助手回复284"
+        },
+        {
+          "kind": "user",
+          "messageId": 285,
+          "text": "用户消息285"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 286,
+          "text": "助手回复286"
+        },
+        {
+          "kind": "user",
+          "messageId": 287,
+          "text": "用户消息287"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 288,
+          "text": "助手回复288"
+        },
+        {
+          "kind": "user",
+          "messageId": 289,
+          "text": "用户消息289"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 290,
+          "text": "助手回复290"
+        },
+        {
+          "kind": "user",
+          "messageId": 291,
+          "text": "用户消息291"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 292,
+          "text": "助手回复292"
+        },
+        {
+          "kind": "user",
+          "messageId": 293,
+          "text": "用户消息293"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 294,
+          "text": "助手回复294"
+        },
+        {
+          "kind": "user",
+          "messageId": 295,
+          "text": "用户消息295"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 296,
+          "text": "助手回复296"
+        },
+        {
+          "kind": "user",
+          "messageId": 297,
+          "text": "用户消息297"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 298,
+          "text": "助手回复298"
+        },
+        {
+          "kind": "user",
+          "messageId": 299,
+          "text": "用户消息299"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 300,
+          "text": "助手回复300"
+        }
+      ]
+    },
+    {
+      "firstMessageId": 101,
+      "hasMoreBefore": true,
+      "lastMessageId": 200,
+      "legacyFormat": false,
+      "rows": [
+        {
+          "kind": "user",
+          "messageId": 101,
+          "text": "用户消息101"
+        },
+        {
+          "content": {
+            "text": "消息102的思考块"
+          },
+          "kind": "other",
+          "label": "thinking",
+          "messageId": 102
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 102,
+          "text": "消息102的正文块"
+        },
+        {
+          "kind": "user",
+          "messageId": 103,
+          "text": "用户消息103"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 104,
+          "text": "助手回复104"
+        },
+        {
+          "kind": "user",
+          "messageId": 105,
+          "text": "同文不同ID的相同文本"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 106,
+          "text": "助手回复106"
+        },
+        {
+          "kind": "user",
+          "messageId": 107,
+          "text": "用户消息107"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 108,
+          "text": "助手回复108"
+        },
+        {
+          "kind": "user",
+          "messageId": 109,
+          "text": "用户消息109"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 110,
+          "text": "助手回复110"
+        },
+        {
+          "kind": "user",
+          "messageId": 111,
+          "text": "用户消息111"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 112,
+          "text": "助手回复112"
+        },
+        {
+          "kind": "user",
+          "messageId": 113,
+          "text": "用户消息113"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 114,
+          "text": "助手回复114"
+        },
+        {
+          "kind": "user",
+          "messageId": 115,
+          "text": "用户消息115"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 116,
+          "text": "助手回复116"
+        },
+        {
+          "kind": "user",
+          "messageId": 117,
+          "text": "用户消息117"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 118,
+          "text": "助手回复118"
+        },
+        {
+          "kind": "user",
+          "messageId": 119,
+          "text": "用户消息119"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 120,
+          "text": "助手回复120"
+        },
+        {
+          "kind": "user",
+          "messageId": 121,
+          "text": "用户消息121"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 122,
+          "text": "助手回复122"
+        },
+        {
+          "kind": "user",
+          "messageId": 123,
+          "text": "用户消息123"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 124,
+          "text": "助手回复124"
+        },
+        {
+          "kind": "user",
+          "messageId": 125,
+          "text": "用户消息125"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 126,
+          "text": "助手回复126"
+        },
+        {
+          "kind": "user",
+          "messageId": 127,
+          "text": "用户消息127"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 128,
+          "text": "助手回复128"
+        },
+        {
+          "kind": "user",
+          "messageId": 129,
+          "text": "用户消息129"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 130,
+          "text": "助手回复130"
+        },
+        {
+          "kind": "user",
+          "messageId": 131,
+          "text": "用户消息131"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 132,
+          "text": "助手回复132"
+        },
+        {
+          "kind": "user",
+          "messageId": 133,
+          "text": "用户消息133"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 134,
+          "text": "助手回复134"
+        },
+        {
+          "kind": "user",
+          "messageId": 135,
+          "text": "用户消息135"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 136,
+          "text": "助手回复136"
+        },
+        {
+          "kind": "user",
+          "messageId": 137,
+          "text": "用户消息137"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 138,
+          "text": "助手回复138"
+        },
+        {
+          "kind": "user",
+          "messageId": 139,
+          "text": "用户消息139"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 140,
+          "text": "助手回复140"
+        },
+        {
+          "kind": "user",
+          "messageId": 141,
+          "text": "用户消息141"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 142,
+          "text": "助手回复142"
+        },
+        {
+          "kind": "user",
+          "messageId": 143,
+          "text": "用户消息143"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 144,
+          "text": "助手回复144"
+        },
+        {
+          "kind": "user",
+          "messageId": 145,
+          "text": "用户消息145"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 146,
+          "text": "助手回复146"
+        },
+        {
+          "kind": "user",
+          "messageId": 147,
+          "text": "用户消息147"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 148,
+          "text": "助手回复148"
+        },
+        {
+          "kind": "user",
+          "messageId": 149,
+          "text": "用户消息149"
+        },
+        {
+          "blockId": "cb-1",
+          "coveredMessages": 11,
+          "kind": "compressionPoint",
+          "summary": "压缩了150到160的探索对话",
+          "topic": "早期探索"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 150,
+          "text": "助手回复150"
+        },
+        {
+          "kind": "user",
+          "messageId": 151,
+          "text": "用户消息151"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 152,
+          "text": "助手回复152"
+        },
+        {
+          "kind": "user",
+          "messageId": 153,
+          "text": "用户消息153"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 154,
+          "text": "助手回复154"
+        },
+        {
+          "kind": "user",
+          "messageId": 155,
+          "text": "用户消息155"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 156,
+          "text": "助手回复156"
+        },
+        {
+          "kind": "user",
+          "messageId": 157,
+          "text": "用户消息157"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 158,
+          "text": "助手回复158"
+        },
+        {
+          "kind": "user",
+          "messageId": 159,
+          "text": "用户消息159"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 160,
+          "text": "助手回复160"
+        },
+        {
+          "kind": "user",
+          "messageId": 161,
+          "text": "用户消息161"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 162,
+          "text": "助手回复162"
+        },
+        {
+          "kind": "user",
+          "messageId": 163,
+          "text": "用户消息163"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 164,
+          "text": "助手回复164"
+        },
+        {
+          "kind": "user",
+          "messageId": 165,
+          "text": "用户消息165"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 166,
+          "text": "助手回复166"
+        },
+        {
+          "kind": "user",
+          "messageId": 167,
+          "text": "用户消息167"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 168,
+          "text": "助手回复168"
+        },
+        {
+          "kind": "user",
+          "messageId": 169,
+          "text": "用户消息169"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 170,
+          "text": "助手回复170"
+        },
+        {
+          "kind": "user",
+          "messageId": 171,
+          "text": "用户消息171"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 172,
+          "text": "助手回复172"
+        },
+        {
+          "kind": "user",
+          "messageId": 173,
+          "text": "用户消息173"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 174,
+          "text": "助手回复174"
+        },
+        {
+          "kind": "user",
+          "messageId": 175,
+          "text": "用户消息175"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 176,
+          "text": "助手回复176"
+        },
+        {
+          "kind": "user",
+          "messageId": 177,
+          "text": "用户消息177"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 178,
+          "text": "助手回复178"
+        },
+        {
+          "kind": "user",
+          "messageId": 179,
+          "text": "用户消息179"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 180,
+          "text": "助手回复180"
+        },
+        {
+          "kind": "user",
+          "messageId": 181,
+          "text": "用户消息181"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 182,
+          "text": "助手回复182"
+        },
+        {
+          "kind": "user",
+          "messageId": 183,
+          "text": "用户消息183"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 184,
+          "text": "助手回复184"
+        },
+        {
+          "kind": "user",
+          "messageId": 185,
+          "text": "用户消息185"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 186,
+          "text": "助手回复186"
+        },
+        {
+          "kind": "user",
+          "messageId": 187,
+          "text": "用户消息187"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 188,
+          "text": "助手回复188"
+        },
+        {
+          "kind": "user",
+          "messageId": 189,
+          "text": "用户消息189"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 190,
+          "text": "助手回复190"
+        },
+        {
+          "kind": "user",
+          "messageId": 191,
+          "text": "用户消息191"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 192,
+          "text": "助手回复192"
+        },
+        {
+          "kind": "user",
+          "messageId": 193,
+          "text": "用户消息193"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 194,
+          "text": "助手回复194"
+        },
+        {
+          "kind": "user",
+          "messageId": 195,
+          "text": "用户消息195"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 196,
+          "text": "助手回复196"
+        },
+        {
+          "kind": "user",
+          "messageId": 197,
+          "text": "用户消息197"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 198,
+          "text": "助手回复198"
+        },
+        {
+          "kind": "user",
+          "messageId": 199,
+          "text": "用户消息199"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 200,
+          "text": "助手回复200"
+        }
+      ]
+    },
+    {
+      "firstMessageId": 1,
+      "hasMoreBefore": false,
+      "lastMessageId": 100,
+      "legacyFormat": false,
+      "rows": [
+        {
+          "kind": "user",
+          "messageId": 1,
+          "text": "用户消息1"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 2,
+          "text": "助手回复2"
+        },
+        {
+          "kind": "user",
+          "messageId": 3,
+          "text": "用户消息3"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 4,
+          "text": "助手回复4"
+        },
+        {
+          "kind": "user",
+          "messageId": 5,
+          "text": "同文不同ID的相同文本"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 6,
+          "text": "助手回复6"
+        },
+        {
+          "kind": "user",
+          "messageId": 7,
+          "text": "用户消息7"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 8,
+          "text": "助手回复8"
+        },
+        {
+          "kind": "user",
+          "messageId": 9,
+          "text": "用户消息9"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 10,
+          "text": "助手回复10"
+        },
+        {
+          "kind": "user",
+          "messageId": 11,
+          "text": "用户消息11"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 12,
+          "text": "助手回复12"
+        },
+        {
+          "kind": "user",
+          "messageId": 13,
+          "text": "用户消息13"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 14,
+          "text": "助手回复14"
+        },
+        {
+          "kind": "user",
+          "messageId": 15,
+          "text": "用户消息15"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 16,
+          "text": "助手回复16"
+        },
+        {
+          "kind": "user",
+          "messageId": 17,
+          "text": "用户消息17"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 18,
+          "text": "助手回复18"
+        },
+        {
+          "kind": "user",
+          "messageId": 19,
+          "text": "用户消息19"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 20,
+          "text": "助手回复20"
+        },
+        {
+          "kind": "user",
+          "messageId": 21,
+          "text": "用户消息21"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 22,
+          "text": "助手回复22"
+        },
+        {
+          "kind": "user",
+          "messageId": 23,
+          "text": "用户消息23"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 24,
+          "text": "助手回复24"
+        },
+        {
+          "kind": "user",
+          "messageId": 25,
+          "text": "用户消息25"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 26,
+          "text": "助手回复26"
+        },
+        {
+          "kind": "user",
+          "messageId": 27,
+          "text": "用户消息27"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 28,
+          "text": "助手回复28"
+        },
+        {
+          "kind": "user",
+          "messageId": 29,
+          "text": "用户消息29"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 30,
+          "text": "助手回复30"
+        },
+        {
+          "kind": "user",
+          "messageId": 31,
+          "text": "用户消息31"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 32,
+          "text": "助手回复32"
+        },
+        {
+          "kind": "user",
+          "messageId": 33,
+          "text": "用户消息33"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 34,
+          "text": "助手回复34"
+        },
+        {
+          "kind": "user",
+          "messageId": 35,
+          "text": "用户消息35"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 36,
+          "text": "助手回复36"
+        },
+        {
+          "kind": "user",
+          "messageId": 37,
+          "text": "用户消息37"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 38,
+          "text": "助手回复38"
+        },
+        {
+          "kind": "user",
+          "messageId": 39,
+          "text": "用户消息39"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 40,
+          "text": "助手回复40"
+        },
+        {
+          "kind": "user",
+          "messageId": 41,
+          "text": "用户消息41"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 42,
+          "text": "助手回复42"
+        },
+        {
+          "kind": "user",
+          "messageId": 43,
+          "text": "用户消息43"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 44,
+          "text": "助手回复44"
+        },
+        {
+          "kind": "user",
+          "messageId": 45,
+          "text": "用户消息45"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 46,
+          "text": "助手回复46"
+        },
+        {
+          "kind": "user",
+          "messageId": 47,
+          "text": "用户消息47"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 48,
+          "text": "助手回复48"
+        },
+        {
+          "kind": "user",
+          "messageId": 49,
+          "text": "用户消息49"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 50,
+          "text": "助手回复50"
+        },
+        {
+          "kind": "user",
+          "messageId": 51,
+          "text": "用户消息51"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 52,
+          "text": "助手回复52"
+        },
+        {
+          "kind": "user",
+          "messageId": 53,
+          "text": "用户消息53"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 54,
+          "text": "助手回复54"
+        },
+        {
+          "kind": "user",
+          "messageId": 55,
+          "text": "用户消息55"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 56,
+          "text": "助手回复56"
+        },
+        {
+          "kind": "user",
+          "messageId": 57,
+          "text": "用户消息57"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 58,
+          "text": "助手回复58"
+        },
+        {
+          "kind": "user",
+          "messageId": 59,
+          "text": "用户消息59"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 60,
+          "text": "助手回复60"
+        },
+        {
+          "kind": "user",
+          "messageId": 61,
+          "text": "用户消息61"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 62,
+          "text": "助手回复62"
+        },
+        {
+          "kind": "user",
+          "messageId": 63,
+          "text": "用户消息63"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 64,
+          "text": "助手回复64"
+        },
+        {
+          "kind": "user",
+          "messageId": 65,
+          "text": "用户消息65"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 66,
+          "text": "助手回复66"
+        },
+        {
+          "kind": "user",
+          "messageId": 67,
+          "text": "用户消息67"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 68,
+          "text": "助手回复68"
+        },
+        {
+          "kind": "user",
+          "messageId": 69,
+          "text": "用户消息69"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 70,
+          "text": "助手回复70"
+        },
+        {
+          "kind": "user",
+          "messageId": 71,
+          "text": "用户消息71"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 72,
+          "text": "助手回复72"
+        },
+        {
+          "kind": "user",
+          "messageId": 73,
+          "text": "用户消息73"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 74,
+          "text": "助手回复74"
+        },
+        {
+          "kind": "user",
+          "messageId": 75,
+          "text": "用户消息75"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 76,
+          "text": "助手回复76"
+        },
+        {
+          "kind": "user",
+          "messageId": 77,
+          "text": "用户消息77"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 78,
+          "text": "助手回复78"
+        },
+        {
+          "kind": "user",
+          "messageId": 79,
+          "text": "用户消息79"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 80,
+          "text": "助手回复80"
+        },
+        {
+          "kind": "user",
+          "messageId": 81,
+          "text": "用户消息81"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 82,
+          "text": "助手回复82"
+        },
+        {
+          "kind": "user",
+          "messageId": 83,
+          "text": "用户消息83"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 84,
+          "text": "助手回复84"
+        },
+        {
+          "kind": "user",
+          "messageId": 85,
+          "text": "用户消息85"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 86,
+          "text": "助手回复86"
+        },
+        {
+          "kind": "user",
+          "messageId": 87,
+          "text": "用户消息87"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 88,
+          "text": "助手回复88"
+        },
+        {
+          "kind": "user",
+          "messageId": 89,
+          "text": "用户消息89"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 90,
+          "text": "助手回复90"
+        },
+        {
+          "kind": "user",
+          "messageId": 91,
+          "text": "用户消息91"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 92,
+          "text": "助手回复92"
+        },
+        {
+          "kind": "user",
+          "messageId": 93,
+          "text": "用户消息93"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 94,
+          "text": "助手回复94"
+        },
+        {
+          "kind": "user",
+          "messageId": 95,
+          "text": "用户消息95"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 96,
+          "text": "助手回复96"
+        },
+        {
+          "kind": "user",
+          "messageId": 97,
+          "text": "用户消息97"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 98,
+          "text": "助手回复98"
+        },
+        {
+          "kind": "user",
+          "messageId": 99,
+          "text": "用户消息99"
+        },
+        {
+          "kind": "assistantText",
+          "messageId": 100,
+          "text": "助手回复100"
+        }
+      ]
+    }
+  ]
+}

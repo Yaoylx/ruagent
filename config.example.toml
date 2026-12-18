@@ -1,0 +1,114 @@
+# Example provider configuration. Copy the provider settings you need into
+# $RUAGENT_HOME/config.toml or .ruagent/config.toml.
+# Replace each placeholder with your own key. This file is an example only;
+# the repository-root file is never loaded at runtime.
+
+defaultProvider = "anthropic"
+defaultModel = "claude-fable-5"
+
+modelRequestTimeoutSecs = 600
+workerRunTimeoutSecs = 21600
+maxAgentSteps = 999
+# traceFilePath is unset by default: each session writes its own
+# sessions/<session-id>/trace.jsonl. Uncomment to redirect every trace:
+# traceFilePath = ".agent_trace.jsonl"
+
+# usageCalibration defaults to true. The newest valid response input usage
+# calibrates the next request's local estimate by its actual/local ratio;
+# until then the protocol default percent of the local estimate applies
+# (35% for Responses).
+# Set false for gateways whose usage counts cannot be trusted.
+[providers.openai]
+usageCalibration = true
+baseUrl = "https://api.openai.com/v1"
+api = "responses"
+apiKey = "replace-with-your-gateway-key"
+
+[[providers.openai.models]]
+id = "gpt-6-astra"
+name = "GPT-6 Astra"
+contextWindow = 1050000
+maxInputTokens = 922000
+maxOutputTokens = 128000
+supportedEfforts = ["low", "medium", "high", "xhigh", "max"]
+defaultEffort = "xhigh"
+
+[providers.anthropic]
+usageCalibration = true
+baseUrl = "https://api.anthropic.com"
+api = "anthropic_messages"
+apiKey = "replace-with-your-anthropic-key"
+
+[[providers.anthropic.models]]
+id = "claude-fable-5"
+name = "Claude Fable 5"
+contextWindow = 1000000
+maxInputTokens = 900000
+maxOutputTokens = 100000
+thinkingBudgetTokens = 65536
+supportedEfforts = ["low", "medium", "high", "xhigh", "max"]
+defaultEffort = "xhigh"
+
+# [tui] terminal-local preferences. theme is auto, light, dark or terminal.
+# In auto, COLORFGBG decides when present; with no clue the light canvas is
+# the default at 256 colors and up (the canvas paints its own background, so
+# no terminal guess is needed — dark-terminal users may prefer theme = "dark"),
+# and only 16-color terminals fall back to ANSI-adaptive colors. The terminal
+# value keeps the terminal's native background and transparency (ANSI-adaptive
+# colors, nothing self-painted) — write it here manually; /theme never
+# persists anything by itself.
+# mouse enables wheel/click/drag-select copy.
+# With mouse on, native terminal selection is replaced by in-app selection
+# that copies on release — `/mouse off` restores native behavior instantly.
+# In tmux, `set -g set-clipboard on` is required for copy to reach the
+# system clipboard (tmux may mangle CJK otherwise — copy twice if so).
+# [tui]
+# theme = "auto"
+# mouse = true
+
+# Worker selection is independent of the main model. Omitting [workers] leaves
+# no worker configured; when any profile is configured, defaultProfile is
+# required.
+# [workers]
+# defaultProfile = "pi"
+#
+# [workers.profiles.grok]
+# backend = "grok"
+# command = "/absolute/path/to/grok"
+#
+# [workers.profiles.pi]
+# backend = "pi"
+# buildManifest = "/absolute/path/to/target/pi-acp/<build-id>/build.json"
+# piCommand = "/absolute/path/to/your/installed/pi"
+# cancelGraceSecs = 5
+#
+# [workers.profiles.pi.env]
+# PI_CODING_AGENT_DIR = "/absolute/path/to/your/.pi/agent"
+# PI_ACP_DATA_DIR = "/absolute/path/to/ruagent/pi-acp"
+
+# Antigravity runs the installed official `agy` CLI as `agy acp` and reuses its
+# existing login and settings. command must be the absolute path to the agy
+# executable. env only carries non-secret overrides; no credentials. sandbox
+# appends --sandbox to every launch. dangerouslySkipPermissions appends
+# --dangerously-skip-permissions to every launch: tool auto-approval is
+# delegated to agy, and requests the CLI still emits are forwarded as usual.
+# It covers tool approvals only (not OS permissions or sandboxing); enable it
+# only for tasks you fully trust.
+# [workers.profiles.antigravity]
+# backend = "antigravity"
+# command = "/absolute/path/to/agy"
+# description = "Google Antigravity official agent; native tools and resumable sessions"
+# sandbox = false
+# dangerouslySkipPermissions = false
+#
+# [workers.profiles.antigravity.env]
+
+# GenericAgent uses an independently installed compatible ACP frontend and the
+# user's real browser. The main model can choose this profile for browser tasks.
+# [workers.profiles.generic]
+# backend = "generic_agent"
+# command = "/absolute/path/to/GenericAgent/.venv/bin/python"
+# args = ["-u", "/absolute/path/to/GenericAgent/frontends/genericagent_acp_bridge.py"]
+# launchDirectory = "/absolute/path/to/GenericAgent"
+# description = "Real browser access, rendered pages, interaction and existing login sessions"
+# browserResource = "tmwebdriver:127.0.0.1:18766"

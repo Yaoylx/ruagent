@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "kind": "proposal",
+      "ref": "project:<project-key>:q0002",
+      "status": "active",
+      "title": "review the gate",
+      "updated": "2025-01-01T00:00:00Z"
+    }
+  ],
+  "warnings": []
+}

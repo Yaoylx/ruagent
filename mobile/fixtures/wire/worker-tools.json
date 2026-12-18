@@ -1,0 +1,90 @@
+[
+  {
+    "name": "cancelled-tool-close-is-terminal-stopped",
+    "events": [
+      {
+        "kind": "worker/queued",
+        "payload": {
+          "taskId": "t-cancel",
+          "delegationPrompt": "build the crate"
+        }
+      },
+      {
+        "kind": "worker/started",
+        "payload": {
+          "taskId": "t-cancel",
+          "sessionId": "00000000-0000-0000-0000-0000000000aa"
+        }
+      },
+      {
+        "kind": "worker/tool",
+        "payload": {
+          "taskId": "t-cancel",
+          "tool": {
+            "id": "call-cancel-1",
+            "title": "build the crate",
+            "status": "in_progress",
+            "readOnly": false
+          }
+        }
+      },
+      {
+        "kind": "worker/tool",
+        "payload": {
+          "taskId": "t-cancel",
+          "tool": {
+            "id": "call-cancel-1",
+            "title": "build the crate",
+            "status": "cancelled",
+            "readOnly": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "toolId": "call-cancel-1",
+      "status": "cancelled",
+      "terminal": true,
+      "outcome": "stopped",
+      "running": false
+    }
+  },
+  {
+    "name": "completed-tool-close-is-not-stopped",
+    "events": [
+      {
+        "kind": "worker/queued",
+        "payload": {
+          "taskId": "t-complete",
+          "delegationPrompt": "read the report"
+        }
+      },
+      {
+        "kind": "worker/started",
+        "payload": {
+          "taskId": "t-complete",
+          "sessionId": "00000000-0000-0000-0000-0000000000bb"
+        }
+      },
+      {
+        "kind": "worker/tool",
+        "payload": {
+          "taskId": "t-complete",
+          "tool": {
+            "id": "call-done-1",
+            "title": "read the report",
+            "status": "completed",
+            "readOnly": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "toolId": "call-done-1",
+      "status": "completed",
+      "terminal": true,
+      "outcome": null,
+      "running": false
+    }
+  }
+]

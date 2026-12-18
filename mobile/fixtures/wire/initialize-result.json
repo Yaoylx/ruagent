@@ -1,0 +1,13 @@
+{
+  "auth": {
+    "deviceId": "dev-fixture",
+    "deviceToken": "0000000000000000000000000000000000000000000000000000000000000000",
+    "scope": {
+      "grantedProjectKeys": [],
+      "kind": "remote"
+    },
+    "serverRole": "daemon"
+  },
+  "kernelVersion": "0.1.0",
+  "protocolVersion": 8
+}

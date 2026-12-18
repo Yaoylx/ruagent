@@ -1,0 +1,245 @@
+/*
+  Design tokens. Values follow PI-Desktop's Codex-aligned system
+  (pi-desktop:apps/desktop/src/styles/tokens.css): #181818 dark surface with a
+  black under-layer for the sidebar, a white-alpha text ramp (70/52/38%),
+  tiles instead of borders, a 4–24px radius ladder, an 11–20px type ramp on
+  the system font. Light is #ffffff / #f3f3f3 sidebar / #1a1c1f ink.
+
+  Appearance resolution (设置 → 语言与外观 → 外观) is this cascade:
+
+    `:root.dark` / `:root.light` — the effective appearance, applied by
+        src/appearance.ts. Until the saved choice arrives the store
+        follows the media query, so early rendering matches the system.
+    `@media (prefers-color-scheme: dark)` → `:root:not(.light)` — the
+        same dark tokens for rendering before any JavaScript runs. A
+        pinned light removes :root from this selector's reach.
+
+  The two dark blocks must stay identical declaration for declaration —
+  desktop/tests/theme_css.test.ts enforces exactly that. Components
+  never spell a theme value themselves: the projection canvas reads the
+  --cp-* tokens, and the `dark:` variant (index.css) is the plain
+  `.dark` descendant rule.
+*/
+:root {
+  color-scheme: light;
+  --ds-bg: #ffffff;
+  --ds-sidebar: #f3f3f3;
+  --ds-panel: #fafafa;
+  --ds-raised: #ffffff;
+  --ds-raised-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+  --ds-ink: #1a1c1f;
+  --ds-ink-2: color-mix(in oklab, #1a1c1f 74%, transparent);
+  --ds-ink-3: #5d5d5d;
+  --ds-ink-4: #9a9a9a;
+  --ds-line: color-mix(in oklab, #1a1c1f 8%, transparent);
+  --ds-line-strong: color-mix(in oklab, #1a1c1f 14%, transparent);
+  --ds-tile: color-mix(in oklab, #1a1c1f 3.5%, transparent);
+  --ds-tile-hover: color-mix(in oklab, #1a1c1f 6%, transparent);
+  --ds-tile-active: color-mix(in oklab, #1a1c1f 9%, transparent);
+  --ds-composer: #ffffff;
+  --ds-composer-shadow: 0 3px 7.5px #0000000a, 0 0 20px #0000000d;
+  --ds-accent: #1a1c1f;
+  --ds-accent-ink: #ffffff;
+  --ds-focus: #1a1c1f;
+  --ds-success: #00a240;
+  --ds-warning: #e25507;
+  --ds-error: #e02e2a;
+  --ds-code-bg: #f6f6f6;
+  --ds-scrim: color-mix(in oklab, #1a1c1f 28%, transparent);
+  --ds-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  /* The classes of the context map, in the order they are drawn. */
+  --ds-map-policy: #8b5cf6;
+  --ds-map-tools: #0ea5e9;
+  --ds-map-memory: #f59e0b;
+  --ds-map-history: #64748b;
+  --ds-map-conversation: #4f46e5;
+  --ds-map-results: #ea580c;
+  --ds-map-runtime: #10b981;
+  /* The projection-canvas theme values (ui/context/Tracks.tsx): their
+     dark twins live in the dark blocks below, same cascade as everything
+     else — pure CSS, SSR-safe, no JS resolution. */
+  --cp-tint: 13%;
+  --cp-edge: 26%;
+  --cp-collapsed: 0.55;
+  --cp-band-end: 0.05;
+  --cp-band-mid: 0.015;
+  --cp-band-hot-end: 0.10;
+  --cp-band-hot-mid: 0.035;
+  --cp-funnel-top: 0.28;
+  --cp-funnel-bottom: 0.06;
+  --cp-funnel-hot-top: 0.42;
+  --cp-funnel-hot-bottom: 0.10;
+  --cp-soft-top: 0.12;
+  --cp-soft-bottom: 0.03;
+  --cp-stub: 0.12;
+}
+
+/* Follow the system — except when the appearance picker pinned light,
+   which removes :root from this selector's reach. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --ds-bg: #181818;
+    --ds-sidebar: #0d0d0d;
+    --ds-panel: #1c1c1c;
+    --ds-raised: #282828;
+    --ds-raised-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ds-ink: #ffffff;
+    --ds-ink-2: color-mix(in oklab, #ffffff 70%, transparent);
+    --ds-ink-3: color-mix(in oklab, #ffffff 52%, transparent);
+    --ds-ink-4: color-mix(in oklab, #ffffff 38%, transparent);
+    --ds-line: color-mix(in oklab, #ffffff 8%, transparent);
+    --ds-line-strong: color-mix(in oklab, #ffffff 14%, transparent);
+    --ds-tile: color-mix(in oklab, #ffffff 3.5%, transparent);
+    --ds-tile-hover: color-mix(in oklab, #ffffff 6%, transparent);
+    --ds-tile-active: color-mix(in oklab, #ffffff 10%, transparent);
+    --ds-composer: color-mix(in oklab, #212121 96%, transparent);
+    --ds-composer-shadow: 0 0 0 0.5px color-mix(in oklab, #ffffff 10%, transparent);
+    --ds-accent: #ffffff;
+    --ds-accent-ink: #181818;
+    --ds-focus: #ffffff;
+    --ds-success: #40c977;
+    --ds-warning: #ff8549;
+    --ds-error: #ff6764;
+    --ds-code-bg: color-mix(in oklab, #ffffff 4.5%, transparent);
+    --ds-scrim: color-mix(in oklab, #000000 45%, transparent);
+    --ds-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 0 0.5px color-mix(in oklab, #ffffff 12%, transparent);
+    --ds-map-policy: #c4b5fd;
+    --ds-map-tools: #7dd3fc;
+    --ds-map-memory: #fcd34d;
+    --ds-map-history: #94a3b8;
+    --ds-map-conversation: #a5b4fc;
+    --ds-map-results: #fdba74;
+    --ds-map-runtime: #6ee7b7;
+    --cp-tint: 18%;
+    --cp-edge: 30%;
+    --cp-collapsed: 0.6;
+    --cp-band-end: 0.06;
+    --cp-band-mid: 0.02;
+    --cp-band-hot-end: 0.12;
+    --cp-band-hot-mid: 0.04;
+    --cp-funnel-top: 0.32;
+    --cp-funnel-bottom: 0.08;
+    --cp-funnel-hot-top: 0.46;
+    --cp-funnel-hot-bottom: 0.12;
+    --cp-soft-top: 0.14;
+    --cp-soft-bottom: 0.04;
+    --cp-stub: 0.14;
+  }
+}
+
+/* Pinned dark, identical declarations (theme_css.test.ts compares the two
+   blocks byte for byte). This rule always wins over the media query above:
+   same specificity, later in the sheet — and it is the ONLY dark source
+   when the system is light. */
+:root.dark {
+  color-scheme: dark;
+  --ds-bg: #181818;
+  --ds-sidebar: #0d0d0d;
+  --ds-panel: #1c1c1c;
+  --ds-raised: #282828;
+  --ds-raised-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --ds-ink: #ffffff;
+  --ds-ink-2: color-mix(in oklab, #ffffff 70%, transparent);
+  --ds-ink-3: color-mix(in oklab, #ffffff 52%, transparent);
+  --ds-ink-4: color-mix(in oklab, #ffffff 38%, transparent);
+  --ds-line: color-mix(in oklab, #ffffff 8%, transparent);
+  --ds-line-strong: color-mix(in oklab, #ffffff 14%, transparent);
+  --ds-tile: color-mix(in oklab, #ffffff 3.5%, transparent);
+  --ds-tile-hover: color-mix(in oklab, #ffffff 6%, transparent);
+  --ds-tile-active: color-mix(in oklab, #ffffff 10%, transparent);
+  --ds-composer: color-mix(in oklab, #212121 96%, transparent);
+  --ds-composer-shadow: 0 0 0 0.5px color-mix(in oklab, #ffffff 10%, transparent);
+  --ds-accent: #ffffff;
+  --ds-accent-ink: #181818;
+  --ds-focus: #ffffff;
+  --ds-success: #40c977;
+  --ds-warning: #ff8549;
+  --ds-error: #ff6764;
+  --ds-code-bg: color-mix(in oklab, #ffffff 4.5%, transparent);
+  --ds-scrim: color-mix(in oklab, #000000 45%, transparent);
+  --ds-shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.55), 0 0 0 0.5px color-mix(in oklab, #ffffff 12%, transparent);
+  --ds-map-policy: #c4b5fd;
+  --ds-map-tools: #7dd3fc;
+  --ds-map-memory: #fcd34d;
+  --ds-map-history: #94a3b8;
+  --ds-map-conversation: #a5b4fc;
+  --ds-map-results: #fdba74;
+  --ds-map-runtime: #6ee7b7;
+  --cp-tint: 18%;
+  --cp-edge: 30%;
+  --cp-collapsed: 0.6;
+  --cp-band-end: 0.06;
+  --cp-band-mid: 0.02;
+  --cp-band-hot-end: 0.12;
+  --cp-band-hot-mid: 0.04;
+  --cp-funnel-top: 0.32;
+  --cp-funnel-bottom: 0.08;
+  --cp-funnel-hot-top: 0.46;
+  --cp-funnel-hot-bottom: 0.12;
+  --cp-soft-top: 0.14;
+  --cp-soft-bottom: 0.04;
+  --cp-stub: 0.14;
+}
+
+@theme {
+  --color-bg: var(--ds-bg);
+  --color-sidebar: var(--ds-sidebar);
+  --color-panel: var(--ds-panel);
+  --color-raised: var(--ds-raised);
+  --color-ink: var(--ds-ink);
+  --color-ink-2: var(--ds-ink-2);
+  --color-ink-3: var(--ds-ink-3);
+  --color-ink-4: var(--ds-ink-4);
+  --color-line: var(--ds-line);
+  --color-line-strong: var(--ds-line-strong);
+  --color-tile: var(--ds-tile);
+  --color-tile-hover: var(--ds-tile-hover);
+  --color-tile-active: var(--ds-tile-active);
+  --color-composer: var(--ds-composer);
+  --color-accent: var(--ds-accent);
+  --color-accent-ink: var(--ds-accent-ink);
+  --color-success: var(--ds-success);
+  --color-warning: var(--ds-warning);
+  --color-error: var(--ds-error);
+  --color-code: var(--ds-code-bg);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  --leading-tight: 1.25;
+  --leading-body: 1.45;
+  --leading-chat: 1.6;
+
+  --radius-3xs: 4px;
+  --radius-2xs: 6px;
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+
+  --shadow-raised: var(--ds-raised-shadow);
+  --shadow-composer: var(--ds-composer-shadow);
+  --shadow-dialog: var(--ds-shadow-dialog);
+}
+
+/* Layout metrics (pi-desktop tokens.css: sidebar 275px, toolbar 46px,
+   controls 28px, content column ~760px). */
+:root {
+  --ds-sidebar-width: 272px;
+  --ds-inspector-width: 380px;
+  --ds-toolbar-height: 46px;
+  --ds-control: 28px;
+  --ds-column: 760px;
+  /* Room for the macOS traffic lights (tauri.conf.json trafficLightPosition). */
+  --ds-traffic-lights: 78px;
+}

@@ -1,0 +1,41 @@
+{
+  "activeTurn": {
+    "beforeMessageId": 0,
+    "origin": "user_input",
+    "partialMessages": [],
+    "startedAtMs": 1797051645770,
+    "step": 1,
+    "stopRequested": false,
+    "text": "fixture first prompt",
+    "turnId": "1797051645755-88715-f4ed1aa0:1"
+  },
+  "context": {
+    "calibrationStatus": "fixed",
+    "limits": {
+      "contextWindow": 110000,
+      "maxInputTokens": 100000,
+      "maxOutputTokens": 10000
+    },
+    "predictionStatus": "unavailable"
+  },
+  "epoch": "62c93ff6-3b93-416e-86a0-d63f55a57340",
+  "model": {
+    "modelId": "first",
+    "providerId": "local"
+  },
+  "seq": 7,
+  "session": {
+    "id": "2fdabf14-3e60-471a-8fa5-b646618d582f",
+    "projectKey": "258dd9fa99fd86e01e5b3c1f875b61512eceb5da155d279098ce0ed87390f2f6",
+    "status": "active",
+    "title": "fixture first prompt"
+  },
+  "status": {
+    "state": "running"
+  },
+  "workers": [],
+  "workingState": {
+    "revision": 0,
+    "todos": []
+  }
+}

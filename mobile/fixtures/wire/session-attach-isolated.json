@@ -1,0 +1,45 @@
+{
+  "activeTurn": {
+    "beforeMessageId": 0,
+    "origin": "user_input",
+    "partialMessages": [],
+    "startedAtMs": 1797051646526,
+    "step": 1,
+    "stopRequested": false,
+    "text": "isolated fixture prompt",
+    "turnId": "1797051646524-88741-2458501b:1"
+  },
+  "context": {
+    "calibrationStatus": "fixed",
+    "limits": {
+      "contextWindow": 110000,
+      "maxInputTokens": 100000,
+      "maxOutputTokens": 10000
+    },
+    "predictionStatus": "unavailable"
+  },
+  "epoch": "504e0fd2-36ea-44bc-a709-ad1a62cad618",
+  "model": {
+    "modelId": "first",
+    "providerId": "local"
+  },
+  "seq": 7,
+  "session": {
+    "checkout": {
+      "base": "657a93d20d438e445f38ece8828e5c5ee806441e",
+      "branch": "refs/heads/ruagent/8a4c0aa6-6cd5-4634-9a0f-030af5e74a3a"
+    },
+    "id": "8a4c0aa6-6cd5-4634-9a0f-030af5e74a3a",
+    "projectKey": "b7e894d64b749ed666e0535bcaf8dcbfacf22702d08383f1cdeef58003fea26c",
+    "status": "active",
+    "title": "isolated fixture prompt"
+  },
+  "status": {
+    "state": "running"
+  },
+  "workers": [],
+  "workingState": {
+    "revision": 0,
+    "todos": []
+  }
+}

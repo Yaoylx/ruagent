@@ -1,0 +1,16 @@
+[
+  {
+    "id": "8a4c0aa6-6cd5-4634-9a0f-030af5e74a3a",
+    "isolation": {
+      "branch": "refs/heads/ruagent/8a4c0aa6-6cd5-4634-9a0f-030af5e74a3a"
+    },
+    "model": "local/first (unspecified)",
+    "owner": {
+      "kind": "thisServer"
+    },
+    "status": "active",
+    "tags": [],
+    "title": "isolated fixture prompt",
+    "updatedAt": "2026-12-12T05:00:46.441Z"
+  }
+]

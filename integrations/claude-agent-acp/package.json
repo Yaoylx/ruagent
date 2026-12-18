@@ -1,0 +1,9 @@
+{
+  "name": "ruagent-claude-agent-acp-integration",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.117.1"
+  }
+}

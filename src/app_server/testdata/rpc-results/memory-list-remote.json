@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "kind": "note",
+      "ref": "project:<project-key>:n0001",
+      "status": "active",
+      "title": "matrix note",
+      "updated": "2025-01-01T00:00:00Z"
+    },
+    {
+      "kind": "proposal",
+      "ref": "project:<project-key>:q0002",
+      "status": "active",
+      "title": "review the gate",
+      "updated": "2025-01-01T00:00:00Z"
+    }
+  ]
+}

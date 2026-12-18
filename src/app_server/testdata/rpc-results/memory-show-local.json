@@ -1,0 +1,12 @@
+{
+  "body": "note body text",
+  "kind": "note",
+  "ref": "project:<project-key>:n0001",
+  "revision": "b4c0bf6563860d048ed9be62ae0d708fe39f0cc1db8c9f109d680d881faaaabc",
+  "sources": [
+    "project:src-n0001"
+  ],
+  "status": "active",
+  "title": "matrix note",
+  "updated": "2025-01-01T00:00:00Z"
+}

@@ -1,0 +1,479 @@
+{
+  "active_ranges": [],
+  "actual_minus_estimate": null,
+  "before_delivery_intents": [],
+  "block_counts": {
+    "active": 0,
+    "inactive": 0
+  },
+  "cache_read_ratio": null,
+  "calibration_status": "fixed",
+  "compression_occupancy": 0.9,
+  "context_map": {
+    "calibration": "fixed",
+    "capacity": 100000,
+    "classes": [
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "核心规则",
+            "tokens": 1949
+          }
+        ],
+        "key": "policy",
+        "label": "系统与规则",
+        "tokens": 1949
+      },
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "search_context",
+            "tokens": 809
+          },
+          {
+            "count": 1,
+            "name": "memory_write",
+            "tokens": 505
+          },
+          {
+            "count": 1,
+            "name": "read_context",
+            "tokens": 480
+          },
+          {
+            "count": 1,
+            "name": "context_outline",
+            "tokens": 424
+          },
+          {
+            "count": 1,
+            "name": "work_agent",
+            "tokens": 240
+          },
+          {
+            "count": 1,
+            "name": "compress_context",
+            "tokens": 209
+          },
+          {
+            "count": 1,
+            "name": "working_state_update",
+            "tokens": 193
+          },
+          {
+            "count": 1,
+            "name": "search_files",
+            "tokens": 169
+          },
+          {
+            "count": 1,
+            "name": "list_files",
+            "tokens": 147
+          },
+          {
+            "count": 1,
+            "name": "read_delivery",
+            "tokens": 135
+          },
+          {
+            "count": 1,
+            "name": "resume_work_agent",
+            "tokens": 122
+          },
+          {
+            "count": 1,
+            "name": "context_status",
+            "tokens": 114
+          },
+          {
+            "count": 1,
+            "name": "file_read",
+            "tokens": 78
+          },
+          {
+            "count": 1,
+            "name": "工具列表结构",
+            "tokens": 2
+          }
+        ],
+        "key": "tools",
+        "label": "工具定义",
+        "tokens": 3627
+      },
+      {
+        "items": [
+          {
+            "count": 2,
+            "name": "用户文字",
+            "tokens": 53
+          },
+          {
+            "count": 1,
+            "name": "时间标记",
+            "tokens": 7
+          }
+        ],
+        "key": "conversation",
+        "label": "对话",
+        "tokens": 60
+      },
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "运行时尾部",
+            "tokens": 79
+          },
+          {
+            "count": 1,
+            "name": "协议封装",
+            "tokens": 10
+          }
+        ],
+        "key": "runtime",
+        "label": "运行时与封装",
+        "tokens": 89
+      }
+    ],
+    "compressAt": 88855,
+    "compressionOccupancy": 0.9,
+    "estimate": 5725,
+    "headroomRequests": null,
+    "last": {
+      "actualInput": null,
+      "cachedCreated": null,
+      "cachedRead": null,
+      "model": "first"
+    },
+    "localEstimate": 16355,
+    "maintenance": false,
+    "occupancy": 0.0687,
+    "safetyMargin": 1145,
+    "series": [
+      5677
+    ],
+    "stale": false,
+    "toolReserve": 8000,
+    "warningOccupancy": 0.8,
+    "zone": "normal"
+  },
+  "intent_reminders": [],
+  "largest": [
+    {
+      "bytes": 152,
+      "estimated_tokens": 51,
+      "name": "projected_record",
+      "reference": "m00001"
+    }
+  ],
+  "last_ref": "m00001",
+  "last_sent": {
+    "actual_input": null,
+    "budget": {
+      "allowed": true,
+      "calibrated": true,
+      "calibration_note": "protocol default estimate at 35% of local; no valid usage sample yet",
+      "calibration_status": "fixed",
+      "capacity": 100000,
+      "estimate": 5677,
+      "local_estimate": 16218,
+      "method": "utf8_json_bytes_div3_fixed_budget_v2",
+      "occupancy": 0.06813,
+      "remaining": 85187,
+      "safety_margin": 1136,
+      "tool_reserve": 8000,
+      "zone": "normal"
+    },
+    "cached_created": null,
+    "cached_read": null,
+    "capability_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "estimated_reprocess_tokens": 0,
+    "first_changed_position": null,
+    "largest": [
+      {
+        "bytes": 152,
+        "estimated_tokens": 51,
+        "name": "projected_record",
+        "reference": "m00001"
+      }
+    ],
+    "maintenance": false,
+    "memory_snapshot_revision": 0,
+    "model": "first",
+    "model_identity": "<hash>",
+    "partitions": [
+      {
+        "bytes": 16707,
+        "estimated_tokens": 5569,
+        "name": "core_policy",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "capability",
+        "reference": null
+      },
+      {
+        "bytes": 31085,
+        "estimated_tokens": 10362,
+        "name": "tools",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "memory_snapshot",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "user_rules",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "accepted_lessons",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "global_wiki",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "project_wiki",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "global_index",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "project_index",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "history",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "summaries",
+        "reference": null
+      },
+      {
+        "bytes": 104,
+        "estimated_tokens": 35,
+        "name": "recent_records",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "tool_results",
+        "reference": null
+      },
+      {
+        "bytes": 669,
+        "estimated_tokens": 223,
+        "name": "tail",
+        "reference": null
+      },
+      {
+        "bytes": 88,
+        "estimated_tokens": 29,
+        "name": "protocol_wrapping",
+        "reference": null
+      }
+    ],
+    "policy_version": "fdf21819227474eb7334c6d252b4fc6c334ce6d19040da109b9c6f9309bec240",
+    "protocol": "responses",
+    "raw_usage": null,
+    "request_hash": "<hash>",
+    "request_id": "<uuid>",
+    "total_estimate": 16218,
+    "view_revision": 0
+  },
+  "latest_real_user_ref": "m00001",
+  "message_counts": {
+    "raw": 1,
+    "visible": 1
+  },
+  "new_long_term_rules": [],
+  "next_preview": {
+    "actual_input": null,
+    "budget": {
+      "allowed": true,
+      "calibrated": true,
+      "calibration_note": "protocol default estimate at 35% of local; no valid usage sample yet",
+      "calibration_status": "fixed",
+      "capacity": 100000,
+      "estimate": 5725,
+      "local_estimate": 16355,
+      "method": "utf8_json_bytes_div3_fixed_budget_v2",
+      "occupancy": 0.0687,
+      "remaining": 85130,
+      "safety_margin": 1145,
+      "tool_reserve": 8000,
+      "zone": "normal"
+    },
+    "cached_created": null,
+    "cached_read": null,
+    "capability_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "estimated_reprocess_tokens": 410,
+    "first_changed_position": 2,
+    "largest": [
+      {
+        "bytes": 152,
+        "estimated_tokens": 51,
+        "name": "projected_record",
+        "reference": "m00001"
+      }
+    ],
+    "maintenance": false,
+    "memory_snapshot_revision": 1,
+    "model": "first",
+    "model_identity": "<hash>",
+    "partitions": [
+      {
+        "bytes": 16707,
+        "estimated_tokens": 5569,
+        "name": "core_policy",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "capability",
+        "reference": null
+      },
+      {
+        "bytes": 31085,
+        "estimated_tokens": 10362,
+        "name": "tools",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "memory_snapshot",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "user_rules",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "accepted_lessons",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "global_wiki",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "project_wiki",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "global_index",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "project_index",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "history",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "summaries",
+        "reference": null
+      },
+      {
+        "bytes": 513,
+        "estimated_tokens": 171,
+        "name": "recent_records",
+        "reference": null
+      },
+      {
+        "bytes": 0,
+        "estimated_tokens": 0,
+        "name": "tool_results",
+        "reference": null
+      },
+      {
+        "bytes": 669,
+        "estimated_tokens": 223,
+        "name": "tail",
+        "reference": null
+      },
+      {
+        "bytes": 89,
+        "estimated_tokens": 30,
+        "name": "protocol_wrapping",
+        "reference": null
+      }
+    ],
+    "policy_version": "fdf21819227474eb7334c6d252b4fc6c334ce6d19040da109b9c6f9309bec240",
+    "protocol": "responses",
+    "raw_usage": null,
+    "request_hash": "<hash>",
+    "request_id": "<hash>",
+    "total_estimate": 16355,
+    "view_revision": 0
+  },
+  "next_preview_status": "ready",
+  "partition_denominator": "sum_of_local_partition_estimates",
+  "pending_tool_results": 0,
+  "protected_records": [
+    {
+      "protection_reasons": [
+        "latest_real_user"
+      ],
+      "ref": "m00001"
+    }
+  ],
+  "snapshot_revision": 0,
+  "uncompressed_ranges": [
+    {
+      "end_ref": "m00001",
+      "message_count": 1,
+      "start_ref": "m00001"
+    }
+  ],
+  "warning_occupancy": 0.8,
+  "warnings": []
+}

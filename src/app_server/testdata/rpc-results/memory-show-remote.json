@@ -1,0 +1,8 @@
+{
+  "body": "note body text",
+  "kind": "note",
+  "ref": "project:<project-key>:n0001",
+  "status": "active",
+  "title": "matrix note",
+  "updated": "2025-01-01T00:00:00Z"
+}

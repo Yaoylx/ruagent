@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './markdown.css';
+@source '../../node_modules/streamdown/dist/*.js';
+
+/* The `dark` variant is the plain class descendant: src/appearance.ts
+   toggles the effective appearance as the `dark`/`light` root classes,
+   and the tokens.css media query covers the same truth before any
+   JavaScript runs. */
+@custom-variant dark (.dark &);
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ds-bg);
+  color: var(--ds-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+/* Text that people copy stays selectable. */
+.selectable,
+.selectable * {
+  user-select: text;
+  cursor: auto;
+}
+
+button {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--ds-focus) 45%, transparent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--ds-ink) 18%, transparent);
+}
+
+/* Thin overlay-like scrollbars in both appearances. */
+.scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-line-strong) transparent;
+}
+
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200px 0;
+  }
+  to {
+    background-position: 200px 0;
+  }
+}
+
+.skeleton {
+  border-radius: var(--radius-xs);
+  background: linear-gradient(90deg, var(--ds-tile) 0, var(--ds-tile-hover) 80px, var(--ds-tile) 160px);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
+}

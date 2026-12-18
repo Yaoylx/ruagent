@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/lsdefine/GenericAgent",
+  "commit": "eaa2e6f14be5caa7ada7a4a40c16e71ba57901dc",
+  "compatibilityVersion": "0.2.0",
+  "extensionVersion": "2.2.0",
+  "patch": "patches/0001-native-acp-browser.patch"
+}

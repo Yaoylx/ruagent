@@ -1,0 +1,103 @@
+/* Model output rendered by streamdown. */
+.md {
+  font-size: var(--text-base);
+  line-height: var(--leading-chat);
+  color: var(--ds-ink);
+  overflow-wrap: anywhere;
+}
+
+.md > * + * {
+  margin-top: 0.7em;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  margin-top: 1.1em;
+}
+
+.md h1 {
+  font-size: var(--text-xl);
+}
+.md h2 {
+  font-size: var(--text-lg);
+}
+.md h3,
+.md h4 {
+  font-size: var(--text-base);
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.4em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 0.25em;
+}
+
+.md a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ds-line-strong);
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.md code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--ds-code-bg);
+  border-radius: var(--radius-3xs);
+  padding: 0.1em 0.35em;
+}
+
+.md pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.55;
+  background: var(--ds-code-bg);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+
+.md pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.md blockquote {
+  border-left: 2px solid var(--ds-line-strong);
+  padding-left: 12px;
+  color: var(--ds-ink-2);
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.md th,
+.md td {
+  border: 1px solid var(--ds-line);
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.md hr {
+  border: none;
+  border-top: 1px solid var(--ds-line);
+}
+
+.md-muted {
+  color: var(--ds-ink-3);
+}

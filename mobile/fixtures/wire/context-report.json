@@ -1,0 +1,24 @@
+{
+  "blockCounts": {
+    "active": 0,
+    "inactive": 0
+  },
+  "cacheReadRatio": null,
+  "calibrationStatus": "fixed",
+  "contextMap": null,
+  "lastSent": {
+    "actualInput": null,
+    "cachedCreated": null,
+    "cachedRead": null,
+    "model": "first",
+    "sameConfig": true
+  },
+  "limits": {
+    "contextWindow": 110000,
+    "maxInputTokens": 100000,
+    "maxOutputTokens": 10000
+  },
+  "occupancy": null,
+  "predictionStatus": "dirty",
+  "zone": null
+}

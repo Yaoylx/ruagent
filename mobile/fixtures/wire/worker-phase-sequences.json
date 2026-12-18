@@ -1,0 +1,959 @@
+[
+    {
+        "name": "queued-started-input-resolved-shows-working",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/started",
+                "payload": {
+                    "taskId": "t1",
+                    "sessionId": "00000000-0000-0000-0000-0000000000aa"
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "requestId": "q1"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "running",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "two-questions-resolve-one-still-waiting",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "one?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q2",
+                        "method": "session/request_permission",
+                        "title": "two?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "requestId": "q1"
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "requestId": "q2"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1",
+                    "q2"
+                ],
+                "timedRequestIds": [
+                    "q1",
+                    "q2"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q2"
+                ],
+                "timedRequestIds": [
+                    "q2"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "activity-with-open-question-stays-waiting",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/activity",
+                "payload": {
+                    "taskId": "t1",
+                    "text": "still working"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            }
+        ]
+    },
+    {
+        "name": "finished-then-late-input-and-activity-stay-terminal",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/finished",
+                "payload": {
+                    "taskId": "t1",
+                    "result": {
+                        "taskId": "t1",
+                        "status": "completed",
+                        "summary": "done",
+                        "sessionId": "00000000-0000-0000-0000-0000000000aa",
+                        "remainingIssues": []
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "late?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/activity",
+                "payload": {
+                    "taskId": "t1",
+                    "text": "late noise"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": {
+                    "finished": "completed"
+                },
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": {
+                    "finished": "completed"
+                },
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": {
+                    "finished": "completed"
+                },
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "failed-then-started-stays-error",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/failed",
+                "payload": {
+                    "taskId": "t1",
+                    "error": "boom"
+                }
+            },
+            {
+                "kind": "worker/started",
+                "payload": {
+                    "taskId": "t1",
+                    "sessionId": "00000000-0000-0000-0000-0000000000aa"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "error",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "error",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "foreign-generation-input-is-ignored",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000099"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "stale?",
+                        "details": {}
+                    }
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "queued-activity-finished-needs-review",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/activity",
+                "payload": {
+                    "taskId": "t1",
+                    "text": "progress"
+                }
+            },
+            {
+                "kind": "worker/finished",
+                "payload": {
+                    "taskId": "t1",
+                    "result": {
+                        "taskId": "t1",
+                        "status": "needsReview",
+                        "summary": "check",
+                        "sessionId": "00000000-0000-0000-0000-0000000000aa",
+                        "remainingIssues": []
+                    }
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": {
+                    "finished": "needs_review"
+                },
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "foreign-generation-resolution-keeps-question",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000002"
+                    },
+                    "requestId": "q1"
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "requestId": "q1"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    },
+    {
+        "name": "input-requested-without-control-ready-is-ignored",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            }
+        ]
+    },
+    {
+        "name": "control-ready-generation-change-drops-old-questions",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000002"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000002"
+                    },
+                    "question": {
+                        "requestId": "q2",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q2"
+                ],
+                "timedRequestIds": [
+                    "q2"
+                ]
+            }
+        ]
+    },
+    {
+        "name": "started-with-open-question-stays-waiting",
+        "events": [
+            {
+                "kind": "worker/queued",
+                "payload": {
+                    "taskId": "t1",
+                    "delegationPrompt": "do it"
+                }
+            },
+            {
+                "kind": "worker/controlReady",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    }
+                }
+            },
+            {
+                "kind": "worker/inputRequested",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "question": {
+                        "requestId": "q1",
+                        "method": "session/request_permission",
+                        "title": "allow?",
+                        "details": {}
+                    }
+                }
+            },
+            {
+                "kind": "worker/started",
+                "payload": {
+                    "taskId": "t1",
+                    "sessionId": "00000000-0000-0000-0000-0000000000aa"
+                }
+            },
+            {
+                "kind": "worker/inputResolved",
+                "payload": {
+                    "address": {
+                        "taskId": "t1",
+                        "generation": "00000000-0000-0000-0000-000000000001"
+                    },
+                    "requestId": "q1"
+                }
+            }
+        ],
+        "expected": [
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "queued",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            },
+            {
+                "taskId": "t1",
+                "phase": "working",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "running",
+                "waiting": true,
+                "pendingRequestIds": [
+                    "q1"
+                ],
+                "timedRequestIds": [
+                    "q1"
+                ]
+            },
+            {
+                "taskId": "t1",
+                "phase": "running",
+                "waiting": false,
+                "pendingRequestIds": [],
+                "timedRequestIds": []
+            }
+        ]
+    }
+]

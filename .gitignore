@@ -1,0 +1,14 @@
+docs/
+tutorial_repo_staging
+.env
+idea.md
+target/
+.agent_memory.json
+.agent_archive.jsonl
+.agent_trace.jsonl
+desktop/node_modules/
+desktop/dist/
+desktop/src-tauri/binaries/
+
+# SwiftPM checkouts/build products for the mobile package
+mobile/.build/

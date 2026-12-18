@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/svkozak/pi-acp.git",
+  "commit": "04d0a15d6bb42bb65cce5c9caedcdcb2cdcb6905",
+  "version": "0.0.34",
+  "acpSdkVersion": "0.26.0",
+  "piVersion": "1.4.0",
+  "patches": [
+    "patches/0001-reliability.patch"
+  ]
+}

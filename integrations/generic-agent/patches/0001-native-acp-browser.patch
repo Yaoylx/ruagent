@@ -1,0 +1,1821 @@
+diff --git a/TMWebDriver.py b/TMWebDriver.py
+index 8683e50..4f55f3d 100644
+--- a/TMWebDriver.py
++++ b/TMWebDriver.py
+@@ -1,13 +1,20 @@
+-import json, threading, time, uuid, queue, socket, requests, traceback
++import json, threading, time, uuid, queue, socket, requests, traceback, os
+ from typing import Any
+ from simple_websocket_server import WebSocketServer, WebSocket
+ import bottle
+ from bottle import request
++from acp_browser_trace import record as record_browser_operation, uncertain_operations
+ 
+ def safe_print(*a, **k):
+     try: print(*a, **k)
+     except: pass
+ 
++class BrowserOperationError(RuntimeError):
++    def __init__(self, kind, message, operation=None):
++        super().__init__(message)
++        self.kind = kind
++        self.operation = operation or {'phase': 'not_sent'}
++
+ class Session:
+     def __init__(self, session_id, info, client=None):
+         self.id = session_id
+@@ -41,9 +48,15 @@ class TMWebDriver:
+     def __init__(self, host: str = '127.0.0.1', port: int = 18765):  
+         self.host, self.port = host, port
+         self.sessions, self.results, self.acks = {}, {}, {}
++        self.instance_id = str(uuid.uuid4())
++        self.extension_clients = {}
++        self.observed_targets = {}
+         self.default_session_id = None  
+         self.latest_session_id = None  
+-        self.is_remote = socket.socket().connect_ex((host, port+1)) == 0
++        with socket.socket() as probe:
++            self.is_remote = probe.connect_ex((host, port+1)) == 0
++        if not self.is_remote and os.environ.get('GA_ACP_BROWSER_MODE') == '1':
++            raise BrowserOperationError('browser_disconnected', 'Start the independently installed TMWebDriver service before managed browser tasks')
+         if not self.is_remote:  
+             self.start_ws_server()  
+             self.start_http_server()
+@@ -84,13 +97,19 @@ class TMWebDriver:
+             data = request.json
+             if data.get('type') == 'result':  
+                 self.results[data.get('id')] = {'success': True, 'data': data.get('result'), 'newTabs': data.get('newTabs', [])}  
+-            elif data.get('type') == 'error':  
+-                self.results[data.get('id')] = {'success': False, 'data': data.get('error'), 'newTabs': data.get('newTabs', [])}  
++            elif data.get('type') == 'error':
++                self.results[data.get('id')] = {'success': False, 'data': data.get('error'), 'outcome': data.get('outcome'), 'newTabs': data.get('newTabs', [])}
+             return 'ok'
+ 
+         @app.route('/link', method=['GET','POST'])
+         def link():
+             data = request.json
++            if data.get('cmd') == 'status':
++                return json.dumps({'r': {'protocolVersion': 2, 'instanceId': self.instance_id,
++                    'strictTarget': True,
++                    'browserConnections': len(self.extension_clients),
++                    'safeExecution': all(c.get('safeExecution') for c in self.extension_clients.values()),
++                    'errorOutcome': all(c.get('errorOutcome') for c in self.extension_clients.values())}})
+             if data.get('cmd') == 'get_all_sessions': return json.dumps({'r': self.get_all_sessions()}, ensure_ascii=False)  
+             if data.get('cmd') == 'find_session': 
+                 url_pattern = data.get('url_pattern', '')
+@@ -99,7 +118,9 @@ class TMWebDriver:
+                 session_id = data.get('sessionId')
+                 code = data.get('code')
+                 timeout = float(data.get('timeout', 10.0))
+-                try: result = self.execute_js(code, timeout=timeout, session_id=session_id)
++                try: result = self.execute_js(code, timeout=timeout, session_id=session_id, managed=data.get('managed', False), server_request=True, expected_connection=data.get('connectionId'), readonly=data.get('readonly', False))
++                except BrowserOperationError as e:
++                    return json.dumps({'r': {'error': str(e), 'errorKind': e.kind, 'browserOperation': e.operation}}, ensure_ascii=False)
+                 except Exception as e: return json.dumps({'r': {'error': str(e)}}, ensure_ascii=False)
+                 try: safe_print('[remote result]', (str(code)[:50] + ' RESULT:' +str(result)[:50]).replace('\n', ' '))
+                 except Exception: pass
+@@ -134,24 +155,27 @@ class TMWebDriver:
+                             'connected_at': time.time(), 'type': 'ws'}  
+                         driver._register_client(session_id, self, session_info)  
+                     elif data.get('type') in ['ext_ready', 'tabs_update']:
++                        driver.extension_clients[self] = {'safeExecution': data.get('safeExecution') is True, 'errorOutcome': data.get('errorOutcome') is True}
++                        if not hasattr(self, 'connection_id'): self.connection_id = str(uuid.uuid4())
+                         tabs = data.get('tabs', [])
+                         current_tab_ids = {str(tab['id']) for tab in tabs}
+                         safe_print(f"Received tabs update: {current_tab_ids}")
+                         for sid in list(driver.sessions.keys()):
+                             sess = driver.sessions[sid]
+-                            if sess.type == 'ext_ws' and sid not in current_tab_ids:
++                            if sess.type == 'ext_ws' and sess.ws_client is self and sid not in current_tab_ids:
+                                 sess.mark_disconnected()
+                         for tab in tabs:
+                             session_id = str(tab['id'])
+-                            session_info = {'url': tab.get('url'), 'title': tab.get('title', ''), 'connected_at': time.time(), 'type': 'ext_ws'}
++                            session_info = {'url': tab.get('url'), 'title': tab.get('title', ''), 'connected_at': time.time(), 'type': 'ext_ws', 'connectionId': self.connection_id}
+                             sess = driver.sessions.get(session_id)
++                            if sess and sess.is_active() and sess.ws_client is not self: continue
+                             if sess and sess.is_active(): sess.info = session_info
+                             else: driver._register_client(session_id, self, session_info)
+                     elif data.get('type') == 'ack': driver.acks[data.get('id','')] = True
+                     elif data.get('type') == 'result':  
+                         driver.results[data.get('id')] = {'success': True, 'data': data.get('result'), 'newTabs': data.get('newTabs', [])}  
+-                    elif data.get('type') == 'error':  
+-                        driver.results[data.get('id')] = {'success': False, 'data': data.get('error'), 'newTabs': data.get('newTabs', [])}  
++                    elif data.get('type') == 'error':
++                        driver.results[data.get('id')] = {'success': False, 'data': data.get('error'), 'outcome': data.get('outcome'), 'newTabs': data.get('newTabs', [])}
+                 except Exception as e:  
+                     safe_print(f"Error handling message: {e}")  
+                     if hasattr(self, 'data'): safe_print(self.data)  
+@@ -182,39 +206,71 @@ class TMWebDriver:
+         if self.default_session_id is None: self.default_session_id = session_id 
+     
+     def _unregister_client(self, client: WebSocket) -> None:  
++        self.extension_clients.pop(client, None)
+         for session in self.sessions.values():
+             if session.ws_client == client: session.mark_disconnected()
+     
+-    def execute_js(self, code, timeout=15, session_id=None) -> Any:  
++    def execute_js(self, code, timeout=15, session_id=None, managed=None, server_request=False, expected_connection=None, readonly=False) -> Any:
++        # readonly: GA's own page reads (simphtml). Never journaled; any failure raises read_failed.
++        if managed is None: managed = os.environ.get('GA_ACP_BROWSER_MODE') == '1'
+         if session_id is None: session_id = str(self.default_session_id)
+         if self.is_remote:
++            if managed:
++                try: status = self._remote_cmd({'cmd':'status'}).get('r', {})
++                except (ValueError, requests.RequestException):
++                    raise BrowserOperationError('incompatible_browser_service', 'The existing TMWebDriver service must be upgraded before managed execution')
++                if status.get('protocolVersion') != 2 or not status.get('safeExecution') or not status.get('strictTarget') or not status.get('errorOutcome'):
++                    raise BrowserOperationError('incompatible_browser_service', 'Managed browser execution requires the compatible TMWebDriver service and extension')
++                expected_connection = self.observed_targets.get(str(session_id))
++                if not expected_connection:
++                    raise BrowserOperationError('target_unobserved', 'Observe the current browser targets before executing an action')
++            if managed and uncertain_operations():
++                raise BrowserOperationError('review_required', 'A previous browser operation has an uncertain result; inspect before continuing')
++            journal = managed and not readonly
++            local_op = {'id': str(uuid.uuid4()), 'targetId': session_id, 'phase': 'sent'}
++            if journal: record_browser_operation(local_op)
+             safe_print('remote_execute_js')
+-            response = self._remote_cmd({"cmd": "execute_js", "sessionId": session_id, 
+-                                         "code": code, "timeout": str(timeout)}).get('r', {})
+-            if response.get('error'): raise Exception(response['error'])
++            try:
++                response = self._remote_cmd({"cmd": "execute_js", "sessionId": session_id,
++                                             "code": code, "timeout": str(timeout), 'managed': managed, 'connectionId': expected_connection, 'readonly': readonly}).get('r', {})
++            except Exception as e:
++                if readonly: raise BrowserOperationError('read_failed', f'Browser transport failed during a page read: {e}') from e
++                if managed: record_browser_operation({**local_op, 'phase': 'unknown'})
++                raise BrowserOperationError('execution_unknown', 'Browser transport closed after dispatch', {**local_op, 'phase': 'unknown'})
++            if journal:
++                observed = response.get('browserOperation', {})
++                phase = observed.get('phase', 'unknown')
++                record_browser_operation({**local_op, **{k: observed[k] for k in ['connectionId','acked'] if k in observed}, 'phase': phase})
++                # Report the journal's id so the tool result and uncertainOperations name the same operation.
++                response['browserOperation'] = {**observed, 'id': local_op['id'], 'serverId': observed.get('id'), 'phase': phase}
++            if response.get('error'):
++                raise BrowserOperationError(response.get('errorKind','browser_error'), response['error'], response.get('browserOperation'))
+             return response
+- 
++
++        clients = getattr(self, 'extension_clients', {})
++        trace = managed and not server_request and not readonly
++        if managed and not server_request and uncertain_operations():
++            raise BrowserOperationError('review_required', 'A previous browser operation has an uncertain result; inspect before continuing')
++        if len(clients) > 1:
++            raise BrowserOperationError('ambiguous_browser', 'Multiple browser extensions are connected; target identity is ambiguous')
++        if managed and (not clients or not all(c.get('safeExecution') for c in clients.values())):
++            raise BrowserOperationError('incompatible_browser_service', 'The connected extension does not advertise safe execution')
+         session = self.sessions.get(session_id)
+         if not session or not session.is_active(): 
+-            time.sleep(3)
+-            session = self.sessions.get(session_id)
+-            if not session or not session.is_active(): 
+-                alive_sessions = [s for s in self.sessions.values() if s.is_active()]
+-                if alive_sessions:
+-                    session = alive_sessions[0]  
+-                    safe_print(f"会话 {session_id} 未连接，自动切换到最新活动会话: {session.id}")
+-                    session_id = self.default_session_id = session.id
+-                if not session or not session.is_active(): 
+-                    raise ValueError(f"会话ID {session_id} 未连接")  
++            raise BrowserOperationError('target_lost', f'Browser target {session_id} is disconnected; select a current target explicitly')
++        if managed and server_request and expected_connection != session.info.get('connectionId'):
++            raise BrowserOperationError('target_changed', 'Browser connection generation changed; observe the target again before acting')
+ 
+         tp = session.type
+         if tp not in ('ws', 'http', 'ext_ws'):
+             raise ValueError(f"Unsupported session type: {tp}")
+         exec_id = str(uuid.uuid4())  
++        operation = {'id': exec_id, 'targetId': session_id, 'connectionId': session.info.get('connectionId'), 'phase': 'sent'}
+         payload_dict = {'id': exec_id, 'code': code}
+         if tp == 'ext_ws': payload_dict['tabId'] = int(session.id)
+         payload = json.dumps(payload_dict)
+ 
++        if trace: record_browser_operation(operation)
+         if tp in ['ws', 'ext_ws']: session.ws_client.send_message(payload)  
+         elif tp == 'http': session.http_queue.put(payload)
+ 
+@@ -229,22 +285,33 @@ class TMWebDriver:
+             if tp in ['ws', 'ext_ws']:
+                 if not session.is_active(): hasjump = True
+                 if hasjump and session.is_active():
+-                    return {'result': f"Session {session_id} reloaded.", "closed":1}
+-            if time.time() - start_time > timeout:  
+-                if tp in ['ws', 'ext_ws']:
+-                    if hasjump: return {'result': f"Session {session_id} reloaded and new page is loading...", 'closed':1}
+-                    if acked: return {"result": f"No response data in {timeout}s (ACK received, script may still be running)"}
+-                    return {"result": f"No response data in {timeout}s (no ACK, script may not have been delivered)"}
+-                elif tp == 'http':
+-                    if acked: return {"result": f"Session {session_id} no response in {timeout}s (delivered but no result)"}
+-                    return {"result": f"Session {session_id} no response in {timeout}s (script not polled)"}
++                    if readonly: raise BrowserOperationError('read_failed', f'Session {session_id} reloaded during a page read')
++                    observed = {**operation, 'phase': 'unknown', 'acked': acked}
++                    if trace: record_browser_operation(observed)
++                    return {'status': 'unknown', 'result': f"Session {session_id} reloaded.", "closed":1, 'browserOperation': observed}
++            if time.time() - start_time > timeout:
++                self.acks.pop(exec_id, None)
++                if readonly: raise BrowserOperationError('read_failed', f'Page read timed out after {timeout}s')
++                if trace: record_browser_operation({**operation, 'phase': 'unknown', 'acked': acked})
++                return {'status': 'unknown', 'result': f'Browser operation timed out after {timeout}s; execution may have occurred',
++                        'browserOperation': {**operation, 'phase': 'unknown', 'acked': acked}}
+         
+         result = self.results.pop(exec_id)  
+         if exec_id in self.acks: self.acks.pop(exec_id)
+-        if not result['success']: raise Exception(result['data'])  
+-        rr = {'data': result['data']}
++        if not result['success']:
++            if readonly: raise BrowserOperationError('read_failed', str(result['data']))
++            outcome = result.get('outcome')
++            if outcome in ('not_executed', 'error_returned'):
++                # The extension knows the script did not run, or that it finished with an error.
++                returned = {**operation, 'phase': 'returned', 'acked': acked}
++                if trace: record_browser_operation(returned)
++                raise BrowserOperationError('not_executed' if outcome == 'not_executed' else 'script_error', str(result['data']), returned)
++            if trace: record_browser_operation({**operation, 'phase': 'unknown', 'acked': acked})
++            raise BrowserOperationError('execution_unknown', str(result['data']), {**operation, 'phase': 'unknown', 'acked': acked})
++        rr = {'data': result['data'], 'browserOperation': {**operation, 'phase': 'returned', 'acked': acked}}
++        if trace: record_browser_operation(rr['browserOperation'])
+         newtabs = result.get('newTabs', []); [x.pop('ts', None) for x in newtabs]
+-        if newtabs: rr['newTabs'] = newtabs
++        if newtabs: rr['newTabs'] = newtabs; rr['newTabsOwnership'] = 'unconfirmed'
+         return rr
+     
+     def _remote_cmd(self, cmd):
+@@ -254,7 +321,9 @@ class TMWebDriver:
+ 
+     def get_all_sessions(self):  
+         if self.is_remote:
+-            return self._remote_cmd({"cmd": "get_all_sessions"}).get('r', [])
++            sessions = self._remote_cmd({"cmd": "get_all_sessions"}).get('r', [])
++            self.observed_targets = {str(session['id']):session.get('connectionId') for session in sessions}
++            return sessions
+         return [{'id': session.id, **session.info} for session in self.sessions.values()
+                 if session.is_active()]  
+ 
+@@ -275,6 +344,7 @@ class TMWebDriver:
+     def set_session(self, url_pattern: str) -> bool:  
+         if self.is_remote:
+             matched = self._remote_cmd({"cmd": "find_session", "url_pattern": url_pattern}).get('r', [])
++            for sid, info in matched: self.observed_targets[str(sid)] = info.get('connectionId')
+         else:
+             matched = self.find_session(url_pattern)
+         if not matched: return safe_print(f"警告: 未找到URL包含 '{url_pattern}' 的会话")  
+@@ -286,4 +356,5 @@ class TMWebDriver:
+     def jump(self, url, timeout=10): self.execute_js(f"window.location.href='{url}'", timeout=timeout)
+     
+ if __name__ == "__main__":
+-    driver = TMWebDriver(host='127.0.0.1', port=18765)
+\ No newline at end of file
++    driver = TMWebDriver(host='127.0.0.1', port=18765)
++    threading.Event().wait()
+diff --git a/acp_browser_trace.py b/acp_browser_trace.py
+new file mode 100644
+index 0000000..9d2e4b7
+--- /dev/null
++++ b/acp_browser_trace.py
+@@ -0,0 +1,41 @@
++"""Optional operation journal shared by a managed GA task and its Python tools."""
++import json
++import os
++import time
++
++
++def read_operations(path=None):
++    path = path or os.environ.get('GA_ACP_BROWSER_JOURNAL')
++    if not path:
++        return {}
++    operations = {}
++    try:
++        with open(path, encoding='utf-8') as stream:
++            for line in stream:
++                item = json.loads(line)
++                operations[item['id']] = item
++    except FileNotFoundError:
++        pass
++    return operations
++
++
++def uncertain_operations(path=None):
++    return [value for value in read_operations(path).values() if value['phase'] in ['sent', 'unknown']]
++
++
++def record(operation):
++    path = os.environ.get('GA_ACP_BROWSER_JOURNAL')
++    if not path:
++        return
++    item = {key: operation[key] for key in ['id', 'targetId', 'connectionId', 'phase', 'acked'] if key in operation}
++    item['time'] = time.time()
++    data = (json.dumps(item, separators=(',', ':'))+'\n').encode()
++    if len(data) > 4096:
++        raise ValueError('Browser journal record exceeds 4096 bytes')
++    fd = os.open(path, os.O_APPEND | os.O_CREAT | os.O_WRONLY, 0o600)
++    try:
++        if os.write(fd, data) != len(data):
++            raise OSError('Incomplete browser journal write')
++        os.fsync(fd)
++    finally:
++        os.close(fd)
+diff --git a/agent_loop.py b/agent_loop.py
+index a744f0d..2e97de7 100644
+--- a/agent_loop.py
++++ b/agent_loop.py
+@@ -34,6 +34,11 @@ def exhaust(g):
+         while True: next(g)
+     except StopIteration as e: return e.value
+ 
++def emit_native(handler, kind, **payload):
++    emit = getattr(handler.parent, 'emit_native', None)
++    if emit:
++        emit(kind, **payload)
++
+ def get_pretty_json(data):
+     if isinstance(data, dict) and "script" in data:
+         data = data.copy(); data["script"] = data["script"].replace("; ", ";\n  ")
+@@ -48,7 +53,9 @@ def agent_runner_loop(client, system_prompt, user_input, handler, tools_schema,
+     turn = 0;  handler.max_turns = max_turns
+     _hook('agent_before', locals())
+     while turn < handler.max_turns:
++        if handler.parent.stop_sig: return {'result': 'CANCELLED'}
+         turn += 1; turnstr = f'LLM Running (Turn {turn}) ...'
++        emit_native(handler, 'turn', turn=turn)
+         if handler.parent.task_dir: turnstr = f'Turn {turn} ...'
+         if verbose: turnstr = f'**{turnstr}**'
+         if yield_info: yield {'turn': turn}
+@@ -65,6 +72,13 @@ def agent_runner_loop(client, system_prompt, user_input, handler, tools_schema,
+             cleaned = _clean_content(response.content)
+             if cleaned: yield cleaned + '\n'
+         _hook('llm_after', locals())
++        if getattr(handler.parent, 'structured_events', False):
++            emit_native(handler, 'model', name=handler.parent.get_llm_name(), model=handler.parent.get_llm_name(model=True))
++        if response is None:
++            raise RuntimeError('Model returned no native response')
++        if getattr(response, 'stop_reason', '') == 'error':
++            raise RuntimeError(getattr(response, 'error_message', '') or 'Native model request failed')
++        emit_native(handler, 'message', text=response.content, thinking=getattr(response, 'thinking', ''))
+ 
+         if not response.tool_calls: tool_calls = [{'tool_name': 'no_tool', 'args': {}}]
+         else: tool_calls = [{'tool_name': tc.function.name, 'args': json.loads(tc.function.arguments), 'id': tc.id}
+@@ -72,7 +86,10 @@ def agent_runner_loop(client, system_prompt, user_input, handler, tools_schema,
+        
+         tool_results = []; next_prompts = set(); exit_reason = {}
+         for ii, tc in enumerate(tool_calls):
++            if handler.parent.stop_sig: return {'result': 'CANCELLED'}
+             tool_name, args, tid = tc['tool_name'], tc['args'], tc.get('id', '')
++            call_id = tid or f'turn-{turn}-tool-{ii}'
++            if tool_name != 'no_tool': emit_native(handler, 'tool_started', callId=call_id, name=tool_name, args=args)
+             if tool_name == 'no_tool': pass
+             else: 
+                 if verbose: yield f"🛠️ Tool: `{tool_name}`  📥 args:\n````text\n{get_pretty_json(args)}\n````\n"
+@@ -85,6 +102,17 @@ def agent_runner_loop(client, system_prompt, user_input, handler, tools_schema,
+                 outcome = (yield from gen) if verbose else exhaust(gen)
+                 if verbose: yield '`````\n'
+             except StopIteration as e: outcome = e.value
++
++            if tool_name != 'no_tool':
++                emit_native(handler, 'tool_ended', callId=call_id, name=tool_name, result=outcome.data)
++            browser_uncertainty = getattr(handler.parent, 'browser_uncertainty', None)
++            uncertain = browser_uncertainty() if browser_uncertainty else []
++            if uncertain:
++                datastr = json.dumps(outcome.data, ensure_ascii=False, default=json_default) if type(outcome.data) in [dict, list] else str(outcome.data)
++                tool_results.append({'tool_use_id': tid, 'content': datastr})
++                tool_results += [{'tool_use_id': rest['id'], 'content': '[NOT EXECUTED] A previous browser operation has an unknown result; this call was not executed.'}
++                                 for rest in tool_calls[ii + 1:] if rest.get('id')]
++                return (yield from _browser_uncertain_report(client, handler, tools_schema, tool_results, uncertain, verbose))
+             
+             if outcome.should_exit: 
+                 exit_reason = {'result': 'EXITED', 'data': outcome.data}; break
+@@ -105,6 +133,53 @@ def agent_runner_loop(client, system_prompt, user_input, handler, tools_schema,
+     _hook('agent_after', locals())
+     return exit_reason or {'result': 'MAX_TURNS_EXCEEDED'}
+ 
++UNCERTAIN_REPORT_ZH = '''[SYSTEM] 浏览器操作结果未知：{ops}
++为避免重复执行，所有工具已停止；本轮的任何工具调用都不会执行。
++按系统提示“受阻时交付已验证的最大可用结果”，现在写完整的最终回复，满足下面任务原文的交付要求；写明哪次浏览器操作结果未知及可能的影响，不推断它成功或失败。
++<task>
++{task}
++</task>
++<key_info>{key_info}</key_info>
++<notes path="{notes_path}">
++{notes}
++</notes>'''
++UNCERTAIN_REPORT_EN = '''[SYSTEM] A browser operation has an unknown result: {ops}
++All tools are stopped to avoid repeating it; no tool call in this turn will be executed.
++Following "deliver the maximum verified result when blocked", write the complete final reply now, meeting the delivery requirements of the task below; state which browser operation has an unknown result and its possible impact, without assuming it succeeded or failed.
++<task>
++{task}
++</task>
++<key_info>{key_info}</key_info>
++<notes path="{notes_path}">
++{notes}
++</notes>'''
++
++def _browser_uncertain_report(client, handler, tools_schema, tool_results, uncertain, verbose):
++    """One final model request after an unknown browser result. Tools are sent but never executed."""
++    if handler.parent.stop_sig: return {'result': 'CANCELLED'}
++    notes_path = getattr(handler.parent, 'task_notes_path', None)
++    notes = open(notes_path, encoding='utf-8').read() if notes_path and os.path.exists(notes_path) else '(no notes were written)'
++    template = UNCERTAIN_REPORT_EN if os.environ.get('GA_LANG') == 'en' else UNCERTAIN_REPORT_ZH
++    prompt = template.format(ops=json.dumps(uncertain, ensure_ascii=False), task=getattr(handler, 'task_text', ''),
++                             key_info=handler.working.get('key_info', ''), notes_path=notes_path or '', notes=notes)
++    response_gen = client.chat(messages=[{"role": "user", "content": prompt, "tool_results": tool_results}],
++                               tools=tools_schema, tool_choice='none')
++    if verbose: response = yield from response_gen
++    else:
++        response = exhaust(response_gen)
++        cleaned = _clean_content(response.content) if response is not None else ''
++        if cleaned: yield cleaned + '\n'
++    if response is None:
++        raise RuntimeError('Model returned no native response for the browser-uncertain report')
++    if getattr(response, 'stop_reason', '') == 'error':
++        raise RuntimeError(getattr(response, 'error_message', '') or 'Browser-uncertain report request failed')
++    emit_native(handler, 'message', text=response.content, thinking=getattr(response, 'thinking', ''))
++    if response.tool_calls:
++        raise RuntimeError('tool_choice=none was not honoured: the browser-uncertain report requested tools')
++    if not re.sub(r'<(summary|thinking)>[\s\S]*?</\1>', '', response.content or '').strip():
++        raise RuntimeError('The browser-uncertain report has no body')
++    return {'result': 'BROWSER_UNCERTAIN', 'data': response.content}
++
+ def _clean_content(text):
+     if not text: return ''
+     def _shrink_code(m):
+diff --git a/agentmain.py b/agentmain.py
+index 3eb288c..b8d1ed5 100644
+--- a/agentmain.py
++++ b/agentmain.py
+@@ -63,6 +63,57 @@ class GenericAgent:
+         self.load_llm_sessions()
+         self.extra_sys_prompts = []
+         self.intervene = self.extrakeyinfo = None
++        self.structured_events = False
++        self.last_native_result = None
++        self.native_final_text = None
++        self._active_cancel_event = None
++        self._owned_children = {}
++        self.acp_ownership = None
++        self._ownership_lock = threading.RLock()
++
++    def save_acp_ownership(self):
++        with self._ownership_lock:
++            if self.acp_ownership is None: return
++            path, value = self.acp_ownership
++            temporary = path + '.tmp'
++            fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
++            with os.fdopen(fd, 'w', encoding='utf-8') as stream:
++                json.dump(value, stream); stream.flush(); os.fsync(stream.fileno())
++            os.replace(temporary, path)
++
++    def emit_native(self, kind, **payload):
++        if kind == 'message': self.native_final_text = payload.get('text')
++        if self.structured_events and self._current_queue is not None:
++            self._current_queue.put({'event': {'kind': kind, **payload}})
++
++    def child_event(self, process, started):
++        if started: self._owned_children[process.pid] = process
++        else: self._owned_children.pop(process.pid, None)
++        if self.acp_ownership is not None:
++            records = self.acp_ownership[1]['processes']
++            item = next((item for item in records if item['pid'] == process.pid), None)
++            if item is None:
++                item = {'pid':process.pid, 'group':os.name != 'nt', 'kind':'child'}
++                records.append(item)
++            item['exited'] = not started
++            self.save_acp_ownership()
++        self.emit_native('process', pid=process.pid, started=started, group=os.name != 'nt')
++
++    def stop_children(self):
++        import signal
++        for process in list(self._owned_children.values()):
++            if process.poll() is None:
++                try:
++                    if os.name != 'nt': os.killpg(process.pid, signal.SIGKILL)
++                    else: process.kill()
++                except ProcessLookupError: pass
++                try: process.wait(timeout=2)
++                except Exception: pass
++
++    def browser_uncertainty(self):
++        if not self.structured_events: return []
++        from acp_browser_trace import uncertain_operations
++        return uncertain_operations()
+ 
+     def load_llm_sessions(self):
+         with self._model_lock:
+@@ -127,6 +178,7 @@ class GenericAgent:
+         if not self.is_running: return
+         print('Abort current task...')
+         self.stop_sig = True
++        if self._active_cancel_event is not None: self._active_cancel_event.set()
+         if self.handler is not None: self.handler.code_stop_signal.append(1)
+         for sess in getattr(self.llmclient.backend, '_sessions', [self.llmclient.backend]):
+             sess.should_stop = lambda: self.stop_sig  # live read; cleared by run()'s finally
+@@ -142,9 +194,9 @@ class GenericAgent:
+             try: sess.active_response.close()
+             except Exception: pass
+             
+-    def put_task(self, query, source="user", images=None):
+-        display_queue = queue.Queue()
+-        self.task_queue.put({"query": query, "source": source, "images": images or [], "output": display_queue})
++    def put_task(self, query, source="user", images=None, cancel_event=None):
++        display_queue = queue.Queue(maxsize=128 if self.structured_events else 0)
++        self.task_queue.put({"query": query, "source": source, "images": images or [], "output": display_queue, 'cancel_event': cancel_event})
+         return display_queue
+ 
+     # i know it is dangerous, but raw_query is dangerous enough it doesn't enlarge
+@@ -169,12 +221,19 @@ class GenericAgent:
+             if isinstance(task, str): break
+             raw_query, source, display_queue = task["query"], task["source"], task["output"]
+             full_resp = ""; last_pos = 0; curr_turn = 0; turn_resps = []
++            native_result = {'result': 'UNKNOWN'}
++            self.native_final_text = None
++            self._active_cancel_event = task.get('cancel_event')
+             try:
+                 with self._model_lock:
+                     self.load_llm_sessions()
+                     self.is_running = True; self._current_queue = display_queue
++                if self._active_cancel_event is not None and self._active_cancel_event.is_set():
++                    native_result = {'result': 'CANCELLED'}
++                    continue
+                 raw_query = self._handle_slash_cmd(raw_query, display_queue)
+                 if raw_query is None: continue
++                task_text = raw_query  # the final report after an unknown browser result restates the original task
+                 if len(raw_query) > 2000:
+                     task_file = os.path.join(script_dir, 'temp', f'user_prompt_{os.getpid()}_{time.time_ns()}.md')
+                     with open(task_file, 'w', encoding='utf-8') as f: f.write(raw_query)
+@@ -186,6 +245,7 @@ class GenericAgent:
+                 sys_prompt = get_system_prompt() + '\n'.join(self.extra_sys_prompts) + getattr(self.llmclient.backend, 'extra_sys_prompt', '')
+                 if self.peer_hint: sys_prompt += f"\n[Peer] 用户提及其他会话/后台任务状态时: temp/model_responses/ (只找近期修改的文件尾部)\n"
+                 handler = GenericAgentHandler(self, self.history, os.path.join(script_dir, 'temp'))
++                handler.task_text = task_text
+                 if getattr(self, 'no_print', False): handler.print = lambda *a, **k: None
+                 if self.handler and 'key_info' in self.handler.working:
+                     ki = re.sub(r'\n\[SYSTEM\] 此为.*?工作记忆[。\n]*', '', self.handler.working['key_info'])  # 去旧
+@@ -199,9 +259,16 @@ class GenericAgent:
+                     self.llmclient.backend.read_timeout = max(self.llmclient.backend.read_timeout, 1200)
+                 gen = agent_runner_loop(self.llmclient, sys_prompt, raw_query, handler, TOOLS_SCHEMA,
+                                         max_turns=180, verbose=self.verbose, yield_info=True)
+-                for chunk in gen:
++                while True:
++                    try: chunk = next(gen)
++                    except StopIteration as finished:
++                        native_result = finished.value or {'result': 'UNKNOWN'}
++                        break
+                     if consume_file(self.task_dir, '_stop'): self.abort() 
+-                    if self.stop_sig: break
++                    if self.stop_sig:
++                        native_result = {'result': 'CANCELLED'}
++                        gen.close()
++                        break
+                     if isinstance(chunk, dict) and 'turn' in chunk: 
+                         curr_turn = chunk['turn']; turn_resps.append(''); continue
+                     full_resp += chunk;  turn_resps[-1] += chunk
+@@ -215,16 +282,28 @@ class GenericAgent:
+                 display_queue.put({'done': full_resp, 'source': source, 'turn': curr_turn, 'outputs': turn_resps.copy()})
+                 self.history = handler.history_info
+             except Exception as e:
++                native_result = {'result': 'CANCELLED'} if self.stop_sig else {'result': 'FAILED', 'error': str(e)}
+                 print(f"Backend Error: {format_error(e)}")
+                 display_queue.put({'done': full_resp + f'\n```\n{format_error(e)}\n```', 'source': source, 'turn': curr_turn, 'outputs': turn_resps.copy()})
+             finally:
++                # A cancel that arrives after the native side already
++                # settled its result (done, max turns, failed) did not end
++                # the run — the real result is reported. CANCELLED is only
++                # stamped when the run genuinely never produced a result:
++                # the cancel is what ended it.
++                if native_result.get('result') == 'UNKNOWN' and (self.stop_sig or (self._active_cancel_event is not None and self._active_cancel_event.is_set())):
++                    native_result = {'result': 'CANCELLED'}
+                 if self.stop_sig: print('User aborted the task.')
+                 if self.handler is not None: self.handler.code_stop_signal.append(1)
++                self.stop_children()
++                self.last_native_result = native_result
+                 with self._model_lock:
+                     self.is_running = self.stop_sig = False  # keep _current_queue for final output retrieval
+                     try: self.load_llm_sessions()
+                     except Exception as e: print(f'[ERROR] Failed to reload models: {e}')
+                 self.task_queue.task_done()
++                if self.structured_events:
++                    display_queue.put({'settled': native_result, 'finalText': self.native_final_text})
+ 
+ GeneraticAgent = GenericAgent
+ 
+diff --git a/assets/tmwd_cdp_bridge/background.js b/assets/tmwd_cdp_bridge/background.js
+index 1ef3269..7df6aa2 100644
+--- a/assets/tmwd_cdp_bridge/background.js
++++ b/assets/tmwd_cdp_bridge/background.js
+@@ -137,17 +137,31 @@ async function handleBatch(msg, sender) {
+   }
+ }
+ 
++// chrome.debugger reports a CDP protocol error as the JSON text of the error object.
++// These protocol errors mean the command may have run before its result was lost.
++const LOST_AFTER_DISPATCH = ['Inspected target navigated or closed', 'Target crashed', 'Execution context was destroyed.', 'Promise was collected'];
++// 'error_returned' when the browser definitely answered with an error; undefined (unknown) otherwise.
++function protocolOutcome(error) {
++  let body;
++  try { body = JSON.parse(error.message); } catch (_) { return undefined; }
++  if (!body || typeof body.code !== 'number' || typeof body.message !== 'string') return undefined;
++  return LOST_AFTER_DISPATCH.includes(body.message) ? undefined : 'error_returned';
++}
++
+ async function handleCDP(msg, sender) {
+   const tabId = msg.tabId || sender.tab?.id;
+-  if (!tabId) return { ok: false, error: 'no tabId' };
++  if (!tabId) return { ok: false, error: 'no tabId', outcome: 'not_executed' };
+   try {
+     await chrome.debugger.attach({ tabId }, '1.3');
+-    const result = await chrome.debugger.sendCommand({ tabId }, msg.method, msg.params || {});
+-    await chrome.debugger.detach({ tabId });
+-    return { ok: true, data: result };
++    try {
++      return { ok: true, data: await chrome.debugger.sendCommand({ tabId }, msg.method, msg.params || {}) };
++    } catch (e) {
++      return { ok: false, error: e.message, outcome: protocolOutcome(e) };
++    }
+   } catch (e) {
++    return { ok: false, error: e.message, outcome: 'not_executed' };
++  } finally {
+     try { await chrome.debugger.detach({ tabId }); } catch (_) {}
+-    return { ok: false, error: e.message };
+   }
+ }
+ // Filter out chrome:// and other internal tabs that can't be scripted
+@@ -270,7 +284,7 @@ async function handleWsExec(data) {
+   console.log('[TMWD-WS] Exec request', data.id, 'on tab', tabId);
+   ws.send(JSON.stringify({ type: 'ack', id: data.id }));
+   if (!tabId) {
+-    ws.send(JSON.stringify({ type: 'error', id: data.id, error: 'No tabId provided' }));
++    ws.send(JSON.stringify({ type: 'error', id: data.id, error: 'No tabId provided', outcome: 'not_executed' }));
+     return;
+   }
+   // Use onCreated listener to reliably capture new tabs (avoids race condition with query-diff)
+@@ -280,41 +294,26 @@ async function handleWsExec(data) {
+   try {
+     let res;
+     try {
+-      const result = await chrome.scripting.executeScript({
+-        target: { tabId },
+-        world: 'MAIN',
+-        func: async (s) => await eval(s),
+-        args: [buildPageScript(data.code)]
+-      });
+-      res = result[0]?.result;
+-      if (res === null || res === undefined) {
+-        console.log('[TMWD-WS] executeScript returned null/undefined, treating as CSP issue');
+-        res = { ok: false, error: { name: 'Error', message: 'executeScript returned null (possible CSP or context issue)', stack: '' }, csp: true };
+-      }
+-    } catch (e) {
+-      console.log('[TMWD-WS] scripting.executeScript failed:', e.message);
+-      res = { ok: false, error: { name: e.name || 'Error', message: e.message || String(e), stack: e.stack || '' }, csp: true };
+-    }
+-    // CDP fallback for CSP-restricted pages
+-    if (res && !res.ok && res.csp) {
+-      console.log('[TMWD-WS] CDP fallback for tab', tabId);
+-      const wrappedCode = buildCdpScript(data.code);
++      await chrome.debugger.attach({ tabId }, '1.3');
+       try {
+-        await chrome.debugger.attach({ tabId }, '1.3');
+         const cdpRes = await chrome.debugger.sendCommand({ tabId }, 'Runtime.evaluate', {
+-          expression: wrappedCode, awaitPromise: true, returnByValue: true
++          expression: buildCdpScript(data.code), awaitPromise: true, returnByValue: true
+         });
+-        await chrome.debugger.detach({ tabId });
+         if (cdpRes.exceptionDetails) {
+-          const desc = cdpRes.exceptionDetails.exception?.description || 'CDP Error';
+-          res = { ok: false, error: { name: 'Error', message: desc, stack: desc } };
++          const description = cdpRes.exceptionDetails.exception?.description || 'CDP evaluation failed';
++          res = { ok: false, error: { name: 'Error', message: description, stack: description }, outcome: 'error_returned' };
+         } else {
+           res = cdpRes.result.value;
++          // The page script ran and threw; buildCdpScript returned its error.
++          if (res && res.ok === false) res.outcome = 'error_returned';
+         }
+-      } catch (cdpErr) {
+-        try { await chrome.debugger.detach({ tabId }); } catch (_) {}
+-        res = { ok: false, error: { name: 'Error', message: 'CDP fallback failed: ' + cdpErr.message, stack: '' } };
++      } catch (error) {
++        res = { ok: false, error: { name: error.name || 'Error', message: error.message || String(error), stack: '' }, outcome: protocolOutcome(error) };
+       }
++    } catch (error) {
++      res = { ok: false, error: { name: error.name || 'Error', message: error.message || String(error), stack: '' }, outcome: 'not_executed' };
++    } finally {
++      try { await chrome.debugger.detach({ tabId }); } catch (_) {}
+     }
+     // Grace period for async tab creation (e.g. link click with target=_blank)
+     if (newTabIds.size === 0) await new Promise(r => setTimeout(r, 200));
+@@ -328,7 +327,7 @@ async function handleWsExec(data) {
+       ws.send(JSON.stringify({ type: 'result', id: data.id, result: res.data, newTabs }));
+     } else {
+       console.log(res);
+-      ws.send(JSON.stringify({ type: 'error', id: data.id, error: res?.error || 'Unknown error', newTabs }));
++      ws.send(JSON.stringify({ type: 'error', id: data.id, error: res?.error || 'Unknown error', outcome: res?.outcome, newTabs }));
+     }
+   } catch (e) {
+     ws.send(JSON.stringify({ type: 'error', id: data.id, error: { name: e.name || 'Error', message: e.message || String(e), stack: e.stack || '' } }));
+@@ -357,6 +356,8 @@ function connectWS() {
+     const tabs = (await chrome.tabs.query({})).filter(t => isScriptable(t.url));
+     ws.send(JSON.stringify({
+       type: 'ext_ready',
++      safeExecution: true,
++      errorOutcome: true,
+       tabs: tabs.map(t => ({ id: t.id, url: t.url, title: t.title }))
+     }));
+     console.log('[TMWD-WS] Sent ext_ready with', tabs.length, 'tabs');
+@@ -374,7 +375,7 @@ function connectWS() {
+           // Custom protocol message → route to handleExtMessage
+           if (code.tabId === undefined && data.tabId !== undefined) code.tabId = data.tabId;
+           const res = await handleExtMessage(code, {});
+-          ws.send(JSON.stringify({ type: res.ok ? 'result' : 'error', id: data.id, result: res.data ?? res.results ?? res, error: res.error }));
++          ws.send(JSON.stringify({ type: res.ok ? 'result' : 'error', id: data.id, result: res.data ?? res.results ?? res, error: res.error, outcome: res.outcome }));
+         } else if (typeof code === 'string') {
+           // Plain JS code
+           await handleWsExec(data);
+@@ -382,7 +383,7 @@ function connectWS() {
+           // Object without cmd → legacy extension message
+           const msg = code.tabId === undefined && data.tabId !== undefined ? { ...code, tabId: data.tabId } : code;
+           const res = await handleExtMessage(msg, {});
+-          ws.send(JSON.stringify({ type: res.ok ? 'result' : 'error', id: data.id, result: res.data ?? res.results ?? res, error: res.error }));
++          ws.send(JSON.stringify({ type: res.ok ? 'result' : 'error', id: data.id, result: res.data ?? res.results ?? res, error: res.error, outcome: res.outcome }));
+         }
+       }
+     } catch (e) {
+@@ -412,6 +413,8 @@ async function sendTabsUpdate() {
+   const tabs = (await chrome.tabs.query({})).filter(t => isScriptable(t.url) && !/streamlit/i.test(t.title));
+   ws.send(JSON.stringify({
+     type: 'tabs_update',
++    safeExecution: true,
++    errorOutcome: true,
+     tabs: tabs.map(t => ({ id: t.id, url: t.url, title: t.title }))
+   }));
+ }
+diff --git a/assets/tmwd_cdp_bridge/manifest.json b/assets/tmwd_cdp_bridge/manifest.json
+index 049d8f5..7ae4873 100644
+--- a/assets/tmwd_cdp_bridge/manifest.json
++++ b/assets/tmwd_cdp_bridge/manifest.json
+@@ -1,7 +1,7 @@
+ {
+   "manifest_version": 3,
+   "name": "TMWD CDP Bridge",
+-  "version": "2.0",
++  "version": "2.2.0",
+   "description": "Cookie viewer + CDP bridge",
+   "permissions": [
+     "cookies",
+diff --git a/frontends/genericagent_acp_bridge.py b/frontends/genericagent_acp_bridge.py
+index 7882b61..2d86950 100644
+--- a/frontends/genericagent_acp_bridge.py
++++ b/frontends/genericagent_acp_bridge.py
+@@ -31,7 +31,7 @@ class _StdoutToStderrRouter(io.TextIOBase):
+     """Redirect text-mode stdout to stderr so agentmain prints don't leak."""
+     def writable(self): return True
+     def write(self, s):
+-        if s:
++        if s and os.environ.get("GA_ACP_DEBUG") == "1":
+             sys.stderr.write(s)
+             sys.stderr.flush()
+         return len(s) if s else 0
+@@ -42,334 +42,356 @@ sys.stdout = _StdoutToStderrRouter()
+ import argparse
+ import queue
+ import threading
+-import traceback
++import time
+ import uuid
+ from dataclasses import dataclass, field
+-from typing import Any, Dict, List, Optional
+-
+-from agentmain import GeneraticAgent
+-
+-
+-JSONRPC_VERSION = "2.0"
+-ACP_PROTOCOL_VERSION = 1
+-
+-
+-def eprint(*args: Any) -> None:
+-    print(*args, file=sys.stderr, flush=True)
+-
+-
+-def make_text_block(text: str) -> Dict[str, Any]:
+-    return {"type": "text", "text": text}
+-
+-
+-def make_session_update(session_id: str, update: Dict[str, Any]) -> Dict[str, Any]:
+-    return {
+-        "jsonrpc": JSONRPC_VERSION,
+-        "method": "session/update",
+-        "params": {"sessionId": session_id, "update": update},
+-    }
+-
+-
+-def compact_json(obj: Dict[str, Any]) -> str:
+-    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+-
+-
+-def parse_jsonrpc_line(line: str) -> Optional[Dict[str, Any]]:
+-    stripped = line.strip()
+-    if not stripped:
+-        return None
+-    try:
+-        obj = json.loads(stripped)
+-    except json.JSONDecodeError:
+-        return None
+-    return obj if isinstance(obj, dict) else None
+-
+-
+-def content_blocks_to_text(blocks: List[Dict[str, Any]]) -> str:
+-    parts: List[str] = []
+-    for block in blocks:
+-        if not isinstance(block, dict):
+-            continue
+-        block_type = block.get("type")
+-        if block_type == "text":
+-            text = block.get("text")
+-            if isinstance(text, str) and text:
+-                parts.append(text)
+-        elif block_type == "resource_link":
+-            name = block.get("name") or "resource"
+-            uri = block.get("uri") or ""
+-            desc = block.get("description") or ""
+-            parts.append(f"[ResourceLink] {name}: {uri}\n{desc}".strip())
+-        elif block_type == "resource":
+-            uri = block.get("uri") or "resource"
+-            text = block.get("text")
+-            if isinstance(text, str) and text:
+-                parts.append(f"[Resource] {uri}\n{text}")
+-            else:
+-                parts.append(f"[Resource] {uri}")
+-        elif block_type == "image":
+-            uri = block.get("uri") or "inline-image"
+-            parts.append(f"[Image omitted] {uri}")
+-        else:
+-            parts.append(f"[Unsupported content block: {block_type}]")
+-    return "\n\n".join(p for p in parts if p).strip()
++from pathlib import Path
+ 
++os.environ['GA_ACP_BROWSER_MODE'] = '1'
++from agentmain import GeneraticAgent, script_dir
+ 
+-def jsonrpc_error(code: int, message: str, req_id: Any = None, data: Any = None) -> Dict[str, Any]:
+-    err: Dict[str, Any] = {"code": code, "message": message}
+-    if data is not None:
+-        err["data"] = data
+-    return {"jsonrpc": JSONRPC_VERSION, "id": req_id, "error": err}
++PROTOCOL = 1
++BRIDGE = 1
++MAX_TEXT = 1024 * 1024
++# Older tool results are truncated and dropped as the context grows, so long tasks keep their evidence here.
++NOTES_PROMPT_ZH = ('\n[工作笔记] 本次任务的笔记文件：{path}\n这是你自己的工作记录，不是项目文件。长任务每核实一条信息（来源 URL、标题、日期、作者、原话和楼层、结论），'
++                   '立即用 file_write（mode=append）追加到这个文件；写最终回复前先用 file_read 读这个文件，按它写完整的最终回复。\n')
++NOTES_PROMPT_EN = ('\n[Work notes] Notes file for this task: {path}\nIt is your own work record, not a project file. On long tasks, append each verified finding '
++                   '(source URL, title, date, author, quote and post number, conclusion) to this file with file_write (mode=append) as soon as you verify it; '
++                   'before the final reply, read this file with file_read and write the complete final reply from it.\n')
+ 
+ 
+-def jsonrpc_result(req_id: Any, result: Any) -> Dict[str, Any]:
+-    return {"jsonrpc": JSONRPC_VERSION, "id": req_id, "result": result}
++def bounded(value, limit=MAX_TEXT):
++    text = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False, default=str)
++    raw = text.encode('utf-8')
++    return raw[:limit].decode('utf-8', errors='ignore'), len(raw) > limit
+ 
+ 
+ @dataclass
+ class SessionState:
+     session_id: str
+     cwd: str
+-    agent: GeneraticAgent
+-    current_prompt_id: Any = None
+-    prompt_lock: threading.Lock = field(default_factory=threading.Lock)
++    agent: object
++    thread: threading.Thread
++    current_prompt_id: object = None
++    prompt_thread: object = None
++    cancel: threading.Event = field(default_factory=threading.Event)
++    pending_question: object = None
++    closed: bool = False
++    browser_journal: object = None
++    owner_token: str = ''
+ 
+ 
+ class GenericAgentAcpBridge:
+-    def __init__(self, llm_no: int = 0):
++    def __init__(self, llm_no=0):
+         self.llm_no = llm_no
+-        self._json_out = _acp_stdout
++        self._sessions = {}
++        self._lock = threading.RLock()
+         self._write_lock = threading.Lock()
+-        self._sessions: Dict[str, SessionState] = {}
+-        self._shutdown = False
+-
+-    def write_message(self, msg: Dict[str, Any]) -> None:
+-        payload = compact_json(msg)
+-        raw = (payload + "\n").encode("utf-8")
+-        method = msg.get("method", msg.get("id", "?"))
+-        eprint(f"[ACP-BRIDGE] >>> {payload[:500]}")
+-        try:
+-            with self._write_lock:
+-                self._json_out.write(raw)
+-                self._json_out.flush()
+-        except Exception as e:
+-            eprint(f"[ACP-BRIDGE] WRITE FAILED: {type(e).__name__}: {e}")
+-
+-    def new_agent(self) -> GeneraticAgent:
+-        agent = GeneraticAgent()
+-        agent.next_llm(self.llm_no)
+-        agent.verbose = True
+-        agent.inc_out = True
+-        threading.Thread(target=agent.run, daemon=True).start()
+-        return agent
+-
+-    def handle_initialize(self, req_id: Any, params: Dict[str, Any]) -> None:
+-        requested_version = params.get("protocolVersion", ACP_PROTOCOL_VERSION)
+-        version = ACP_PROTOCOL_VERSION if requested_version == ACP_PROTOCOL_VERSION else ACP_PROTOCOL_VERSION
+-        result = {
+-            "protocolVersion": version,
+-            "agentCapabilities": {
+-                "loadSession": False,
+-                "mcpCapabilities": {"http": False, "sse": False},
+-                "promptCapabilities": {
+-                    "image": False,
+-                    "audio": False,
+-                    "embeddedContext": False,
+-                },
+-                "sessionCapabilities": {},
+-            },
+-            "agentInfo": {
+-                "name": "genericagent-acp",
+-                "title": "GenericAgent",
+-                "version": "0.1.0",
+-            },
+-            "authMethods": [],
+-        }
+-        self.write_message(jsonrpc_result(req_id, result))
+-
+-    def handle_session_new(self, req_id: Any, params: Dict[str, Any]) -> None:
+-        cwd = params.get("cwd")
+-        if not isinstance(cwd, str) or not cwd:
+-            self.write_message(jsonrpc_error(-32602, "cwd is required", req_id))
+-            return
+-        if not os.path.isabs(cwd):
+-            cwd = os.path.abspath(cwd)
+-        session_id = f"ga_{uuid.uuid4().hex}"
+-        agent = self.new_agent()
+-        session = SessionState(session_id=session_id, cwd=cwd, agent=agent)
+-        self._sessions[session_id] = session
+-        self.write_message(
+-            jsonrpc_result(
+-                req_id,
+-                {
+-                    "sessionId": session_id,
+-                    "modes": None,
+-                    "configOptions": None,
+-                },
+-            )
+-        )
+-
+-    def handle_session_prompt(self, req_id: Any, params: Dict[str, Any]) -> None:
+-        session_id = params.get("sessionId")
+-        prompt_blocks = params.get("prompt")
+-        session = self._sessions.get(session_id)
+-        if session is None:
+-            self.write_message(jsonrpc_error(-32602, "unknown sessionId", req_id))
+-            return
+-        if not isinstance(prompt_blocks, list):
+-            self.write_message(jsonrpc_error(-32602, "prompt must be an array", req_id))
+-            return
+-        prompt_text = content_blocks_to_text(prompt_blocks)
+-        if not prompt_text:
+-            self.write_message(jsonrpc_error(-32602, "prompt must contain text or supported content", req_id))
+-            return
+-
+-        with session.prompt_lock:
++        self._shutdown = threading.Event()
++        self._inputs = {}
++        self._input_enabled = False
++        self._instance = str(uuid.uuid4())
++        self._cwd = str(Path(script_dir, 'temp').resolve())
++
++    def write(self, msg):
++        raw = (json.dumps(msg, ensure_ascii=False, default=str, separators=(',', ':'))+'\n').encode()
++        if len(raw) > 4 * MAX_TEXT:
++            raise ValueError('ACP frame exceeds 4 MiB')
++        with self._write_lock:
++            _acp_stdout.write(raw)
++            _acp_stdout.flush()
++
++    def result(self, rid, value):
++        self.write({'jsonrpc': '2.0', 'id': rid, 'result': value})
++
++    def error(self, rid, message, code=-32603, **meta):
++        self.write({'jsonrpc': '2.0', 'id': rid, 'error': {'code': code,
++            'message': bounded(str(message), 8192)[0], 'data': {'genericAgent': {'version': BRIDGE, **meta}}}})
++
++    def update(self, sid, value):
++        self.write({'jsonrpc': '2.0', 'method': 'session/update', 'params': {'sessionId': sid, 'update': value}})
++
++    def info(self, session, **value):
++        self.update(session.session_id, {'sessionUpdate': 'session_info_update',
++            '_meta': {'genericAgent': {'version': BRIDGE, **value}}})
++
++    def finish(self, session, rid, value=None, error=None):
++        with self._lock:
++            if session.current_prompt_id == rid:
++                if session.agent.acp_ownership is not None and not session.agent.is_running:
++                    session.agent.acp_ownership[1]['phase'] = 'settled'
++                    session.agent.save_acp_ownership()
++                session.current_prompt_id = None
++            if error is not None: self.error(rid, error, outcome='failed')
++            else: self.result(rid, value)
++
++    def native_event(self, session, event):
++        kind = event.get('kind')
++        if kind == 'message':
++            for field, update in [('thinking', 'agent_thought_chunk'), ('text', 'agent_message_chunk')]:
++                if event.get(field):
++                    text, truncated = bounded(event[field])
++                    self.update(session.session_id, {'sessionUpdate': update,
++                        'content': {'type': 'text', 'text': text}, '_meta': {'genericAgent': {'truncated': truncated}}})
++        elif kind in ['tool_started', 'tool_ended']:
++            name = event['name']
++            started = kind == 'tool_started'
++            result = event.get('result')
++            status = 'in_progress' if started else 'failed' if isinstance(result, dict) and result.get('status') in ['failed', 'error', 'unknown'] else 'completed'
++            content, truncated = bounded(event.get('args') if started else result)
++            self.update(session.session_id, {'sessionUpdate': 'tool_call' if started else 'tool_call_update',
++                'toolCallId': event['callId'], 'title': name, 'kind': 'execute' if name == 'code_run' else 'read' if name in ['web_scan','file_read'] else 'other',
++                'status': status, 'content': [{'type': 'content', 'content': {'type': 'text', 'text': content}}],
++                '_meta': {'genericAgent': {'toolName': name, 'truncated': truncated}}})
++        else:
++            self.info(session, event=event)
++
++    def new_session(self, rid, params):
++        cwd = params.get('cwd')
++        if not isinstance(cwd, str) or not os.path.isabs(cwd) or str(Path(cwd).resolve()) != self._cwd:
++            return self.error(rid, 'GA uses its native working directory; use nativeCwd from initialize and pass task/artifact paths explicitly', -32602)
++        with self._lock:
++            if self._sessions:
++                return self.error(rid, 'Close the existing native GA session before creating another', -32602)
++            agent = GeneraticAgent()
++            agent.next_llm(self.llm_no)
++            if agent.llmclient is None:
++                return self.error(rid, 'GenericAgent has no configured model', -32000, outcome='unconfigured')
++            agent.verbose = False
++            agent.inc_out = True
++            agent.structured_events = True
++            agent.no_print = True
++            thread = threading.Thread(target=agent.run, daemon=True)
++            session = SessionState('ga_'+uuid.uuid4().hex, self._cwd, agent, thread)
++            self._sessions[session.session_id] = session
++            thread.start()
++        self.result(rid, {'sessionId': session.session_id, '_meta': {'genericAgent': {
++            'version': BRIDGE, 'instanceId': self._instance, 'nativeCwd': self._cwd,
++            'model': agent.get_llm_name(), 'modelConfig': agent._llm_config_keys[agent.llm_no]}}})
++
++    def prompt(self, rid, params):
++        session = self._sessions.get(params.get('sessionId'))
++        if session is None or session.closed:
++            return self.error(rid, 'Unknown or closed session', -32602)
++        blocks = params.get('prompt')
++        if not isinstance(blocks, list) or any(not isinstance(b, dict) or b.get('type') != 'text' or not isinstance(b.get('text'), str) for b in blocks):
++            return self.error(rid, 'This frontend accepts text prompt blocks', -32602)
++        text = '\n'.join(b['text'] for b in blocks)
++        if not text.strip() or len(text.encode()) > MAX_TEXT:
++            return self.error(rid, 'Prompt must contain 1..1048576 bytes', -32602)
++        with self._lock:
+             if session.current_prompt_id is not None:
+-                self.write_message(
+-                    jsonrpc_error(-32603, "session already has an active prompt", req_id)
+-                )
+-                return
+-            session.current_prompt_id = req_id
+-
+-        def run_prompt() -> None:
+-            stop_reason = "end_turn"
+-            try:
+-                dq = session.agent.put_task(prompt_text, source="acp")
+-                self._drain_agent_queue(session, dq)
+-            except Exception as exc:
+-                stop_reason = "end_turn"
+-                self.write_message(
+-                    make_session_update(
+-                        session.session_id,
+-                        {
+-                            "sessionUpdate": "agent_message_chunk",
+-                            "content": make_text_block(
+-                                f"[Bridge error] {type(exc).__name__}: {exc}"
+-                            ),
+-                        },
+-                    )
+-                )
+-                eprint("[GenericAgent ACP] prompt thread failed:", traceback.format_exc())
+-            finally:
+-                with session.prompt_lock:
+-                    finished_req_id = session.current_prompt_id
+-                    session.current_prompt_id = None
+-                if finished_req_id is not None:
+-                    import time
+-                    time.sleep(0.1)
+-                    self.write_message(
+-                        jsonrpc_result(finished_req_id, {"stopReason": stop_reason})
+-                    )
+-
+-        threading.Thread(target=run_prompt, daemon=True).start()
+-
+-    def _drain_agent_queue(self, session: SessionState, dq: "queue.Queue[Dict[str, Any]]") -> None:
+-        sent_any = False
+-        while True:
+-            item = dq.get()
+-            if not isinstance(item, dict):
+-                continue
+-            # With inc_out=True, "next" items are already incremental deltas.
+-            if "next" in item and "done" not in item:
+-                delta = item["next"]
+-                if isinstance(delta, str) and delta:
+-                    sent_any = True
++                return self.error(rid, 'Session already has an active prompt', -32602)
++            if session.browser_journal:
++                from acp_browser_trace import uncertain_operations
++                if uncertain_operations(session.browser_journal):
++                    return self.error(rid, 'Previous browser result requires explicit review before this session can continue', -32602, outcome='needs_review')
++            if session.pending_question:
++                answer_id = params.get('_meta', {}).get('genericAgent', {}).get('answerTo')
++                if answer_id != session.pending_question['questionId']:
++                    return self.error(rid, 'Answer the pending question using its questionId', -32602, outcome='needs_input', question=session.pending_question)
++                session.pending_question = None
++            session.current_prompt_id = rid
++            token = params.get('_meta', {}).get('genericAgent', {}).get('ownerToken') or str(uuid.uuid4())
++            try: session.owner_token = str(uuid.UUID(token))
++            except (ValueError, TypeError, AttributeError):
++                session.current_prompt_id = None
++                return self.error(rid, 'ownerToken must be a UUID', -32602)
++            session.cancel.clear()
++            session.prompt_thread = threading.Thread(target=self.run_prompt, args=(session, rid, text), daemon=True)
++            session.prompt_thread.start()
++
++    def ask_input(self, session, data):
++        question = {'questionId': str(uuid.uuid4()), 'question': str(data.get('question', 'Input required')),
++                    'candidates': [str(v) for v in data.get('candidates', [])]}
++        session.pending_question = question
++        self.info(session, outcome='needs_input', question=question)
++        if not self._input_enabled:
++            return None
++        rid = 'ga-input-'+uuid.uuid4().hex
++        channel = queue.Queue(maxsize=1)
++        with self._lock:
++            self._inputs[rid] = channel
++        try:
++            self.write({'jsonrpc': '2.0', 'id': rid, 'method': '_ga/input',
++                        'params': {'sessionId': session.session_id, **question}})
++            while not session.cancel.is_set() and not self._shutdown.is_set():
++                try:
++                    response = channel.get(timeout=.1)
++                except queue.Empty:
++                    continue
++                value = response.get('result', {})
++                if value.get('cancelled') or 'error' in response:
++                    return None
++                text = value.get('value')
++                if not isinstance(text, str) or len(text.encode()) > MAX_TEXT:
++                    raise ValueError('Invalid native input answer')
++                self.info(session, questionAnswered=question['questionId'])
++                session.pending_question = None
++                return text
++            return None
++        finally:
++            with self._lock:
++                self._inputs.pop(rid, None)
++
++    def run_prompt(self, session, rid, text):
++        try:
++            journal_dir = Path(script_dir, 'temp', 'acp-runtime')
++            journal_dir.mkdir(exist_ok=True, mode=0o700)
++            session.browser_journal = str(journal_dir / (uuid.uuid4().hex+'.jsonl'))
++            fd = os.open(session.browser_journal, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
++            os.close(fd)
++            os.environ['GA_ACP_BROWSER_JOURNAL'] = session.browser_journal
++            notes = session.browser_journal[:-len('.jsonl')] + '.notes.md'
++            session.agent.task_notes_path = notes
++            session.agent.extra_sys_prompts = [(NOTES_PROMPT_EN if os.environ.get('GA_LANG') == 'en' else NOTES_PROMPT_ZH).format(path=notes)]
++            owner_path = str(journal_dir / (session.owner_token+'.ownership.json'))
++            session.agent.acp_ownership = (owner_path, {'version':1,'token':session.owner_token,
++                'adapterPid':os.getpid(),'phase':'running','processes':[]})
++            session.agent.save_acp_ownership()
++            self.info(session, browserJournal=session.browser_journal)
++            native = {'result': 'UNKNOWN'}
++            final = None
++            while not session.cancel.is_set() and not self._shutdown.is_set():
++                self.info(session, running=True)
++                output = session.agent.put_task(text, source='acp', cancel_event=session.cancel)
++                while True:
+                     try:
+-                        self.write_message(
+-                            make_session_update(
+-                                session.session_id,
+-                                {
+-                                    "sessionUpdate": "agent_message_chunk",
+-                                    "content": make_text_block(delta),
+-                                },
+-                            )
+-                        )
+-                    except Exception as e:
+-                        eprint(f"[ACP-BRIDGE] ERROR writing update: {e}")
+-            if "done" in item:
+-                # "done" text has post-processing (</summary>\n\n insertion)
+-                # that shifts offsets — cannot safely compute a tail delta.
+-                # Only use "done" content if nothing was streamed (error case).
+-                if not sent_any:
+-                    done_text = item["done"]
+-                    if isinstance(done_text, str) and done_text:
+-                        try:
+-                            self.write_message(
+-                                make_session_update(
+-                                    session.session_id,
+-                                    {
+-                                        "sessionUpdate": "agent_message_chunk",
+-                                        "content": make_text_block(done_text),
+-                                    },
+-                                )
+-                            )
+-                        except Exception as e:
+-                            eprint(f"[ACP-BRIDGE] ERROR writing done: {e}")
++                        item = output.get(timeout=.1)
++                    except queue.Empty:
++                        if not session.thread.is_alive():
++                            raise RuntimeError('Native GA execution thread exited')
++                        continue
++                    if 'event' in item:
++                        self.native_event(session, item['event'])
++                    if 'settled' in item:
++                        native, final = item['settled'], item.get('finalText')
++                        break
++                if native.get('result') == 'FAILED':
++                    return self.finish(session, rid, error=native.get('error', 'Native GA failed'))
++                data = native.get('data')
++                if isinstance(data, dict) and data.get('intent') == 'HUMAN_INTERVENTION':
++                    text = self.ask_input(session, data.get('data', {}))
++                    if text is not None:
++                        continue
+                 break
++            result = native.get('result')
++            from acp_browser_trace import uncertain_operations
++            uncertain = uncertain_operations(session.browser_journal)
++            # The actual terminal the native side reached decides first:
++            # a settled result (done, max turns, failed) is the truth even
++            # when a cancel landed late — the cancel plainly did not end
++            # it. `cancelled` is only the certain shapes: the native side
++            # itself reports CANCELLED, or the cancel found the run still
++            # undecided (no result yet — never inferred as completed) or
++            # waiting on the user. A cancel flag on top of an
++            # unknown/unfinished state is intent, not proof — uncertainty
++            # stays interrupted/needs_review.
++            certainly_cancelled = result == 'CANCELLED' or (session.cancel.is_set() and (not result or session.pending_question))
++            outcome = 'needs_review' if uncertain else 'limit_reached' if result == 'MAX_TURNS_EXCEEDED' else 'returned' if result == 'CURRENT_TASK_DONE' else 'cancelled' if certainly_cancelled else 'needs_input' if session.pending_question else 'interrupted'
++            text, truncated = bounded(final or '')
++            self.finish(session, rid, {'stopReason': 'cancelled' if outcome == 'cancelled' else 'max_turn_requests' if outcome == 'limit_reached' else 'end_turn',
++                '_meta': {'genericAgent': {'version': BRIDGE, 'outcome': outcome, 'nativeResult': result,
++                    'finalText': text, 'truncated': truncated, 'question': session.pending_question,
++                    'browserJournal': session.browser_journal, 'uncertainOperations': uncertain,
++                    'nativeIdle': not session.agent.is_running,
++                    'ownedChildrenExited': not session.agent._owned_children}}})
++        except Exception as exc:
++            self.cancel(session)
++            if not self._shutdown.is_set():
++                try: self.finish(session, rid, error=exc)
++                except OSError: self._shutdown.set()
++        finally:
++            with self._lock:
++                if session.current_prompt_id == rid:
++                    if session.agent.acp_ownership is not None and not session.agent.is_running:
++                        session.agent.acp_ownership[1]['phase'] = 'settled'
++                        session.agent.save_acp_ownership()
++                    session.current_prompt_id = None
+ 
+-    def handle_session_cancel(self, params: Dict[str, Any]) -> None:
+-        session_id = params.get("sessionId")
+-        session = self._sessions.get(session_id)
+-        if session is None:
++    def cancel(self, session):
++        session.cancel.set()
++        session.agent.abort()
++
++    def close_session(self, session):
++        session.closed = True
++        self.cancel(session)
++        if session.prompt_thread and session.prompt_thread is not threading.current_thread():
++            session.prompt_thread.join(timeout=4)
++        session.agent.stop_children()
++        session.agent.task_queue.put('close')
++        session.thread.join(timeout=3)
++        if session.thread.is_alive() or (session.prompt_thread and session.prompt_thread.is_alive()):
++            raise RuntimeError('Native GA did not stop within the shutdown grace period')
++        if session.agent.acp_ownership is not None:
++            session.agent.acp_ownership[1]['phase'] = 'settled'
++            session.agent.save_acp_ownership()
++        self._sessions.pop(session.session_id, None)
++
++    def handle_message(self, msg):
++        rid, method, params = msg.get('id'), msg.get('method'), msg.get('params') or {}
++        if method is None:
++            with self._lock:
++                channel = self._inputs.get(str(rid))
++            if channel:
++                try: channel.put_nowait(msg)
++                except queue.Full: pass
+             return
+-        if session.current_prompt_id is not None:
+-            session.agent.abort()
+-
+-    def handle_message(self, msg: Dict[str, Any]) -> None:
+-        method = msg.get("method")
+-        req_id = msg.get("id")
+-        params = msg.get("params") or {}
+-
+         try:
+-            if method == "initialize":
+-                self.handle_initialize(req_id, params)
+-            elif method == "session/new":
+-                self.handle_session_new(req_id, params)
+-            elif method == "session/prompt":
+-                self.handle_session_prompt(req_id, params)
+-            elif method == "session/cancel":
+-                self.handle_session_cancel(params)
+-            elif method == "session/load":
+-                self.write_message(jsonrpc_error(-32601, "session/load not supported", req_id))
+-            elif method == "session/list":
+-                self.write_message(jsonrpc_error(-32601, "session/list not supported", req_id))
+-            elif method == "session/close":
+-                self.write_message(jsonrpc_result(req_id, {}))
+-            elif method is None:
+-                if req_id is not None:
+-                    self.write_message(jsonrpc_error(-32600, "invalid request", req_id))
+-            else:
+-                if req_id is not None:
+-                    self.write_message(jsonrpc_error(-32601, f"method not found: {method}", req_id))
++            if method == 'initialize':
++                self._input_enabled = params.get('clientCapabilities', {}).get('_meta', {}).get('genericAgent', {}).get('inputRequests') is True
++                self.result(rid, {'protocolVersion': PROTOCOL, 'agentInfo': {'name': 'genericagent-acp', 'version': '0.2.0'},
++                    'authMethods': [], 'agentCapabilities': {'loadSession': False,
++                    'promptCapabilities': {'image': False, 'audio': False, 'embeddedContext': False},
++                    '_meta': {'genericAgent': {'version': BRIDGE, 'nativeOutcome': True, 'toolEvents': True,
++                        'inputRequests': True, 'closeSession': True, 'state': True,
++                        'browserResource': 'tmwebdriver:127.0.0.1:18766',
++                        'instanceId': self._instance, 'nativeCwd': self._cwd}}}})
++            elif method == 'session/new': self.new_session(rid, params)
++            elif method == 'session/prompt': self.prompt(rid, params)
++            elif method == '_ga/state':
++                session = self._sessions.get(params.get('sessionId'))
++                if session is None: return self.error(rid, 'Unknown session', -32602)
++                from acp_browser_trace import uncertain_operations
++                self.result(rid, {'instanceId': self._instance, 'sessionId': session.session_id,
++                    'currentModel': {'name':session.agent.get_llm_name(), 'model':session.agent.get_llm_name(model=True)},
++                    'nativeIdle': not session.agent.is_running, 'ownedChildrenExited': not session.agent._owned_children,
++                    'question': session.pending_question, 'browserJournal': session.browser_journal,
++                    'uncertainOperations': uncertain_operations(session.browser_journal) if session.browser_journal else []})
++            elif method == 'session/cancel':
++                if session := self._sessions.get(params.get('sessionId')): self.cancel(session)
++            elif method == 'session/close':
++                session = self._sessions.get(params.get('sessionId'))
++                if session: self.close_session(session)
++                self.result(rid, {})
++            elif rid is not None: self.error(rid, f'Method not supported: {method}', -32601)
+         except Exception as exc:
+-            eprint("[GenericAgent ACP] request handler failed:", traceback.format_exc())
+-            if req_id is not None:
+-                self.write_message(
+-                    jsonrpc_error(-32603, f"internal error: {type(exc).__name__}: {exc}", req_id)
+-                )
+-
+-    def serve(self) -> None:
+-        eprint("[GenericAgent ACP] bridge started")
+-        stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8", errors="replace") if hasattr(sys.stdin, 'buffer') else sys.stdin
+-        for raw_line in stdin:
+-            msg = parse_jsonrpc_line(raw_line)
+-            if msg is None:
+-                continue
+-            self.handle_message(msg)
+-            if self._shutdown:
+-                break
+-        eprint("[GenericAgent ACP] bridge stopped")
++            if rid is not None: self.error(rid, exc)
+ 
+-
+-def main() -> int:
+-    parser = argparse.ArgumentParser(description="GenericAgent ACP bridge over stdio")
+-    parser.add_argument("--llm-no", type=int, default=0, help="LLM index for GenericAgent")
++    def serve(self):
++        try:
++            for raw in sys.stdin.buffer:
++                if len(raw) > 4 * MAX_TEXT: raise ValueError('ACP input frame exceeds 4 MiB')
++                try: msg = json.loads(raw)
++                except ValueError: continue
++                if isinstance(msg, dict): self.handle_message(msg)
++        finally:
++            self._shutdown.set()
++            failed = False
++            for session in list(self._sessions.values()):
++                try: self.close_session(session)
++                except Exception: failed = True
++            if failed: raise RuntimeError('GA cleanup could not be confirmed')
++
++
++def main():
++    parser = argparse.ArgumentParser(description='GenericAgent ACP frontend')
++    parser.add_argument('--llm-no', type=int, default=0)
+     args = parser.parse_args()
+-    bridge = GenericAgentAcpBridge(llm_no=args.llm_no)
+-    bridge.serve()
++    GenericAgentAcpBridge(args.llm_no).serve()
+     return 0
+ 
+ 
+-if __name__ == "__main__":
++if __name__ == '__main__':
+     raise SystemExit(main())
+diff --git a/frontends/tests/test_acp_browser.py b/frontends/tests/test_acp_browser.py
+new file mode 100644
+index 0000000..2779929
+--- /dev/null
++++ b/frontends/tests/test_acp_browser.py
+@@ -0,0 +1,97 @@
++"""Managed browser contracts: unknown results never silently become successful retries."""
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT))
++import TMWebDriver as driver_module
++import simphtml
++from acp_browser_trace import read_operations, uncertain_operations
++
++
++class Clock:
++    now = 0
++    def time(self): return self.now
++    def sleep(self, seconds): self.now += max(seconds, .01)
++
++
++def fixture(monkeypatch, tmp_path, mode='result'):
++    monkeypatch.setenv('GA_ACP_BROWSER_MODE', '1')
++    monkeypatch.setenv('GA_ACP_BROWSER_JOURNAL', str(tmp_path/'operations.jsonl'))
++    clock=Clock()
++    monkeypatch.setattr(driver_module, 'time', clock)
++    monkeypatch.setattr(simphtml, 'time', clock)
++    driver=driver_module.TMWebDriver.__new__(driver_module.TMWebDriver)
++    driver.sessions, driver.results, driver.acks = {}, {}, {}
++    driver.default_session_id=driver.latest_session_id='7'
++    driver.is_remote=False
++    sent=[]
++    class Socket:
++        def send_message(self, raw):
++            message=json.loads(raw);sent.append(message)
++            if mode=='result': driver.results[message['id']]={'success':True,'data':'OK'}
++            elif mode=='error': driver.results[message['id']]={'success':False,'data':'Context lost after action'}
++            elif mode=='ack': driver.acks[message['id']]=True
++    sock=Socket()
++    driver.extension_clients={sock:{'safeExecution':True}}
++    driver.sessions['7']=driver_module.Session('7',{'type':'ext_ws','url':'https://fixture.invalid','connectionId':'one'},sock)
++    return driver,sent
++
++
++def test_explicit_missing_target_is_not_replaced(monkeypatch,tmp_path):
++    driver,sent=fixture(monkeypatch,tmp_path)
++    try: driver.execute_js('action()',session_id='missing')
++    except driver_module.BrowserOperationError as exc: assert exc.kind=='target_lost'
++    else: raise AssertionError('Missing target was accepted')
++    assert sent==[]
++    assert read_operations()=={}
++
++
++def test_ack_timeout_blocks_next_action_including_another_process(monkeypatch,tmp_path):
++    driver,sent=fixture(monkeypatch,tmp_path,'ack')
++    result=driver.execute_js('action()')
++    assert result['status']=='unknown'
++    assert len(uncertain_operations())==1
++    try: driver.execute_js('another_action()')
++    except driver_module.BrowserOperationError as exc: assert exc.kind=='review_required'
++    else: raise AssertionError('Unknown action was followed by another dispatch')
++    assert len(sent)==1
++    child=subprocess.run([sys.executable,'-c','from acp_browser_trace import uncertain_operations; assert len(uncertain_operations())==1'],cwd=ROOT,env=os.environ.copy())
++    assert child.returncode==0
++
++
++def test_tool_wrapper_preserves_uncertainty(monkeypatch,tmp_path):
++    driver,sent=fixture(monkeypatch,tmp_path,'error')
++    result=simphtml.execute_js_rich('action()',driver,no_monitor=True)
++    assert result['status']=='unknown'
++    assert result['browserOperation']['phase']=='unknown'
++    assert len(sent)==1
++
++
++def test_success_is_recorded_without_script_or_result_contents(monkeypatch,tmp_path):
++    driver,_=fixture(monkeypatch,tmp_path)
++    assert driver.execute_js('const private_fixture_value=123; return private_fixture_value;')['data']=='OK'
++    assert not uncertain_operations()
++    raw=(tmp_path/'operations.jsonl').read_text()
++    assert 'private_fixture_value' not in raw
++    assert all(value['phase']=='returned' for value in read_operations().values())
++
++
++def test_ambiguous_browser_is_rejected_before_dispatch(monkeypatch,tmp_path):
++    driver,sent=fixture(monkeypatch,tmp_path)
++    driver.extension_clients[object()]={'safeExecution':True}
++    try: driver.execute_js('action()')
++    except driver_module.BrowserOperationError as exc: assert exc.kind=='ambiguous_browser'
++    else: raise AssertionError('Ambiguous connection was accepted')
++    assert not sent
++
++
++def test_connection_generation_must_match_at_dispatch(monkeypatch,tmp_path):
++    driver,sent=fixture(monkeypatch,tmp_path)
++    try: driver.execute_js('action()',managed=True,server_request=True,expected_connection='previous-browser')
++    except driver_module.BrowserOperationError as exc: assert exc.kind=='target_changed'
++    else: raise AssertionError('Stale connection was allowed to execute')
++    assert not sent
+diff --git a/ga.py b/ga.py
+index 465190e..b040979 100644
+--- a/ga.py
++++ b/ga.py
+@@ -13,7 +13,7 @@ def safe_print(*args, **kwargs):
+     try: print(*args, **kwargs)
+     except: pass
+ 
+-def code_run(code, code_type="python", timeout=60, cwd=None, code_cwd=None, stop_signal=None, maxlen=10000, myprint=safe_print):
++def code_run(code, code_type="python", timeout=60, cwd=None, code_cwd=None, stop_signal=None, maxlen=10000, myprint=safe_print, process_callback=None):
+     """代码执行器
+     python: 运行复杂的 .py 脚本（文件模式）
+     powershell/bash: 运行单行指令（命令模式）
+@@ -59,8 +59,10 @@ def code_run(code, code_type="python", timeout=60, cwd=None, code_cwd=None, stop
+             cmd, stdin=subprocess.DEVNULL,
+             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+             bufsize=0, cwd=cwd, startupinfo=startupinfo,
++            start_new_session=os.name != 'nt',
+             creationflags=0x08000000 if os.name == 'nt' else 0
+         )
++        if process_callback: process_callback(process, True)
+         start_t = time.time()
+         t = threading.Thread(target=stream_reader, args=(process, full_stdout), daemon=True)
+         t.start()
+@@ -68,7 +70,12 @@ def code_run(code, code_type="python", timeout=60, cwd=None, code_cwd=None, stop
+         while t.is_alive():
+             istimeout = time.time() - start_t > timeout
+             if istimeout or stop_signal:
+-                process.kill()
++                if os.name != 'nt':
++                    import signal
++                    try: os.killpg(process.pid, signal.SIGKILL)
++                    except ProcessLookupError: pass
++                else: process.kill()
++                process.wait(timeout=2)
+                 myprint("[Debug] Process killed due to timeout or stop signal.")
+                 if istimeout: full_stdout.append("\n[Timeout Error] 超时强制终止")
+                 else: full_stdout.append("\n[Stopped] 用户强制终止")
+@@ -95,6 +102,7 @@ def code_run(code, code_type="python", timeout=60, cwd=None, code_cwd=None, stop
+         if 'process' in locals(): process.kill()
+         return {"status": "error", "msg": str(e)}
+     finally:
++        if 'process' in locals() and process_callback: process_callback(process, False)
+         if code_type == "python" and tmp_path and os.path.exists(tmp_path): os.remove(tmp_path)
+ 
+ 
+@@ -113,6 +121,8 @@ def first_init_driver():
+         time.sleep(2)
+         sess = driver.get_all_sessions()
+         if len(sess) > 0: break
++        if os.environ.get('GA_ACP_BROWSER_MODE') == '1':
++            raise RuntimeError('No browser extension targets are connected; open the intended browser and enable its extension')
+         if i == 4: webbrowser.open("https://example.com")
+ 
+ def web_scan(tabs_only=False, switch_tab_id=None, text_only=False, maxlen=35000):
+@@ -324,7 +334,7 @@ class GenericAgentHandler(BaseHandler):
+                     except SyntaxError: exec(code, ns); result = ns.get('_r', 'OK')
+                 except Exception as e: result = f'Error: {e}'
+             finally: os.chdir(old_cwd)
+-        else: result = yield from code_run(code, code_type, timeout, cwd, code_cwd=code_cwd, stop_signal=self.code_stop_signal, maxlen=maxlen, myprint=self.print)
++        else: result = yield from code_run(code, code_type, timeout, cwd, code_cwd=code_cwd, stop_signal=self.code_stop_signal, maxlen=maxlen, myprint=self.print, process_callback=getattr(self.parent, 'child_event', None))
+         next_prompt = self._get_anchor_prompt(skip=args.get('_index', 0) > 0)
+         return StepOutcome(result, next_prompt=next_prompt)
+     
+@@ -344,6 +354,11 @@ class GenericAgentHandler(BaseHandler):
+         text_only = _arg(args, "text_only", False, bool)
+         maxlen = self._get_tool_maxlen(35000, args, growth_rate=0.5)
+         result = web_scan(tabs_only=tabs_only, switch_tab_id=switch_tab_id, text_only=text_only, maxlen=maxlen)
++        if hasattr(self.parent, 'emit_native'):
++            metadata = result.get('metadata', {})
++            active = metadata.get('active_tab')
++            selected = next((tab for tab in metadata.get('tabs', []) if str(tab.get('id')) == str(active)), {})
++            self.parent.emit_native('browser_target', targetId=active, url=selected.get('url'), title=selected.get('title'))
+         content = result.pop("content", None)
+         yield f'[Info] {str(result)}\n'
+         if content: result = json.dumps(result, ensure_ascii=False, default=json_default) + f"\n```html\n{content}\n```"
+@@ -361,6 +376,8 @@ class GenericAgentHandler(BaseHandler):
+         switch_tab_id = args.get("switch_tab_id") or args.get("tab_id")
+         no_monitor = _arg(args, "no_monitor", False, bool)
+         result = web_execute_js(script, switch_tab_id=switch_tab_id, no_monitor=no_monitor)
++        if hasattr(self.parent, 'emit_native') and result.get('tab_id'):
++            self.parent.emit_native('browser_target', targetId=result['tab_id'])
+         if save_to_file and "js_return" in result:
+             content = str(result["js_return"] or '')
+             abs_path = self._get_abs_path(save_to_file)
+diff --git a/llmcore.py b/llmcore.py
+index 611e835..fb0cc8a 100644
+--- a/llmcore.py
++++ b/llmcore.py
+@@ -473,6 +473,7 @@ def _stamp_oai_cache_markers(messages, model):
+             messages[idx] = {**messages[idx], 'content': c}
+ 
+ def _stream_with_retry(sess, url, headers, payload, parse_fn):
++    sess.last_error = None
+     STATS['session'] = sess.name
+     _RETRYABLE = {408, 409, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 527, 529}
+     cap = float(getattr(sess, 'max_retry_after', 60.0))
+@@ -507,6 +508,7 @@ def _stream_with_retry(sess, url, headers, payload, parse_fn):
+                     try: body = r.text.strip()[:500]
+                     except: body = ""
+                     err = f"!!!Error: HTTP {r.status_code}" + (f" (retry-after > {cap:.0f}s)" if d is None and r.status_code in _RETRYABLE and attempt < sess.max_retries else "") + (f": {body}" if body else "")
++                    sess.last_error = err
+                     yield err; return [{"type": "text", "text": err}]
+                 if sess.stream:  # TTFT = first SSE event (prefill done), not first visible chunk; hidden thinking must count in decode window
+                     _il = r.iter_lines
+@@ -536,9 +538,11 @@ def _stream_with_retry(sess, url, headers, payload, parse_fn):
+                 print(f"[LLM Retry] {type(e).__name__}, retry in {d:.1f}s ({attempt+1}/{sess.max_retries+1})")
+                 if _sleep(d): return []
+                 continue
++            sess.last_error = err
+             yield err; return [{"type": "text", "text": err}]
+         except Exception as e:
+             err = f"\n\n[!!! 流异常中断 {type(e).__name__}: {e} !!!]" if streamed else f"!!!Error: {type(e).__name__}: {e}"
++            sess.last_error = err
+             yield err; return [{"type": "text", "text": err}]
+ 
+ def _openai_stream(sess, messages):
+@@ -568,6 +572,7 @@ def _openai_stream(sess, messages):
+         if sess.reasoning_effort: payload["reasoning_effort"] = sess.reasoning_effort
+     tools = getattr(sess, 'tools', None)
+     if tools: payload["tools"] = _prepare_oai_tools(tools, api_mode)
++    if tools and sess.tool_choice: payload["tool_choice"] = sess.tool_choice
+     if sess.service_tier: payload["service_tier"] = sess.service_tier
+     parse_fn = (lambda r: _parse_openai_sse(r.iter_lines(), api_mode)) if sess.stream else (lambda r: _parse_openai_json(r.json(), api_mode))
+     return (yield from _stream_with_retry(sess, url, headers, payload, parse_fn))
+@@ -678,6 +683,7 @@ class BaseSession:
+         self.cut_msg_interval = int(default_cut_msg_interval * self.maxlen_multiplier)
+         self.trim_keep_prefix = max(0, int(cfg.get('trim_keep_prefix', 0) or 0))
+         self.history = []; self.lock = threading.Lock(); self.system = ""
++        self.last_error = None; self.tool_choice = None
+         self.name = cfg.get('name', self.model)
+         self.extra_sys_prompt = cfg.get('extra_sys_prompt', '')
+         if cfg.get('extra_sys_prompt_file'):
+@@ -898,7 +904,11 @@ class NativeClaudeSession(BaseSession):
+                 thinking = think_match.group(1).strip()
+                 content = re.sub(think_pattern, "", content, flags=re.DOTALL)
+         raw = "[" + ",\n".join(repr(b) for b in content_blocks) + "]"
+-        return MockResponse(thinking, content, tool_calls, raw)
++        response = MockResponse(thinking, content, tool_calls, raw)
++        if getattr(self, 'last_error', None):
++            response.stop_reason = 'error'
++            response.error_message = self.last_error
++        return response
+ 
+ class NativeOAISession(NativeClaudeSession):
+     native_ua = "codex_exec/0.139.0 (Windows 10.0.26200; x86_64) unknown (codex_exec; 0.139.0)"
+@@ -960,7 +970,11 @@ class ToolClient:
+         for chunk in gen:
+             raw_text += chunk; yield chunk
+         _write_llm_log('Response', raw_text, self.log_path, model=self.backend.model)
+-        return self._parse_mixed_response(raw_text)
++        response = self._parse_mixed_response(raw_text)
++        if getattr(self.backend, 'last_error', None):
++            response.stop_reason = 'error'
++            response.error_message = self.backend.last_error
++        return response
+ 
+     def _prepare_tool_instruction(self, tools):
+         tool_instruction = ""
+@@ -1216,7 +1230,7 @@ class NativeToolClient:
+         combined = f"{extra_system}\n\n{self._thinking_prompt()}" if extra_system else self._thinking_prompt()
+         if combined != self.backend.system: print(f"[Debug] Updated system prompt, length {len(combined)} chars.")
+         self.backend.system = combined
+-    def chat(self, messages, tools=None):
++    def chat(self, messages, tools=None, tool_choice=None):
+         if tools: self.backend.tools = tools
+         if not self.backend.history: self._pending_tool_ids = []
+         combined_content = []; resp = None; tool_results = []
+@@ -1243,11 +1257,15 @@ class NativeToolClient:
+         merged = {"role": "user", "content": final_content}
+         prompt_raw = '{"role": "user", "content": [\n' + ",\n".join(json.dumps(b, ensure_ascii=False) for b in final_content) + "]}"
+         _write_llm_log('Prompt', prompt_raw, self.log_path)
+-        gen = self.backend.ask(merged)
++        if tool_choice: self.backend.tool_choice = tool_choice
+         try:
+-            while True: 
+-                chunk = next(gen); yield chunk
+-        except StopIteration as e: resp = e.value
++            gen = self.backend.ask(merged)
++            try:
++                while True:
++                    chunk = next(gen); yield chunk
++            except StopIteration as e: resp = e.value
++        finally:
++            if tool_choice: self.backend.tool_choice = None
+         if resp: _write_llm_log('Response', resp.raw, self.log_path, model=self.backend.model)
+         if resp and hasattr(resp, 'tool_calls') and resp.tool_calls: self._pending_tool_ids = [tc.id for tc in resp.tool_calls]
+         return resp
+diff --git a/simphtml.py b/simphtml.py
+index cd4b879..f2f8c55 100644
+--- a/simphtml.py
++++ b/simphtml.py
+@@ -654,14 +654,11 @@ def get_temp_texts(driver):
+         }  
+         stopStrMonitor();  
+     """  
+-    try: return list(set(driver.execute_js(js).get('data', [])))
+-    except Exception as e: 
+-        print(e)
+-        return []
++    return list(set(driver.execute_js(js, readonly=True)['data']))
+     
+ import time, re, os
+ def get_main_block(driver, extra_js="", text_only=False): 
+-    page = driver.execute_js(f"{extra_js}\n{js_optHTML}\nreturn optHTML({str(text_only).lower()});").get('data', '')
++    page = driver.execute_js(f"{extra_js}\n{js_optHTML}\nreturn optHTML({str(text_only).lower()});", readonly=True)['data']
+     if text_only:
+         page = re.sub(r' {2,}', ' ', page)           # 连续空格→单空格
+         page = re.sub(r'^ +', '', page, flags=re.M)   # 去行首空格
+@@ -703,7 +700,7 @@ def find_changed_elements(before_html, after_html):
+     return result
+ 
+ def get_html(driver, cutlist=False, maxchars=35000, instruction="", extra_js="", text_only=False):
+-    if cutlist: rr = driver.execute_js(js_findMainList + "return findMainList(document.body);").get('data', [])
++    if cutlist: rr = driver.execute_js(js_findMainList + "return findMainList(document.body);", readonly=True)['data']
+     page = get_main_block(driver, extra_js=extra_js, text_only=text_only)
+     if text_only: return page
+     soup = optimize_html_for_tokens(page)
+@@ -818,11 +815,13 @@ def smart_truncate(soup, budget, _depth=0):
+     return soup
+ 
+ def execute_js_rich(script, driver, no_monitor=False):
+-    last_html = None
++    # Monitor reads are auxiliary: their failure is reported in monitor_error and never changes
++    # the result of the model's script, which has already run.
++    last_html = None; monitor_error = None
+     if not no_monitor:
+         try: last_html = get_html(driver, cutlist=False, extra_js=temp_monitor_js, maxchars=9999999)
+-        except: pass
+-    result = None;  error_msg = None;  reloaded = False; newTabs = []
++        except Exception as e: monitor_error = f'baseline {getattr(e, "kind", type(e).__name__)}: {e}'
++    result = None;  error_msg = None;  reloaded = False; newTabs = []; operation_error = None; error_kind = None
+     before_sids = set(driver.get_session_dict().keys()); response = {}
+     try:
+         print(f"Executing: {script[:250]} ...")
+@@ -831,15 +830,18 @@ def execute_js_rich(script, driver, no_monitor=False):
+         if response.get('closed', 0) == 1: reloaded = True
+         time.sleep(1) 
+     except Exception as e:
++        operation_error = getattr(e, 'operation', None); error_kind = getattr(e, 'kind', None)
+         error = e.args[0] if e.args else str(e)
+         if isinstance(error, dict): error.pop('stack', None)
+         error_msg = str(error)
+         print(f"Error: {error_msg}")
+     rr = {
+-        "status": "failed" if error_msg else "success",
++        "status": "unknown" if operation_error and operation_error.get('phase') == 'unknown' else "failed" if error_msg else response.get('status', 'success'),
+         "js_return": result,
+         "tab_id": driver.default_session_id
+     }  
++    if response.get('browserOperation'): rr['browserOperation'] = response['browserOperation']
++    if operation_error: rr['browserOperation'] = operation_error
+     if reloaded: rr['reloaded'] = reloaded
+     if response.get('newTabs'): rr['newTabs'] = response['newTabs']
+     else:
+@@ -850,24 +852,23 @@ def execute_js_rich(script, driver, no_monitor=False):
+             rr['newTabs'] = newTabs
+             rr['suggestion'] = "页面已刷新，以上新标签页在执行期间连接。"
+     if error_msg: rr['error'] = error_msg
++    if error_kind: rr['errorKind'] = error_kind
+     if no_monitor: return rr
+-    if not reloaded:
++    if monitor_error is None and not reloaded:
+         try: rr['transients'] = get_temp_texts(driver)
+-        except: rr['transients'] = []
+-    if not reloaded and len(newTabs) == 0:
++        except Exception as e: monitor_error = f'transients {getattr(e, "kind", type(e).__name__)}: {e}'
++    if monitor_error is None and not reloaded and len(newTabs) == 0:
+         try:
+             current_html = get_html(driver, cutlist=False, maxchars=9999999)
+-            if last_html is None: raise Exception("no baseline")
+             diff_data = find_changed_elements(last_html, current_html)
+             change_count = diff_data.get('changed', 0)
+             top_change = diff_data.get('top_change', '')
+             diff_summary = f"DOM变化量: {change_count}"
+             if top_change: diff_summary += f"\n最显著变化:\n{top_change}"
+-            transients = rr.get('transients', [])
+-            if change_count == 0 and not transients and len(newTabs) == 0:
++            if change_count == 0 and not rr['transients'] and len(newTabs) == 0:
+                 diff_summary += " (页面无变化)"
+                 rr['suggestion'] = "页面无明显变化"
+-        except:
+-            diff_summary = "页面变化监控不可用"
+-        rr['diff'] = diff_summary
++            rr['diff'] = diff_summary
++        except Exception as e: monitor_error = f'compare {getattr(e, "kind", type(e).__name__)}: {e}'
++    if monitor_error: rr['monitor_error'] = monitor_error
+     return rr

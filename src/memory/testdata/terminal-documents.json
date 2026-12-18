@@ -1,0 +1,57 @@
+{
+  "list": {
+    "entries": [
+      {
+        "kind": "note",
+        "ref": "project:<project-key>:n0001",
+        "status": "active",
+        "title": "stable note",
+        "updated": "2025-01-01T00:00:00Z"
+      },
+      {
+        "kind": "proposal",
+        "ref": "project:<project-key>:q0001",
+        "status": "active",
+        "title": "stable proposal",
+        "updated": "2025-01-01T00:00:00Z"
+      }
+    ],
+    "pending_proposals": {
+      "global": 0,
+      "project": 1,
+      "total": 1
+    },
+    "warnings": []
+  },
+  "search": {
+    "entries": [
+      {
+        "kind": "note",
+        "ref": "project:<project-key>:n0001",
+        "status": "active",
+        "title": "stable note",
+        "updated": "2025-01-01T00:00:00Z"
+      },
+      {
+        "kind": "proposal",
+        "ref": "project:<project-key>:q0001",
+        "status": "active",
+        "title": "stable proposal",
+        "updated": "2025-01-01T00:00:00Z"
+      }
+    ],
+    "warnings": []
+  },
+  "show": {
+    "body": "note body",
+    "kind": "note",
+    "ref": "project:<project-key>:n0001",
+    "revision": "84381c781b6e92ea494d9f41a3b80cfea7b2149b2831aaf24d4e94b25a01b8e4",
+    "sources": [
+      "m00001"
+    ],
+    "status": "active",
+    "title": "stable note",
+    "updated": "2025-01-01T00:00:00Z"
+  }
+}

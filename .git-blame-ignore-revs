@@ -1,0 +1,8 @@
+# M1 groups Rust modules by domain directory.
+# Use with: git blame --ignore-revs-file .git-blame-ignore-revs
+# Add -C -C to trace lines across split files such as src/project.rs.
+# (or: git config blame.ignoreRevsFile .git-blame-ignore-revs)
+# 7d85a03 also anchors the PTY input row with `trimmed.contains('›') &&`
+# at tests/tui_pty_acceptance.rs:573 so the harness does not mistake a
+# checkout path ending in "eeca" for the input row.
+7d85a0323e6ee26dc816a29c7297ef81f8241eba

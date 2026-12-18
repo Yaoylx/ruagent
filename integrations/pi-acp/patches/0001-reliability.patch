@@ -1,0 +1,2644 @@
+diff --git a/package-lock.json b/package-lock.json
+index 9dec43a..af8bcce 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -11,6 +11,7 @@
+       "dependencies": {
+         "@agentclientprotocol/sdk": "^0.26.0",
+         "cross-spawn": "^7.0.6",
++        "proper-lockfile": "4.1.2",
+         "zod": "^3.25.0"
+       },
+       "bin": {
+@@ -20,6 +21,7 @@
+         "@eslint/js": "^9.17.0",
+         "@types/cross-spawn": "^6.0.6",
+         "@types/node": "^22.0.0",
++        "@types/proper-lockfile": "4.1.4",
+         "eslint": "^9.17.0",
+         "globals": "^15.14.0",
+         "prettier": "^3.8.3",
+@@ -29,7 +31,7 @@
+         "typescript-eslint": "^8.18.0"
+       },
+       "engines": {
+-        "node": ">=20"
++        "node": ">=22.19.0"
+       }
+     },
+     "node_modules/@agentclientprotocol/sdk": {
+@@ -1073,6 +1075,23 @@
+         "undici-types": "~6.21.0"
+       }
+     },
++    "node_modules/@types/proper-lockfile": {
++      "version": "4.1.4",
++      "resolved": "https://registry.npmjs.org/@types/proper-lockfile/-/proper-lockfile-4.1.4.tgz",
++      "integrity": "sha512-uo2ABllncSqg9F1D4nugVl9v93RmjxF6LJzQLMLDdPaXCUIDPeOJ21Gbqi43xNKzBi/WQ0Q0dICqufzQbMjipQ==",
++      "dev": true,
++      "license": "MIT",
++      "dependencies": {
++        "@types/retry": "*"
++      }
++    },
++    "node_modules/@types/retry": {
++      "version": "0.12.5",
++      "resolved": "https://registry.npmjs.org/@types/retry/-/retry-0.12.5.tgz",
++      "integrity": "sha512-3xSjTp3v03X/lSQLkczaN9UIEwJMoMCA1+Nb5HfbJEQWogdeQIyVtTvxPXDQjZ5zws8rFQfVfRdz03ARihPJgw==",
++      "dev": true,
++      "license": "MIT"
++    },
+     "node_modules/@typescript-eslint/eslint-plugin": {
+       "version": "8.50.0",
+       "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.50.0.tgz",
+@@ -1944,6 +1963,12 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
++    "node_modules/graceful-fs": {
++      "version": "4.2.11",
++      "resolved": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
++      "integrity": "sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==",
++      "license": "ISC"
++    },
+     "node_modules/has-flag": {
+       "version": "4.0.0",
+       "resolved": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz",
+@@ -2423,6 +2448,17 @@
+         "url": "https://github.com/prettier/prettier?sponsor=1"
+       }
+     },
++    "node_modules/proper-lockfile": {
++      "version": "4.1.2",
++      "resolved": "https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz",
++      "integrity": "sha512-TjNPblN4BwAWMXU8s9AEz4JmQxnD1NNL7bNOY/AKUzyamc379FWASUhc/K1pL2noVb+XmZKLL68cjzLsiOAMaA==",
++      "license": "MIT",
++      "dependencies": {
++        "graceful-fs": "^4.2.4",
++        "retry": "^0.12.0",
++        "signal-exit": "^3.0.2"
++      }
++    },
+     "node_modules/punycode": {
+       "version": "2.3.1",
+       "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
+@@ -2467,6 +2503,15 @@
+         "url": "https://github.com/privatenumber/resolve-pkg-maps?sponsor=1"
+       }
+     },
++    "node_modules/retry": {
++      "version": "0.12.0",
++      "resolved": "https://registry.npmjs.org/retry/-/retry-0.12.0.tgz",
++      "integrity": "sha512-9LkiTwjUh6rT555DtE9rTX+BKByPfrMzEAtnlEtdEwr3Nkffwiihqe2bWADg+OQRjt9gl6ICdmB/ZFDCGAtSow==",
++      "license": "MIT",
++      "engines": {
++        "node": ">= 4"
++      }
++    },
+     "node_modules/rollup": {
+       "version": "4.53.5",
+       "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.53.5.tgz",
+@@ -2543,6 +2588,12 @@
+         "node": ">=8"
+       }
+     },
++    "node_modules/signal-exit": {
++      "version": "3.0.7",
++      "resolved": "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz",
++      "integrity": "sha512-wnD2ZE+l+SPC/uoS0vXeE9L1+0wuaMqKlfz9AMUo38JsyLSBWSFcHR1Rri62LZc12vLr1gb3jl7iwQhgwpAbGQ==",
++      "license": "ISC"
++    },
+     "node_modules/source-map": {
+       "version": "0.7.6",
+       "resolved": "https://registry.npmjs.org/source-map/-/source-map-0.7.6.tgz",
+diff --git a/package.json b/package.json
+index d0b9a6b..67f9ca3 100644
+--- a/package.json
++++ b/package.json
+@@ -23,7 +23,7 @@
+     "adapter"
+   ],
+   "engines": {
+-    "node": ">=20"
++    "node": ">=22.19.0"
+   },
+   "type": "module",
+   "main": "dist/index.js",
+@@ -43,17 +43,20 @@
+     "test": "node --import tsx --test test/**/*.test.ts",
+     "smoke": "node scripts/smoke-acp.mjs",
+     "prepack": "npm run build",
+-    "prepublishOnly": "npm run test && npm run build"
++    "prepublishOnly": "npm run test && npm run build",
++    "pretest": "npm run build"
+   },
+   "dependencies": {
+     "@agentclientprotocol/sdk": "^0.26.0",
+     "cross-spawn": "^7.0.6",
++    "proper-lockfile": "4.1.2",
+     "zod": "^3.25.0"
+   },
+   "devDependencies": {
+     "@eslint/js": "^9.17.0",
+     "@types/cross-spawn": "^6.0.6",
+     "@types/node": "^22.0.0",
++    "@types/proper-lockfile": "4.1.4",
+     "eslint": "^9.17.0",
+     "globals": "^15.14.0",
+     "prettier": "^3.8.3",
+diff --git a/src/acp/agent.ts b/src/acp/agent.ts
+index fce55d5..e0057e0 100644
+--- a/src/acp/agent.ts
++++ b/src/acp/agent.ts
+@@ -27,6 +27,7 @@ import { getAuthMethods } from './auth.js'
+ import { SessionManager, type PiAcpSession } from './session.js'
+ import { SessionStore } from './session-store.js'
+ import { PiRpcProcess } from '../pi-rpc/process.js'
++import { readEmptySessionConfiguration } from './empty-session.js'
+ import { listPiSessions, findPiSession, readPiSessionTitle } from './pi-sessions.js'
+ import { normalizePiAssistantText, normalizePiMessageText } from './translate/pi-messages.js'
+ import { toolResultToText } from './translate/pi-tools.js'
+@@ -120,13 +121,14 @@ import { fileURLToPath } from 'node:url'
+ const pkg = readNearestPackageJson(import.meta.url)
+ 
+ export class PiAcpAgent implements ACPAgent {
++  private nativeBridge = false
+   private readonly conn: AgentSideConnection
+   private readonly sessions = new SessionManager()
+   private readonly store = new SessionStore()
+   private readonly restoringSessions = new Map<string, Promise<PiAcpSession>>()
+ 
+-  dispose(): void {
+-    this.sessions.disposeAll()
++  async dispose(): Promise<void> {
++    await this.sessions.disposeAll()
+   }
+ 
+   // Remember recent session cwd and use it as the default filter.
+@@ -137,8 +139,8 @@ export class PiAcpAgent implements ACPAgent {
+     void _config
+   }
+ 
+-  private cleanupFailedNewSession(sessionId: string, state?: any | null): void {
+-    this.sessions.close(sessionId)
++  private async cleanupFailedNewSession(sessionId: string, state?: any | null): Promise<void> {
++    await this.sessions.close(sessionId)
+ 
+     const sessionFile =
+       typeof state?.sessionFile === 'string' && state.sessionFile.trim()
+@@ -194,12 +196,20 @@ export class PiAcpAgent implements ACPAgent {
+       }
+ 
+       const cwd = opts?.cwd ?? stored.cwd
++      if (this.nativeBridge && realpathSync(cwd) !== realpathSync(stored.cwd)) {
++        throw RequestError.invalidParams('Pi session cwd does not match the requested checkout')
++      }
++      if (this.nativeBridge && !existsSync(stored.sessionFile))
++        throw RequestError.invalidParams('Pi native session file is missing')
+ 
+       let proc: PiRpcProcess
+       try {
+         proc = await PiRpcProcess.spawn({
+           cwd,
+           sessionPath: stored.sessionFile,
++          ...(this.nativeBridge
++            ? { initialConfiguration: await readEmptySessionConfiguration(stored.sessionFile) }
++            : {}),
+           piCommand: process.env.PI_ACP_PI_COMMAND
+         })
+       } catch (e: any) {
+@@ -209,11 +219,21 @@ export class PiAcpAgent implements ACPAgent {
+         throw e
+       }
+ 
++      if (this.nativeBridge) {
++        try {
++          const state = (await proc.getState()) as { sessionId?: string }
++          if (state.sessionId !== sessionId) throw RequestError.invalidParams('Pi native session identity changed')
++        } catch (error) {
++          await proc.dispose()
++          throw error
++        }
++      }
+       const fileCommands = loadSlashCommands(cwd)
+       const session = this.sessions.getOrCreate(sessionId, {
+         cwd,
+         mcpServers: opts?.mcpServers ?? [],
+         conn: this.conn,
++        nativeBridge: this.nativeBridge,
+         proc,
+         fileCommands
+       })
+@@ -237,6 +257,8 @@ export class PiAcpAgent implements ACPAgent {
+   }
+ 
+   async initialize(params: InitializeRequest): Promise<InitializeResponse> {
++    const requestedBridge = params.clientCapabilities?._meta?.piAcp as { version?: unknown } | undefined
++    this.nativeBridge = requestedBridge?.version === 1
+     // We currently only support ACP protocol version 1.
+     const supportedVersion = 1
+     const requested = params.protocolVersion
+@@ -254,6 +276,18 @@ export class PiAcpAgent implements ACPAgent {
+         supportsTerminalAuthMeta: (params as any)?.clientCapabilities?._meta?.['terminal-auth'] === true
+       }),
+       agentCapabilities: {
++        _meta: {
++          piAcp: {
++            version: 1,
++            input: true,
++            nativeCommands: true,
++            steer: true,
++            followUp: true,
++            state: true,
++            finalMessage: true,
++            processOwnership: true
++          }
++        },
+         loadSession: true,
+         mcpCapabilities: { http: false, sse: false },
+         promptCapabilities: {
+@@ -286,6 +320,7 @@ export class PiAcpAgent implements ACPAgent {
+       cwd: params.cwd,
+       mcpServers: params.mcpServers,
+       conn: this.conn,
++      nativeBridge: this.nativeBridge,
+       fileCommands,
+       piCommand: process.env.PI_ACP_PI_COMMAND
+     })
+@@ -320,12 +355,12 @@ export class PiAcpAgent implements ACPAgent {
+     const availableModelsAuthErr = maybeAuthRequiredError(availableModelsErr)
+ 
+     if (availableModelsAuthErr) {
+-      this.cleanupFailedNewSession(session.sessionId, state)
++      await this.cleanupFailedNewSession(session.sessionId, state)
+       throw availableModelsAuthErr
+     }
+ 
+     if (availableModelsErr) {
+-      this.cleanupFailedNewSession(session.sessionId, state)
++      await this.cleanupFailedNewSession(session.sessionId, state)
+       throw RequestError.internalError({}, String((availableModelsErr as Error)?.message ?? availableModelsErr))
+     }
+ 
+@@ -333,7 +368,7 @@ export class PiAcpAgent implements ACPAgent {
+     const rawModelsCount = Array.isArray(availableModels?.models) ? availableModels.models.length : 0
+ 
+     if (rawModelsCount === 0) {
+-      this.cleanupFailedNewSession(session.sessionId, state)
++      await this.cleanupFailedNewSession(session.sessionId, state)
+       throw RequestError.authRequired(
+         { authMethods: getAuthMethods() },
+         'Configure an API key or log in with an OAuth provider.'
+@@ -341,7 +376,7 @@ export class PiAcpAgent implements ACPAgent {
+     }
+ 
+     if (stateErr && maybeAuthRequiredError(stateErr)) {
+-      this.cleanupFailedNewSession(session.sessionId, state)
++      await this.cleanupFailedNewSession(session.sessionId, state)
+       throw RequestError.authRequired(
+         { authMethods: getAuthMethods() },
+         'Configure an API key or log in with an OAuth provider.'
+@@ -353,7 +388,7 @@ export class PiAcpAgent implements ACPAgent {
+       if (stateErr) throw stateErr
+       configuration = await getSessionConfiguration(session.proc, { state, availableModels })
+     } catch (err) {
+-      this.cleanupFailedNewSession(session.sessionId, state)
++      await this.cleanupFailedNewSession(session.sessionId, state)
+       throw maybeAuthRequiredError(err) ?? RequestError.internalError({}, String((err as Error)?.message ?? err))
+     }
+     const { configOptions, models, modes } = configuration
+@@ -373,15 +408,14 @@ export class PiAcpAgent implements ACPAgent {
+           updateNotice
+         })
+ 
+-    if (preludeText)
+-      session.setStartupInfo(preludeText)
++    if (preludeText) session.setStartupInfo(preludeText)
+ 
+-      // Policy: within a single ACP connection (one client window), keep only one live pi subprocess.
+-      // This avoids leaking subprocesses when clients start new sessions but don't explicitly close old ones.
+-      // It does NOT affect other client windows because they run in separate agent processes.
+-      //
+-      // (Tests sometimes stub out `this.sessions`, so guard the call.)
+-    ;(this.sessions as any).closeAllExcept?.(session.sessionId)
++    // Policy: within a single ACP connection (one client window), keep only one live pi subprocess.
++    // This avoids leaking subprocesses when clients start new sessions but don't explicitly close old ones.
++    // It does NOT affect other client windows because they run in separate agent processes.
++    //
++    // (Tests sometimes stub out `this.sessions`, so guard the call.)
++    await (this.sessions as any).closeAllExcept?.(session.sessionId)
+ 
+     const response = {
+       sessionId: session.sessionId,
+@@ -412,7 +446,7 @@ export class PiAcpAgent implements ACPAgent {
+           const pi = (await session.proc.getCommands()) as any
+           const { commands } = toAvailableCommandsFromPiGetCommands(pi, {
+             enableSkillCommands,
+-            includeExtensionCommands: false
++            includeExtensionCommands: this.nativeBridge
+           })
+ 
+           await this.conn.sessionUpdate({
+@@ -451,9 +485,20 @@ export class PiAcpAgent implements ACPAgent {
+ 
+     const { message, images } = promptToPiMessage(params.prompt)
+ 
++    if (this.nativeBridge && message.startsWith('/')) {
++      const name = message.slice(1).split(/\s+/, 1)[0]
++      const native = (await session.proc.getCommands()) as { commands?: Array<{ name?: string }> }
++      if (native.commands?.some(command => command.name === name)) {
++        const stopReason = await session.prompt(message, images)
++        if (stopReason === 'error') throw RequestError.internalError(undefined, 'Pi native command failed')
++        return { stopReason, _meta: { piAcp: session.turnMetadata() } }
++      }
++    }
++
+     // Built-in ACP slash command handling (headless-friendly subset).
+     // Note: file-based slash commands are expanded inside session.prompt().
+     if (images.length === 0 && message.trimStart().startsWith('/')) {
++      if (session.isBusy?.()) throw RequestError.invalidParams('Management commands require an idle Pi session')
+       const trimmed = message.trim()
+       const space = trimmed.indexOf(' ')
+       const cmd = space === -1 ? trimmed.slice(1) : trimmed.slice(1, space)
+@@ -886,12 +931,56 @@ export class PiAcpAgent implements ACPAgent {
+ 
+     const result = await session.prompt(message, images, promptToSessionTitle(params.prompt) ?? undefined)
+ 
+-    // ACP StopReason does not include "error"; if pi fails we map to end_turn for now,
+-    // unless we know this was a cancellation.
++    if (result === 'error' && !session.wasCancelRequested())
++      throw RequestError.internalError(undefined, 'Pi execution failed')
+     const stopReason: StopReason =
+       result === 'error' ? (session.wasCancelRequested() ? 'cancelled' : 'end_turn') : result
+ 
+-    return { stopReason }
++    return { stopReason, ...(this.nativeBridge ? { _meta: { piAcp: session.turnMetadata() } } : {}) }
++  }
++
++  async extMethod(method: string, params: Record<string, unknown>): Promise<Record<string, unknown>> {
++    if (!this.nativeBridge) throw RequestError.methodNotFound(method)
++    if (typeof params.sessionId !== 'string') throw RequestError.invalidParams('sessionId is required')
++    const session = this.sessions.get(params.sessionId)
++    if (method === '_pi/state') {
++      const state = safeNativeState(await session.proc.getState())
++      const tree = (await session.proc.getTree()) as { leafId?: unknown }
++      return { version: 1, state, leafId: tree.leafId ?? null }
++    }
++    if (method === '_pi/commands')
++      return { version: 1, ...((await session.proc.getCommands()) as Record<string, unknown>) }
++    if (method === '_pi/steer' || method === '_pi/follow_up') {
++      if (typeof params.message !== 'string' || !params.message.trim() || params.message.length > 1_048_576)
++        throw RequestError.invalidParams('message must contain 1..1048576 characters')
++      const state = (await session.proc.getState()) as { isStreaming?: boolean }
++      if (!session.isBusy() || state.isStreaming !== true || session.wasCancelRequested())
++        throw RequestError.invalidParams('Native steering requires a running Pi agent')
++      await session.proc.nativeControl(method === '_pi/steer' ? 'steer' : 'follow_up', params.message)
++      return { version: 1, state: safeNativeState(await session.proc.getState()) }
++    }
++    if (method === '_pi/command') {
++      if (session.isBusy()) throw RequestError.invalidParams('Native commands require an idle session')
++      if (typeof params.command !== 'string' || !params.command.startsWith('/') || params.command.length > 1_048_576)
++        throw RequestError.invalidParams('Expected a native slash command')
++      const name = params.command.slice(1).split(/\s+/, 1)[0]
++      const native = (await session.proc.getCommands()) as { commands?: Array<{ name?: string }> }
++      if (!native.commands?.some(command => command.name === name)) {
++        if (!builtinAvailableCommands().some(command => command.name === name))
++          throw RequestError.invalidParams(`Unknown native or supported management command: ${name}`)
++        const result = await this.prompt({
++          sessionId: params.sessionId,
++          prompt: [{ type: 'text', text: params.command }]
++        })
++        return {
++          ...result,
++          _meta: { piAcp: { version: 1, outcome: 'control_completed', ran: false, finalText: null } }
++        }
++      }
++      const stopReason = await session.prompt(params.command)
++      return { stopReason, _meta: { piAcp: session.turnMetadata() } }
++    }
++    throw RequestError.methodNotFound(method)
+   }
+ 
+   async cancel(params: CancelNotification): Promise<void> {
+@@ -934,10 +1023,13 @@ export class PiAcpAgent implements ACPAgent {
+       throw RequestError.invalidParams(`cwd must be an absolute path: ${params.cwd}`)
+     }
+ 
++    if (this.nativeBridge && this.sessions.maybeGet(params.sessionId)?.isBusy())
++      throw RequestError.invalidParams('Cannot reload a running Pi session')
++
+     // If the client is re-loading a session that is already active, tear down the existing
+     // pi subprocess so we can start fresh and re-advertise commands reliably.
+     // (Some clients may call session/load when restoring from history.)
+-    this.sessions.close(params.sessionId)
++    await this.sessions.close(params.sessionId)
+ 
+     this.lastSessionCwd = params.cwd
+ 
+@@ -956,7 +1048,7 @@ export class PiAcpAgent implements ACPAgent {
+     try {
+       configuration = await getSessionConfiguration(proc)
+     } catch (err) {
+-      this.sessions.close(session.sessionId)
++      await this.sessions.close(session.sessionId)
+       throw err
+     }
+     const { configOptions, models, modes } = configuration
+@@ -964,7 +1056,7 @@ export class PiAcpAgent implements ACPAgent {
+ 
+     // Policy: within a single ACP connection (one Zed window), keep only one live pi subprocess.
+     // (Tests sometimes stub out `this.sessions`, so guard the call.)
+-    ;(this.sessions as any).closeAllExcept?.(session.sessionId)
++    await (this.sessions as any).closeAllExcept?.(session.sessionId)
+ 
+     // (Optional) ensure mapping stays fresh.
+     this.store.upsert({
+@@ -1090,7 +1182,7 @@ export class PiAcpAgent implements ACPAgent {
+           const pi = (await proc.getCommands()) as any
+           const { commands } = toAvailableCommandsFromPiGetCommands(pi, {
+             enableSkillCommands,
+-            includeExtensionCommands: false
++            includeExtensionCommands: this.nativeBridge
+           })
+ 
+           await this.conn.sessionUpdate({
+@@ -1146,6 +1238,8 @@ export class PiAcpAgent implements ACPAgent {
+ 
+   async unstable_setSessionModel(params: { sessionId: string; modelId: string }): Promise<void> {
+     const session = await this.restoreSession(params.sessionId)
++    if (this.nativeBridge && session.isBusy())
++      throw RequestError.invalidParams('Configuration changes require an idle Pi session')
+     await setSessionModel(session.proc, params.modelId)
+     await emitConfigOptionsUpdate(this.conn, session.sessionId, session.proc)
+     await session.publishContextUsage()
+@@ -1153,6 +1247,8 @@ export class PiAcpAgent implements ACPAgent {
+ 
+   async setSessionMode(params: SetSessionModeRequest): Promise<SetSessionModeResponse> {
+     const session = await this.restoreSession(params.sessionId)
++    if (this.nativeBridge && session.isBusy())
++      throw RequestError.invalidParams('Configuration changes require an idle Pi session')
+ 
+     const mode = params.modeId
+     if (typeof mode !== 'string' || mode.length === 0) {
+@@ -1168,6 +1264,8 @@ export class PiAcpAgent implements ACPAgent {
+ 
+   async setSessionConfigOption(params: SetSessionConfigOptionRequest): Promise<SetSessionConfigOptionResponse> {
+     const session = await this.restoreSession(params.sessionId)
++    if (this.nativeBridge && session.isBusy())
++      throw RequestError.invalidParams('Configuration changes require an idle Pi session')
+     const configId = String(params.configId)
+     let modelChanged = false
+ 
+@@ -1653,3 +1751,29 @@ function readNearestPackageJson(metaUrl: string): {
+   }
+   return { name: 'pi-acp', version: '0.0.0' }
+ }
++
++function safeNativeState(value: unknown): Record<string, unknown> {
++  const raw = value as Record<string, unknown>
++  const state: Record<string, unknown> = {}
++  for (const key of [
++    'sessionId',
++    'sessionFile',
++    'sessionName',
++    'isStreaming',
++    'isCompacting',
++    'messageCount',
++    'pendingMessageCount',
++    'thinkingLevel',
++    'steeringMode',
++    'followUpMode',
++    'autoCompactionEnabled'
++  ]) {
++    if (key in raw) state[key] = raw[key]
++  }
++  const model = raw.model as Record<string, unknown> | undefined
++  if (model)
++    state.model = Object.fromEntries(
++      ['id', 'provider', 'name', 'contextWindow', 'reasoning'].filter(key => key in model).map(key => [key, model[key]])
++    )
++  return state
++}
+diff --git a/src/acp/paths.ts b/src/acp/paths.ts
+index 4f55af3..de864b2 100644
+--- a/src/acp/paths.ts
++++ b/src/acp/paths.ts
+@@ -7,7 +7,7 @@ import { join } from 'node:path'
+  * We intentionally keep this separate from pi's own ~/.pi/agent/* directory.
+  */
+ export function getPiAcpDir(): string {
+-  return join(homedir(), '.pi', 'pi-acp')
++  return process.env.PI_ACP_DATA_DIR || join(homedir(), '.pi', 'pi-acp')
+ }
+ 
+ export function getPiAcpSessionMapPath(): string {
+diff --git a/src/acp/pi-sessions.ts b/src/acp/pi-sessions.ts
+index fedbdd0..488b4d1 100644
+--- a/src/acp/pi-sessions.ts
++++ b/src/acp/pi-sessions.ts
+@@ -1,4 +1,4 @@
+-import { readdirSync, readFileSync, statSync, openSync, readSync, closeSync, existsSync } from 'node:fs'
++import { readdirSync, readFileSync, statSync, openSync, readSync, closeSync, existsSync, mkdirSync } from 'node:fs'
+ import { homedir } from 'node:os'
+ import { join, resolve, isAbsolute } from 'node:path'
+ import { promptToSessionTitle } from './translate/prompt.js'
+@@ -42,6 +42,20 @@ export function getPiSessionsDir(): string {
+   return readSessionDirFromSettings(agentDir) ?? join(agentDir, 'sessions')
+ }
+ 
++export function createPersistentPiSessionFile(cwd: string): string {
++  const agentDir = getPiAgentDir()
++  const safePath = `--${resolve(cwd)
++    .replace(/^[/\\]/, '')
++    .replace(/[/\\:]/g, '-')}--`
++  const directory = readSessionDirFromSettings(agentDir) ?? join(agentDir, 'sessions', safePath)
++  mkdirSync(directory, { recursive: true })
++  const file = join(directory, `${new Date().toISOString().replace(/[:.]/g, '-')}_acp-${crypto.randomUUID()}.jsonl`)
++  // Pi 0.81 initializes an existing empty --session file with its own header
++  // and persists entries before the first assistant message. No synthetic turn.
++  closeSync(openSync(file, 'wx', 0o600))
++  return file
++}
++
+ function walkJsonlFiles(dir: string, out: string[]) {
+   let entries: import('node:fs').Dirent[]
+   try {
+diff --git a/src/acp/session-store.ts b/src/acp/session-store.ts
+index acc80f2..14be4ca 100644
+--- a/src/acp/session-store.ts
++++ b/src/acp/session-store.ts
+@@ -1,4 +1,6 @@
+-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
++import { mkdirSync, readFileSync, writeFileSync, renameSync, openSync, closeSync, fsyncSync, unlinkSync } from 'node:fs'
++import { randomUUID } from 'node:crypto'
++import lockfile from 'proper-lockfile'
+ import { dirname } from 'node:path'
+ import { getPiAcpSessionMapPath } from './paths.js'
+ 
+@@ -23,17 +25,34 @@ function loadFile(path: string): SessionMapFile {
+     const raw = readFileSync(path, 'utf-8')
+     const parsed = JSON.parse(raw) as SessionMapFile
+     if (parsed?.version !== 1 || typeof parsed.sessions !== 'object' || !parsed.sessions) {
+-      return { version: 1, sessions: {} }
++      throw new Error(`Invalid pi-acp session map: ${path}`)
+     }
+     return parsed
+-  } catch {
+-    return { version: 1, sessions: {} }
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return { version: 1, sessions: {} }
++    throw error
+   }
+ }
+ 
+ function saveFile(path: string, data: SessionMapFile): void {
+   ensureParentDir(path)
+-  writeFileSync(path, JSON.stringify(data, null, 2) + '\n', 'utf-8')
++  const temporary = `${path}.${randomUUID()}.tmp`
++  const fd = openSync(temporary, 'wx', 0o600)
++  try {
++    writeFileSync(fd, JSON.stringify(data, null, 2) + '\n', 'utf-8')
++    fsyncSync(fd)
++  } finally {
++    closeSync(fd)
++  }
++  try {
++    renameSync(temporary, path)
++  } finally {
++    try {
++      unlinkSync(temporary)
++    } catch {
++      /* renamed */
++    }
++  }
+ }
+ 
+ export class SessionStore {
+@@ -43,26 +62,42 @@ export class SessionStore {
+     this.path = path
+   }
+ 
++  private mutate(update: (db: SessionMapFile) => void): void {
++    ensureParentDir(this.path)
++    const deadline = Date.now() + 2_000
++    const waiter = new Int32Array(new SharedArrayBuffer(4))
++    let release: (() => void) | undefined
++    while (!release) {
++      try {
++        release = lockfile.lockSync(this.path, { realpath: false, stale: 30_000 })
++      } catch (error) {
++        if ((error as NodeJS.ErrnoException).code !== 'ELOCKED' || Date.now() >= deadline) throw error
++        Atomics.wait(waiter, 0, 0, 20)
++      }
++    }
++    try {
++      const db = loadFile(this.path)
++      update(db)
++      saveFile(this.path, db)
++    } finally {
++      release()
++    }
++  }
++
+   get(sessionId: string): StoredSession | null {
+     const db = loadFile(this.path)
+     return db.sessions[sessionId] ?? null
+   }
+ 
+   upsert(entry: { sessionId: string; cwd: string; sessionFile: string }): void {
+-    const db = loadFile(this.path)
+-    db.sessions[entry.sessionId] = {
+-      sessionId: entry.sessionId,
+-      cwd: entry.cwd,
+-      sessionFile: entry.sessionFile,
+-      updatedAt: new Date().toISOString()
+-    }
+-    saveFile(this.path, db)
++    this.mutate(db => {
++      db.sessions[entry.sessionId] = { ...entry, updatedAt: new Date().toISOString() }
++    })
+   }
+ 
+   delete(sessionId: string): void {
+-    const db = loadFile(this.path)
+-    if (!db.sessions[sessionId]) return
+-    delete db.sessions[sessionId]
+-    saveFile(this.path, db)
++    this.mutate(db => {
++      delete db.sessions[sessionId]
++    })
+   }
+ }
+diff --git a/src/acp/session.ts b/src/acp/session.ts
+index 1c4156a..af7c439 100644
+--- a/src/acp/session.ts
++++ b/src/acp/session.ts
+@@ -20,6 +20,7 @@ import {
+ } from '../pi-rpc/process.js'
+ import { maybeAuthRequiredError } from './auth-required.js'
+ import { SessionStore } from './session-store.js'
++import { createPersistentPiSessionFile } from './pi-sessions.js'
+ import { expandSlashCommand, type FileSlashCommand } from './slash-commands.js'
+ import {
+   bashCommand,
+@@ -40,6 +41,7 @@ type SessionCreateParams = {
+   conn: AgentSideConnection
+   fileCommands?: import('./slash-commands.js').FileSlashCommand[]
+   piCommand?: string
++  nativeBridge?: boolean
+ }
+ 
+ export type StopReason = 'end_turn' | 'cancelled' | 'error'
+@@ -48,6 +50,14 @@ type PendingTurn = {
+   title?: string
+   resolve: (reason: StopReason) => void
+   reject: (err: unknown) => void
++  runStarted: boolean
++  settling?: boolean
++  nativeError?: string
++  errorBeforeCancel?: string
++  finalText?: string
++  finalTextTruncated?: boolean
++  nativeStopReason?: string
++  maintenanceErrors?: string[]
+ }
+ 
+ type QueuedTurn = {
+@@ -175,8 +185,8 @@ export class SessionManager {
+   private readonly store = new SessionStore()
+ 
+   /** Dispose all sessions and their underlying pi subprocesses. */
+-  disposeAll(): void {
+-    for (const [id] of this.sessions) this.close(id)
++  async disposeAll(): Promise<void> {
++    await Promise.all([...this.sessions.keys()].map(id => this.close(id)))
+   }
+ 
+   /** Get a registered session if it exists (no throw). */
+@@ -188,22 +198,18 @@ export class SessionManager {
+    * Dispose a session's underlying pi process and remove it from the manager.
+    * Used when clients explicitly reload a session and we want a fresh pi subprocess.
+    */
+-  close(sessionId: string): void {
++  async close(sessionId: string): Promise<void> {
+     const s = this.sessions.get(sessionId)
+     if (!s) return
+-    try {
+-      s.proc.dispose?.()
+-    } catch {
+-      // ignore
+-    }
++    await s.proc.dispose?.()
+     this.sessions.delete(sessionId)
+   }
+ 
+   /** Close all sessions except the one with `keepSessionId`. */
+-  closeAllExcept(keepSessionId: string): void {
++  async closeAllExcept(keepSessionId: string): Promise<void> {
+     for (const [id] of this.sessions) {
+       if (id === keepSessionId) continue
+-      this.close(id)
++      await this.close(id)
+     }
+   }
+ 
+@@ -214,7 +220,8 @@ export class SessionManager {
+     try {
+       proc = await PiRpcProcess.spawn({
+         cwd: params.cwd,
+-        piCommand: params.piCommand
++        piCommand: params.piCommand,
++        ...(params.nativeBridge ? { sessionPath: createPersistentPiSessionFile(params.cwd) } : {})
+       })
+     } catch (e) {
+       if (e instanceof PiRpcSpawnError) {
+@@ -233,8 +240,12 @@ export class SessionManager {
+     const sessionId = typeof state?.sessionId === 'string' ? state.sessionId : crypto.randomUUID()
+     const sessionFile = typeof state?.sessionFile === 'string' ? state.sessionFile : null
+ 
+-    if (sessionFile) {
+-      this.store.upsert({ sessionId, cwd: params.cwd, sessionFile })
++    try {
++      if (sessionFile) this.store.upsert({ sessionId, cwd: params.cwd, sessionFile })
++      else throw new Error('Pi did not return a persistent session file')
++    } catch (error) {
++      await proc.dispose()
++      throw error
+     }
+ 
+     const session = new PiAcpSession({
+@@ -244,6 +255,7 @@ export class SessionManager {
+       proc,
+       conn: params.conn,
+       fileCommands: params.fileCommands ?? [],
++      nativeBridge: params.nativeBridge,
+       autoTitle: true
+     })
+ 
+@@ -272,6 +284,7 @@ export class SessionManager {
+       proc: params.proc,
+       conn: params.conn,
+       fileCommands: params.fileCommands ?? [],
++      nativeBridge: params.nativeBridge,
+       autoTitle: false
+     })
+ 
+@@ -298,6 +311,16 @@ export class PiAcpSession {
+   // Used to map abort semantics to ACP stopReason.
+   // Applies to the currently running turn.
+   private cancelRequested = false
++  private readonly nativeBridge: boolean
++  private readonly pendingDialogs = new Map<string, () => void>()
++  private lastTurnMetadata: Record<string, unknown> = {}
++
++  isBusy(): boolean {
++    return this.pendingTurn !== null
++  }
++  turnMetadata(): Record<string, unknown> {
++    return this.lastTurnMetadata
++  }
+ 
+   // Current in-flight turn (if any). Additional prompts are queued.
+   private pendingTurn: PendingTurn | null = null
+@@ -323,6 +346,8 @@ export class PiAcpSession {
+   // Ensure `session/update` notifications are sent in order and can be awaited
+   // before completing a `session/prompt` request.
+   private lastEmit: Promise<void> = Promise.resolve()
++  private pendingOutputBytes = 0
++  private outputPaused = false
+ 
+   constructor(opts: {
+     sessionId: string
+@@ -332,6 +357,7 @@ export class PiAcpSession {
+     conn: AgentSideConnection
+     fileCommands?: FileSlashCommand[]
+     autoTitle?: boolean
++    nativeBridge?: boolean
+   }) {
+     this.sessionId = opts.sessionId
+     this.cwd = opts.cwd
+@@ -340,6 +366,7 @@ export class PiAcpSession {
+     this.conn = opts.conn
+     this.fileCommands = opts.fileCommands ?? []
+     this.initialTitlePending = opts.autoTitle ?? false
++    this.nativeBridge = opts.nativeBridge ?? false
+ 
+     this.proc.onEvent(ev => this.handlePiEvent(ev))
+   }
+@@ -360,13 +387,16 @@ export class PiAcpSession {
+ 
+     this.emit({
+       sessionUpdate: 'agent_message_chunk',
+-      content: { type: 'text', text: this.startupInfo }
++      content: { type: 'text', text: this.startupInfo },
++      ...(this.nativeBridge ? { _meta: { piAcp: { control: { type: 'startup' } } } } : {})
+     })
+   }
+ 
+   async prompt(message: string, images: unknown[] = [], title?: string): Promise<StopReason> {
+     // pi RPC mode disables slash command expansion, so we do it here.
+-    const expandedMessage = expandSlashCommand(message, this.fileCommands)
++    if (this.nativeBridge && this.pendingTurn)
++      throw RequestError.invalidParams('Pi is busy; use native steer or follow_up')
++    const expandedMessage = this.nativeBridge ? message : expandSlashCommand(message, this.fileCommands)
+ 
+     const turnPromise = new Promise<StopReason>((resolve, reject) => {
+       const queued: QueuedTurn = { message: expandedMessage, images, title, resolve, reject }
+@@ -404,7 +434,10 @@ export class PiAcpSession {
+ 
+   async cancel(): Promise<void> {
+     // Cancel current and clear any queued prompts.
++    if (!this.cancelRequested && this.pendingTurn?.nativeError)
++      this.pendingTurn.errorBeforeCancel = this.pendingTurn.nativeError
+     this.cancelRequested = true
++    for (const cancel of this.pendingDialogs.values()) cancel()
+ 
+     if (this.turnQueue.length) {
+       const queued = this.turnQueue.splice(0, this.turnQueue.length)
+@@ -420,8 +453,14 @@ export class PiAcpSession {
+       })
+     }
+ 
+-    // Abort the currently running turn (if any). If nothing is running, this is a no-op.
+-    await this.proc.abort()
++    // Pi 1.3 abort continues queued input unless the native queues are cleared first.
++    try {
++      const clearedQueue = await this.proc.clearQueue()
++      if (this.nativeBridge)
++        this.emit({ sessionUpdate: 'session_info_update', _meta: { piAcp: { version: 1, clearedQueue } } })
++    } finally {
++      await this.proc.abort()
++    }
+   }
+ 
+   wasCancelRequested(): boolean {
+@@ -475,7 +514,13 @@ export class PiAcpSession {
+   }
+ 
+   private emit(update: SessionUpdate): void {
+-    // Serialize update delivery.
++    // Bound adapter-side buffering as well as client-side queues.
++    const bytes = Buffer.byteLength(JSON.stringify(update))
++    this.pendingOutputBytes += bytes
++    if (this.pendingOutputBytes >= 2 * 1024 * 1024 && !this.outputPaused) {
++      this.outputPaused = true
++      this.proc.pauseEvents?.()
++    }
+     this.lastEmit = this.lastEmit
+       .then(() =>
+         this.conn.sessionUpdate({
+@@ -487,6 +532,13 @@ export class PiAcpSession {
+         // Ignore notification errors (client may have gone away). We still want
+         // prompt completion.
+       })
++      .finally(() => {
++        this.pendingOutputBytes -= bytes
++        if (this.outputPaused && this.pendingOutputBytes < 1024 * 1024) {
++          this.outputPaused = false
++          this.proc.resumeEvents?.()
++        }
++      })
+   }
+ 
+   private async flushEmits(): Promise<void> {
+@@ -512,13 +564,34 @@ export class PiAcpSession {
+     await this.flushEmits()
+   }
+ 
+-  private async settleTurn(): Promise<void> {
++  private async settleTurn(nativeAborted = false): Promise<void> {
++    const turn = this.pendingTurn
++    if (!turn || turn.settling) return
++    turn.settling = true
+     // Ensure all updates derived from pi events (plus the final usage update) are
+     // delivered before we resolve the ACP `session/prompt` request.
+     await this.publishContextUsage()
+ 
+     const reason: StopReason = this.cancelRequested ? 'cancelled' : 'end_turn'
+-    this.pendingTurn?.resolve(reason)
++    if (this.pendingTurn !== turn) return
++    const nativeCancelled =
++      this.cancelRequested && !turn.errorBeforeCancel && (nativeAborted || turn.nativeStopReason === 'aborted')
++    const nativeError = turn.errorBeforeCancel ?? turn.nativeError
++    if (nativeError && !nativeCancelled) {
++      await this.failTurn(new Error(nativeError), turn)
++      return
++    }
++    this.lastTurnMetadata = {
++      version: 1,
++      outcome:
++        reason === 'cancelled' ? 'cancelled' : turn.maintenanceErrors?.length ? 'settled_with_warnings' : 'settled',
++      ran: turn.runStarted,
++      finalText: turn.finalText ?? null,
++      finalTextTruncated: turn.finalTextTruncated ?? false,
++      nativeStopReason: turn.nativeStopReason ?? null,
++      maintenanceErrors: turn.maintenanceErrors ?? []
++    }
++    turn.resolve(reason)
+     this.pendingTurn = null
+     this.inAgentLoop = false
+ 
+@@ -596,7 +669,8 @@ export class PiAcpSession {
+     this.cancelRequested = false
+     this.inAgentLoop = false
+ 
+-    this.pendingTurn = { title: t.title, resolve: t.resolve, reject: t.reject }
++    const turn: PendingTurn = { title: t.title, resolve: t.resolve, reject: t.reject, runStarted: false }
++    this.pendingTurn = turn
+     void this.maybeAutoTitle(t.title)
+ 
+     // Publish queue depth (0 because we're starting the turn now).
+@@ -608,31 +682,46 @@ export class PiAcpSession {
+     // Kick off pi, but completion is determined by pi events, not the RPC response.
+     // The prompt RPC only acknowledges acceptance; retry, compaction, or queued
+     // continuations may emit multiple `agent_end` events before `agent_settled`.
+-    this.proc.prompt(t.message, t.images).catch(err => {
+-      // If the subprocess errors before we get `agent_settled`, treat as error unless cancelled.
+-      // Also ensure we flush any already-enqueued updates first.
+-      void this.flushEmits().finally(() => {
+-        // If this looks like an auth/config issue, surface AUTH_REQUIRED so clients can offer terminal login.
+-        const authErr = maybeAuthRequiredError(err)
+-        if (authErr) {
+-          this.pendingTurn?.reject(authErr)
+-        } else {
+-          const reason: StopReason = this.cancelRequested ? 'cancelled' : 'error'
+-          this.pendingTurn?.resolve(reason)
++    void this.proc
++      .prompt(t.message, t.images)
++      .then(async disposition => {
++        if (disposition === 'started' || disposition === 'queued') return
++        // Pi 0.81 acknowledges handled extension inputs without agent_settled.
++        // A state response is a native processing barrier; never infer handled from
++        // the gap between retry runs after an agent_start was observed.
++        const state = (await this.proc.getState()) as {
++          isStreaming?: boolean
++          isCompacting?: boolean
++          pendingMessageCount?: number
+         }
+-
+-        this.pendingTurn = null
+-        this.inAgentLoop = false
+-
+-        // If the prompt failed, do not automatically proceed—pi may be unhealthy.
+-        // But we still clear the queueDepth metadata.
+-        this.emit({
+-          sessionUpdate: 'session_info_update',
+-          _meta: { piAcp: { queueDepth: this.turnQueue.length, running: false } }
+-        })
++        if (
++          this.pendingTurn === turn &&
++          !turn.runStarted &&
++          state.isStreaming === false &&
++          state.isCompacting === false &&
++          state.pendingMessageCount === 0
++        )
++          await this.settleTurn()
+       })
+-      void err
++      .catch(error => this.failTurn(error, turn))
++  }
++
++  private async failTurn(error: unknown, turn = this.pendingTurn, interrupted = false): Promise<void> {
++    if (!turn || this.pendingTurn !== turn) return
++    this.pendingTurn = null
++    this.inAgentLoop = false
++    for (const cancel of this.pendingDialogs.values()) cancel()
++    const queued = this.turnQueue.splice(0)
++    this.emit({ sessionUpdate: 'session_info_update', _meta: { piAcp: { queueDepth: 0, running: false } } })
++    await this.flushEmits()
++    const auth = maybeAuthRequiredError(error)
++    const failure = new RequestError(auth?.code ?? -32603, error instanceof Error ? error.message : String(error), {
++      ...(auth?.data && typeof auth.data === 'object' ? auth.data : {}),
++      piAcp: { version: 1, outcome: interrupted ? 'interrupted' : 'failed' }
+     })
++    if (this.cancelRequested && turn.nativeStopReason === 'aborted') turn.resolve('cancelled')
++    else turn.reject(failure)
++    for (const pending of queued) pending.reject(failure)
+   }
+ 
+   private handlePiEvent(ev: PiRpcEvent) {
+@@ -645,6 +734,47 @@ export class PiAcpSession {
+         break
+       }
+ 
++      case 'process_error': {
++        void this.failTurn(new Error(stringProp(ev, 'error') ?? 'Pi process failed'), this.pendingTurn, true)
++        break
++      }
++
++      case 'queue_update': {
++        if (this.nativeBridge)
++          this.emit({
++            sessionUpdate: 'session_info_update',
++            _meta: {
++              piAcp: { version: 1, queue: { steering: ev.steering, followUp: ev.followUp } }
++            }
++          })
++        break
++      }
++
++      case 'message_end': {
++        const message = ev.message as
++          | {
++              role?: string
++              stopReason?: string
++              errorMessage?: string
++              content?: Array<{ type?: string; text?: string }>
++            }
++          | undefined
++        if (this.pendingTurn && message?.role === 'assistant') {
++          const text = (message.content ?? [])
++            .filter(block => block.type === 'text')
++            .map(block => block.text ?? '')
++            .join('')
++          this.pendingTurn.finalText = text.slice(0, 1_048_576)
++          this.pendingTurn.finalTextTruncated = text.length > 1_048_576
++          this.pendingTurn.nativeStopReason = message.stopReason
++          this.pendingTurn.nativeError =
++            message.stopReason === 'error' || message.stopReason === 'aborted'
++              ? (message.errorMessage ?? `Pi assistant stopped: ${message.stopReason}`)
++              : undefined
++        }
++        break
++      }
++
+       case 'message_update': {
+         const ame = (ev as any).assistantMessageEvent
+ 
+@@ -911,42 +1041,59 @@ export class PiAcpSession {
+       case 'auto_retry_start': {
+         this.emit({
+           sessionUpdate: 'agent_message_chunk',
+-          content: { type: 'text', text: formatAutoRetryMessage(ev) } satisfies ContentBlock
++          content: { type: 'text', text: formatAutoRetryMessage(ev) } satisfies ContentBlock,
++          _meta: { piAcp: { control: { type, attempt: ev.attempt } } }
+         })
+         break
+       }
+ 
+       case 'auto_retry_end': {
++        if (ev.success === false && this.pendingTurn)
++          this.pendingTurn.nativeError = stringProp(ev, 'finalError') ?? 'Pi retry exhausted'
+         this.emit({
+           sessionUpdate: 'agent_message_chunk',
+-          content: { type: 'text', text: 'Retry finished, resuming.' } satisfies ContentBlock
++          content: {
++            type: 'text',
++            text:
++              ev.success === false
++                ? `Retry exhausted: ${stringProp(ev, 'finalError') ?? 'unknown error'}`
++                : 'Retry finished successfully.'
++          } satisfies ContentBlock,
++          _meta: { piAcp: { control: { type, success: ev.success } } }
+         })
+         break
+       }
+ 
++      case 'compaction_start':
+       case 'auto_compaction_start': {
+         this.emit({
+           sessionUpdate: 'agent_message_chunk',
+           content: {
+             type: 'text',
+             text: 'Context nearing limit, running automatic compaction...'
+-          } satisfies ContentBlock
++          } satisfies ContentBlock,
++          _meta: { piAcp: { control: { type } } }
+         })
+         break
+       }
+ 
++      case 'compaction_end':
+       case 'auto_compaction_end': {
++        const failure = stringProp(ev, 'errorMessage') ?? (ev.aborted === true ? 'Compaction aborted' : undefined)
++        if (failure && this.pendingTurn) (this.pendingTurn.maintenanceErrors ??= []).push(failure)
+         this.emit({
+           sessionUpdate: 'agent_message_chunk',
+           content: {
+             type: 'text',
+-            text: 'Automatic compaction finished; context was summarized to continue the session.'
+-          } satisfies ContentBlock
++            text: failure ? `Compaction did not complete: ${failure}` : 'Compaction finished; context was summarized.'
++          } satisfies ContentBlock,
++          _meta: { piAcp: { control: { type, success: !failure, error: failure ?? null } } }
+         })
+         break
+       }
+ 
+       case 'agent_start': {
++        if (this.pendingTurn) this.pendingTurn.runStarted = true
+         this.inAgentLoop = true
+         break
+       }
+@@ -965,7 +1112,7 @@ export class PiAcpSession {
+       }
+ 
+       case 'agent_settled': {
+-        void this.settleTurn()
++        void this.settleTurn(ev.aborted === true)
+         break
+       }
+ 
+@@ -991,6 +1138,23 @@ export class PiAcpSession {
+       return
+     }
+ 
++    if ((method === 'input' || method === 'editor') && this.nativeBridge) {
++      const response = await this.dialog(id, ev, () =>
++        this.conn.extMethod('_pi/input', {
++          sessionId: this.sessionId,
++          requestId: id,
++          method,
++          title: stringProp(ev, 'title') ?? '',
++          placeholder: stringProp(ev, 'placeholder') ?? '',
++          prefill: stringProp(ev, 'prefill') ?? ''
++        })
++      )
++      if (response && typeof response.value === 'string' && response.value.length <= 1_048_576) {
++        await this.proc.sendExtensionUiResponse({ id, value: response.value })
++      } else await this.proc.sendExtensionUiResponse({ id, cancelled: true })
++      return
++    }
++
+     if (method === 'input' || method === 'editor') {
+       this.emit({
+         sessionUpdate: 'agent_message_chunk',
+@@ -1060,15 +1224,33 @@ export class PiAcpSession {
+     ev: PiRpcEvent,
+     options: PermissionOption[]
+   ): Promise<PermissionResponse | null> {
+-    try {
+-      return await this.conn.requestPermission({
++    const response = await this.dialog(id, ev, () =>
++      this.conn.requestPermission({
+         sessionId: this.sessionId,
+         toolCall: extensionUiToolCall(id, ev),
+         options
+       })
+-    } catch {
+-      await this.proc.sendExtensionUiResponse({ id, cancelled: true })
+-      return null
++    )
++    if (response) return response
++    await this.proc.sendExtensionUiResponse({ id, cancelled: true })
++    return null
++  }
++
++  private async dialog<T>(id: string, ev: PiRpcEvent, request: () => Promise<T>): Promise<T | null> {
++    if (this.cancelRequested) return null
++    let timer: ReturnType<typeof setTimeout> | undefined
++    let cancel!: () => void
++    const cancelled = new Promise<null>(resolve => {
++      cancel = () => resolve(null)
++    })
++    this.pendingDialogs.set(id, cancel)
++    if (typeof ev.timeout === 'number' && Number.isFinite(ev.timeout) && ev.timeout > 0)
++      timer = setTimeout(cancel, ev.timeout)
++    try {
++      return await Promise.race([request().catch(() => null), cancelled])
++    } finally {
++      clearTimeout(timer)
++      this.pendingDialogs.delete(id)
+     }
+   }
+ }
+diff --git a/src/index.ts b/src/index.ts
+index e33940c..5c6c6e0 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -1,5 +1,7 @@
+ import { AgentSideConnection, ndJsonStream } from '@agentclientprotocol/sdk'
+ import { PiAcpAgent } from './acp/agent.js'
++import { PiRpcProcess } from './pi-rpc/process.js'
++import { initializeOwnership, finishOwnership } from './pi-rpc/ownership.js'
+ import { getPiCommand, shouldUseShellForPiCommand } from './pi-rpc/command.js'
+ // Terminal Auth entrypoint. The ACP client launches the agent with `--terminal-login`.
+ if (process.argv.includes('--terminal-login')) {
+@@ -47,36 +49,44 @@ const output = new ReadableStream<Uint8Array>({
+   }
+ })
+ 
++initializeOwnership()
+ const stream = ndJsonStream(input, output)
+ 
+-const agent = new AgentSideConnection(conn => new PiAcpAgent(conn), stream)
++let agent: PiAcpAgent | undefined
++new AgentSideConnection(conn => (agent = new PiAcpAgent(conn)), stream)
+ 
+-function shutdown() {
+-  try {
+-    // Best-effort: dispose session subprocesses when the client disconnects.
+-    ;(agent as any)?.agent?.dispose?.()
+-  } catch {
+-    // ignore
+-  }
++let shuttingDown = false
++async function shutdown(): Promise<void> {
++  if (shuttingDown) return
++  shuttingDown = true
+   try {
++    await PiRpcProcess.disposeAll()
++    await agent?.dispose()
++    finishOwnership()
+     process.exit(0)
+-  } catch {
+-    // ignore
++  } catch (error) {
++    finishOwnership(String(error))
++    process.stderr.write(`pi-acp cleanup failed: ${String(error)}\n`)
++    process.exit(1)
+   }
+ }
+ 
+-process.stdin.on('end', shutdown)
+-process.stdin.on('close', shutdown)
++process.stdin.on('end', () => {
++  void shutdown()
++})
++process.stdin.on('close', () => {
++  void shutdown()
++})
+ 
+ process.stdin.resume()
+-process.on('SIGINT', shutdown)
+-process.on('SIGTERM', shutdown)
++process.on('SIGINT', () => {
++  void shutdown()
++})
++process.on('SIGTERM', () => {
++  void shutdown()
++})
+ 
+ // Avoid crashing if the client closes stdout early.
+ process.stdout.on('error', () => {
+-  try {
+-    process.exit(0)
+-  } catch {
+-    // ignore
+-  }
++  void shutdown()
+ })
+diff --git a/src/pi-rpc/process.ts b/src/pi-rpc/process.ts
+index 160cc90..e18c032 100644
+--- a/src/pi-rpc/process.ts
++++ b/src/pi-rpc/process.ts
+@@ -1,5 +1,9 @@
+-import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
+-import * as readline from 'node:readline'
++import { spawn, execFileSync, type ChildProcessWithoutNullStreams } from 'node:child_process'
++import { StringDecoder } from 'node:string_decoder'
++import { fileURLToPath } from 'node:url'
++import { existsSync } from 'node:fs'
++import { signalOwnedGroup } from './owned-signal.js'
++import { ownershipToken, trackProcess, markExited } from './ownership.js'
+ import crossSpawn from 'cross-spawn'
+ import { getPiCommand, shouldUseShellForPiCommand } from './command.js'
+ 
+@@ -31,6 +35,9 @@ function stripAnsi(s: string): string {
+ type PiRpcCommand =
+   | { type: 'prompt'; id?: string; message: string; images?: unknown[] }
+   | { type: 'abort'; id?: string }
++  | { type: 'clear_queue'; id?: string }
++  | { type: 'steer' | 'follow_up'; id?: string; message: string }
++  | { type: 'get_tree'; id?: string }
+   | { type: 'get_state'; id?: string }
+   // Model
+   | { type: 'get_available_models'; id?: string }
+@@ -103,19 +110,73 @@ type SpawnParams = {
+   piCommand?: string
+   /** If set, pi will persist the session to this exact file (via `--session <path>`). */
+   sessionPath?: string
++  initialConfiguration?: { provider?: string; modelId?: string; thinkingLevel?: string }
+ }
+ 
+ export class PiRpcProcess {
++  private static readonly active = new Set<PiRpcProcess>()
++  private static shuttingDown = false
++  private readonly ownedGroups = new Map<number, boolean>()
++  private ownershipReady = false
++
++  static async disposeAll(): Promise<void> {
++    this.shuttingDown = true
++    const results = await Promise.allSettled([...this.active].map(proc => proc.dispose()))
++    const failed = results.find(result => result.status === 'rejected')
++    if (failed?.status === 'rejected') throw failed.reason
++  }
+   private readonly child: ChildProcessWithoutNullStreams
+   private readonly pending = new Map<string, { resolve: (v: PiRpcResponse) => void; reject: (e: unknown) => void }>()
+   private eventHandlers: Array<(ev: PiRpcEvent) => void> = []
+   private readonly preludeLines: string[] = []
++  private stderrTail = ''
++  private failure: Error | null = null
++  private exited = false
++  private closePromise: Promise<void> | null = null
++  private readonly exitPromise: Promise<void>
++  private resolveExit!: () => void
+ 
+   private constructor(child: ChildProcessWithoutNullStreams) {
+     this.child = child
++    PiRpcProcess.active.add(this)
++    if (child.pid) trackProcess(child.pid, process.platform !== 'win32', 'pi')
++    child.on('message', (message: unknown) => {
++      if (!message || typeof message !== 'object') return
++      const event = message as Record<string, unknown>
++      if (
++        event.piAcpOwner !== ownershipToken ||
++        typeof event.pid !== 'number' ||
++        !Number.isSafeInteger(event.pid) ||
++        event.pid <= 0
++      )
++        return
++      if (event.type === 'ready' && event.pid === child.pid) this.ownershipReady = true
++      if (event.type === 'spawn') {
++        trackProcess(event.pid, event.group === true, 'child')
++        if (event.group === true) this.ownedGroups.set(event.pid, false)
++      }
++      if (event.type === 'exit') {
++        markExited(event.pid)
++        if (this.ownedGroups.has(event.pid)) this.ownedGroups.set(event.pid, true)
++        if (!this.groupAlive(event.pid)) this.ownedGroups.delete(event.pid)
++      }
++    })
+ 
+-    const rl = readline.createInterface({ input: child.stdout })
+-    rl.on('line', line => {
++    this.exitPromise = new Promise(resolve => {
++      this.resolveExit = resolve
++    })
++    child.stdin.on?.('error', () => {})
++    child.stderr.on('data', (chunk: Buffer) => {
++      this.stderrTail = (this.stderrTail + chunk.toString('utf8')).slice(-65_536)
++    })
++    const decoder = new StringDecoder('utf8')
++    let buffered = ''
++    const handleLine = (line: string) => {
++      if (line.length > 16 * 1024 * 1024) {
++        this.fail(new Error('pi RPC line exceeds 16 MiB'))
++        void this.dispose().catch(() => {})
++        return
++      }
+       if (!line.trim()) return
+       let msg: any
+       try {
+@@ -124,7 +185,7 @@ export class PiRpcProcess {
+         // pi may emit a human-readable prelude on stdout before NDJSON starts.
+         // Capture it so the ACP adapter can surface it on session start.
+         const cleaned = stripAnsi(String(line)).trimEnd()
+-        if (cleaned) this.preludeLines.push(cleaned)
++        if (cleaned && this.preludeLines.length < 256) this.preludeLines.push(cleaned.slice(0, 4096))
+         return
+       }
+ 
+@@ -137,21 +198,41 @@ export class PiRpcProcess {
+       }
+ 
+       for (const h of this.eventHandlers) h(msg as PiRpcEvent)
++    }
++    child.stdout.on('data', (chunk: Buffer) => {
++      buffered += decoder.write(chunk)
++      let newline: number
++      while ((newline = buffered.indexOf('\n')) !== -1) {
++        const line = buffered.slice(0, newline).replace(/\r$/, '')
++        buffered = buffered.slice(newline + 1)
++        handleLine(line)
++      }
++      if (buffered.length > 16 * 1024 * 1024) {
++        this.fail(new Error('pi RPC line exceeds 16 MiB'))
++        void this.dispose().catch(() => {})
++      }
++    })
++    child.stdout.on('end', () => {
++      buffered += decoder.end()
++      if (buffered.trim()) this.fail(new Error('pi RPC ended with an incomplete JSON line'))
+     })
+-
+     child.on('exit', (code, signal) => {
+-      const err = new Error(`pi process exited (code=${code}, signal=${signal})`)
+-      for (const [, p] of this.pending) p.reject(err)
+-      this.pending.clear()
++      this.exited = true
++      if (child.pid) markExited(child.pid)
++      this.resolveExit()
++      this.fail(
++        new Error(`pi process exited (code=${code}, signal=${signal})${this.stderrTail ? `: ${this.stderrTail}` : ''}`)
++      )
+     })
+-
+-    child.on('error', err => {
+-      for (const [, p] of this.pending) p.reject(err)
+-      this.pending.clear()
++    child.on('error', (err: Error) => {
++      this.exited = true
++      this.resolveExit()
++      this.fail(err)
+     })
+   }
+ 
+   static async spawn(params: SpawnParams): Promise<PiRpcProcess> {
++    if (this.shuttingDown) throw new Error('ACP adapter is shutting down')
+     // On Windows, npm commonly creates pi.cmd / pi.bat launcher scripts.
+     const cmd = getPiCommand(params.piCommand)
+ 
+@@ -161,15 +242,28 @@ export class PiRpcProcess {
+     // (e.g. MCP extensions, prompt templates for workflows).
+     const args = ['--mode', 'rpc', '--no-themes']
+     if (params.sessionPath) args.push('--session', params.sessionPath)
++    const initial = params.initialConfiguration
++    if (initial?.provider && initial.modelId) args.push('--provider', initial.provider, '--model', initial.modelId)
++    if (initial?.thinkingLevel) args.push('--thinking', initial.thinkingLevel)
+ 
+     // Windows cmd launchers need shell escaping; direct executables use native argv.
+     const start = shouldUseShellForPiCommand(cmd) ? crossSpawn : spawn
++    let preload = fileURLToPath(new URL('./ownership-preload.cjs', import.meta.url))
++    if (!existsSync(preload)) preload = fileURLToPath(new URL('../../dist/ownership-preload.cjs', import.meta.url))
++    const env: NodeJS.ProcessEnv = {
++      ...process.env,
++      PI_ACP_OWNER_TOKEN: ownershipToken,
++      PI_ACP_ADAPTER_PID: String(process.pid)
++    }
++    if (existsSync(preload)) env.NODE_OPTIONS = `${process.env.NODE_OPTIONS ?? ''} --require ${JSON.stringify(preload)}`
+     const child = start(cmd, args, {
+       cwd: params.cwd,
+-      stdio: 'pipe',
+-      env: process.env
++      stdio: ['pipe', 'pipe', 'pipe', 'ipc'],
++      detached: process.platform !== 'win32',
++      env
+     }) as ChildProcessWithoutNullStreams
+ 
++    const proc = new PiRpcProcess(child)
+     // Ensure spawn failures (e.g. ENOENT when pi isn't installed) are surfaced as a
+     // deterministic error instead of later EPIPE/internal-error noise.
+     try {
+@@ -206,12 +300,6 @@ export class PiRpcProcess {
+       throw new PiRpcSpawnError(`Could not start pi (command: ${cmd}).`, { code, cause: e })
+     }
+ 
+-    child.stderr.on('data', () => {
+-      // leave stderr untouched; ACP clients may capture it.
+-    })
+-
+-    const proc = new PiRpcProcess(child)
+-
+     // Best-effort handshake.
+     // Important: pi may emit a get_state response pointing at a sessionFile in a directory
+     // that is created lazily. Create the parent dir up-front to avoid later parse errors
+@@ -231,6 +319,13 @@ export class PiRpcProcess {
+     return proc
+   }
+ 
++  pauseEvents(): void {
++    this.child.stdout.pause()
++  }
++  resumeEvents(): void {
++    this.child.stdout.resume()
++  }
++
+   onEvent(handler: (ev: PiRpcEvent) => void): () => void {
+     this.eventHandlers.push(handler)
+     return () => {
+@@ -238,13 +333,92 @@ export class PiRpcProcess {
+     }
+   }
+ 
+-  dispose(signal: NodeJS.Signals | number = 'SIGTERM'): void {
+-    if (this.child.killed) return
++  private fail(error: Error): void {
++    if (this.failure) return
++    this.failure = error
++    for (const pending of this.pending.values()) pending.reject(error)
++    this.pending.clear()
++    for (const handler of this.eventHandlers) handler({ type: 'process_error', error: error.message })
++  }
++
++  dispose(): Promise<void> {
++    this.closePromise ??= this.closeProcess()
++    return this.closePromise
++  }
++
++  private groupAlive(pid: number): boolean {
+     try {
+-      this.child.kill(signal as any)
+-    } catch {
+-      // ignore
++      process.kill(-pid, 0)
++    } catch (error) {
++      if ((error as NodeJS.ErrnoException).code === 'ESRCH') return false
++    }
++    if (process.platform === 'darwin' || process.platform === 'linux') {
++      try {
++        const rows = execFileSync('ps', ['-axo', 'pid=,pgid=,stat='], {
++          encoding: 'utf8',
++          timeout: 1000,
++          maxBuffer: 2 * 1024 * 1024
++        })
++        return rows.split('\n').some(row => {
++          const fields = row.trim().split(/\s+/)
++          return Number(fields[1]) === pid && !fields[2]?.startsWith('Z')
++        })
++      } catch {
++        return true
++      }
+     }
++    return true
++  }
++
++  private async closeProcess(): Promise<void> {
++    this.child.stdin.end()
++    const wait = async (ms: number): Promise<void> => {
++      let timer: ReturnType<typeof setTimeout> | undefined
++      try {
++        await Promise.race([
++          this.exitPromise,
++          new Promise<void>(resolve => {
++            timer = setTimeout(resolve, ms)
++          })
++        ])
++      } finally {
++        clearTimeout(timer)
++      }
++    }
++    const signalGroup = (signal: NodeJS.Signals): void => {
++      try {
++        if (process.platform !== 'win32' && this.child.pid && this.groupAlive(this.child.pid))
++          signalOwnedGroup(this.child.pid, this.exited, signal)
++        else if (!this.exited) this.child.kill(signal)
++      } catch (error) {
++        if ((error as NodeJS.ErrnoException).code !== 'ESRCH' && (!this.child.pid || this.groupAlive(this.child.pid)))
++          throw error
++      }
++    }
++    await wait(1_000)
++    // Signal the owned group even when pi exited first: a bash child may remain.
++    signalGroup('SIGTERM')
++    await wait(500)
++    signalGroup('SIGKILL')
++    await wait(1_000)
++    if (!this.exited) throw new Error('pi process cleanup could not be confirmed')
++    for (const [pid, exited] of this.ownedGroups) {
++      if (this.groupAlive(pid)) {
++        try {
++          signalOwnedGroup(pid, exited, 'SIGKILL')
++        } catch (error) {
++          if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error
++        }
++      }
++    }
++    for (let attempt = 0; attempt < 50 && [...this.ownedGroups.keys()].some(pid => this.groupAlive(pid)); attempt++)
++      await new Promise(resolve => setTimeout(resolve, 20))
++    if ([...this.ownedGroups.keys()].some(pid => this.groupAlive(pid)))
++      throw new Error('Pi owned child process group remains alive')
++    // Tests may use a shell fake; managed product launches require the preload acknowledgement.
++    if (process.env.PI_ACP_RUNTIME_FILE && this.child.pid && !this.ownershipReady)
++      throw new Error('Pi process ownership was not established')
++    PiRpcProcess.active.delete(this)
+   }
+ 
+   /**
+@@ -256,9 +430,25 @@ export class PiRpcProcess {
+     return lines
+   }
+ 
+-  async prompt(message: string, images: unknown[] = []): Promise<void> {
++  async prompt(message: string, images: unknown[] = []): Promise<'started' | 'queued' | 'handled' | void> {
+     const res = await this.request({ type: 'prompt', message, images })
+     if (!res.success) throw new Error(`pi prompt failed: ${res.error ?? JSON.stringify(res.data)}`)
++    const disposition = (res.data as { disposition?: unknown } | undefined)?.disposition
++    if (disposition === 'started' || disposition === 'queued' || disposition === 'handled') return disposition
++  }
++
++  async clearQueue(): Promise<{ steering: string[]; followUp: string[] }> {
++    const res = await this.request({ type: 'clear_queue' })
++    if (!res.success) throw new Error(`pi clear_queue failed: ${res.error ?? JSON.stringify(res.data)}`)
++    const data = res.data as { steering?: unknown; followUp?: unknown } | undefined
++    if (
++      !Array.isArray(data?.steering) ||
++      !Array.isArray(data?.followUp) ||
++      !data.steering.every(value => typeof value === 'string') ||
++      !data.followUp.every(value => typeof value === 'string')
++    )
++      throw new Error('pi clear_queue returned invalid queues')
++    return { steering: data.steering, followUp: data.followUp }
+   }
+ 
+   async abort(): Promise<void> {
+@@ -266,6 +456,17 @@ export class PiRpcProcess {
+     if (!res.success) throw new Error(`pi abort failed: ${res.error ?? JSON.stringify(res.data)}`)
+   }
+ 
++  async nativeControl(type: 'steer' | 'follow_up', message: string): Promise<void> {
++    const res = await this.request({ type, message })
++    if (!res.success) throw new Error(`pi ${type} failed: ${res.error ?? JSON.stringify(res.data)}`)
++  }
++
++  async getTree(): Promise<unknown> {
++    const res = await this.request({ type: 'get_tree' })
++    if (!res.success) throw new Error(`pi get_tree failed: ${res.error ?? JSON.stringify(res.data)}`)
++    return res.data
++  }
++
+   async getState(): Promise<unknown> {
+     const res = await this.request({ type: 'get_state' })
+     if (!res.success) throw new Error(`pi get_state failed: ${res.error ?? JSON.stringify(res.data)}`)
+@@ -368,10 +569,11 @@ export class PiRpcProcess {
+   private request(cmd: PiRpcCommand, opts?: { timeoutMs?: number }): Promise<PiRpcResponse> {
+     const id = crypto.randomUUID()
+     const withId = { ...cmd, id }
+-    const timeoutMs = opts?.timeoutMs
++    const timeoutMs = opts?.timeoutMs ?? (cmd.type === 'prompt' ? undefined : 30_000)
+ 
+     const line = `${JSON.stringify(withId)}\n`
+ 
++    if (this.failure) return Promise.reject(this.failure)
+     return new Promise<PiRpcResponse>((resolve, reject) => {
+       let timer: ReturnType<typeof setTimeout> | undefined
+ 
+diff --git a/test/component/session-events.test.ts b/test/component/session-events.test.ts
+index c30373c..6d3c0c1 100644
+--- a/test/component/session-events.test.ts
++++ b/test/component/session-events.test.ts
+@@ -288,7 +288,8 @@ test('PiAcpSession: emits agent_message_chunk for auto_retry_start with attempt/
+   assert.equal(conn.updates.length, 1)
+   assert.deepEqual(conn.updates[0]!.update, {
+     sessionUpdate: 'agent_message_chunk',
+-    content: { type: 'text', text: 'Retrying (attempt 2/5, waiting 2s)...' }
++    content: { type: 'text', text: 'Retrying (attempt 2/5, waiting 2s)...' },
++    _meta: { piAcp: { control: { type: 'auto_retry_start', attempt: 2 } } }
+   })
+ })
+ 
+@@ -312,7 +313,8 @@ test('PiAcpSession: formats a positive sub-second auto_retry_start delay as wait
+   assert.equal(conn.updates.length, 1)
+   assert.deepEqual(conn.updates[0]!.update, {
+     sessionUpdate: 'agent_message_chunk',
+-    content: { type: 'text', text: 'Retrying (attempt 1/3, waiting 1s)...' }
++    content: { type: 'text', text: 'Retrying (attempt 1/3, waiting 1s)...' },
++    _meta: { piAcp: { control: { type: 'auto_retry_start', attempt: 1 } } }
+   })
+ })
+ 
+@@ -336,7 +338,8 @@ test('PiAcpSession: falls back to a generic retry message when auto_retry_start
+   assert.equal(conn.updates.length, 1)
+   assert.deepEqual(conn.updates[0]!.update, {
+     sessionUpdate: 'agent_message_chunk',
+-    content: { type: 'text', text: 'Retrying...' }
++    content: { type: 'text', text: 'Retrying...' },
++    _meta: { piAcp: { control: { type: 'auto_retry_start', attempt: 'oops' } } }
+   })
+ })
+ 
+@@ -382,14 +385,15 @@ test('PiAcpSession: emits agent_message_chunk for auto_retry_end', async () => {
+     fileCommands: []
+   })
+ 
+-  proc.emit({ type: 'auto_retry_end' } as any)
++  proc.emit({ type: 'auto_retry_end', success: true } as any)
+ 
+   await new Promise(r => setTimeout(r, 0))
+ 
+   assert.equal(conn.updates.length, 1)
+   assert.deepEqual(conn.updates[0]!.update, {
+     sessionUpdate: 'agent_message_chunk',
+-    content: { type: 'text', text: 'Retry finished, resuming.' }
++    content: { type: 'text', text: 'Retry finished successfully.' },
++    _meta: { piAcp: { control: { type: 'auto_retry_end', success: true } } }
+   })
+ })
+ 
+@@ -413,7 +417,8 @@ test('PiAcpSession: emits agent_message_chunk for auto_compaction_start', async
+   assert.equal(conn.updates.length, 1)
+   assert.deepEqual(conn.updates[0]!.update, {
+     sessionUpdate: 'agent_message_chunk',
+-    content: { type: 'text', text: 'Context nearing limit, running automatic compaction...' }
++    content: { type: 'text', text: 'Context nearing limit, running automatic compaction...' },
++    _meta: { piAcp: { control: { type: 'auto_compaction_start' } } }
+   })
+ })
+ 
+@@ -439,8 +444,9 @@ test('PiAcpSession: emits agent_message_chunk for auto_compaction_end', async ()
+     sessionUpdate: 'agent_message_chunk',
+     content: {
+       type: 'text',
+-      text: 'Automatic compaction finished; context was summarized to continue the session.'
+-    }
++      text: 'Compaction finished; context was summarized.'
++    },
++    _meta: { piAcp: { control: { type: 'auto_compaction_end', success: true, error: null } } }
+   })
+ })
+ 
+@@ -469,7 +475,8 @@ test('PiAcpSession: preserves ordering when auto_retry_start is interleaved with
+       { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'before ' } },
+       {
+         sessionUpdate: 'agent_message_chunk',
+-        content: { type: 'text', text: 'Retrying (attempt 1/2, waiting 2s)...' }
++        content: { type: 'text', text: 'Retrying (attempt 1/2, waiting 2s)...' },
++        _meta: { piAcp: { control: { type: 'auto_retry_start', attempt: 1 } } }
+       },
+       { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'after' } }
+     ]
+diff --git a/test/helpers/fakes.ts b/test/helpers/fakes.ts
+index 583b81b..b5a5512 100644
+--- a/test/helpers/fakes.ts
++++ b/test/helpers/fakes.ts
+@@ -46,7 +46,7 @@ export class FakePiRpcProcess {
+     for (const h of this.handlers) h(ev)
+   }
+ 
+-  async prompt(message: string, attachments: unknown[] = []): Promise<void> {
++  async prompt(message: string, attachments: unknown[] = []): Promise<'started' | 'queued' | 'handled' | void> {
+     this.prompts.push({ message, attachments })
+   }
+ 
+@@ -54,6 +54,10 @@ export class FakePiRpcProcess {
+     this.abortCount += 1
+   }
+ 
++  async clearQueue(): Promise<{ steering: string[]; followUp: string[] }> {
++    return { steering: [], followUp: [] }
++  }
++
+   async sendExtensionUiResponse(response: unknown): Promise<void> {
+     this.extensionUiResponses.push(response)
+   }
+diff --git a/test/unit/pi-rpc-request-timeout.test.ts b/test/unit/pi-rpc-request-timeout.test.ts
+index 052280a..add701e 100644
+--- a/test/unit/pi-rpc-request-timeout.test.ts
++++ b/test/unit/pi-rpc-request-timeout.test.ts
+@@ -135,3 +135,23 @@ test('PiRpcProcess: responses with unknown ids are dropped while real events are
+ 
+   assert.deepEqual(events, [{ type: 'agent_start' }])
+ })
++
++test('PiRpcProcess preserves Unicode line separators inside native JSON strings', async () => {
++  const { child, stdout } = makeFakeChild()
++  const proc = makeProcess(child)
++  const events: unknown[] = []
++  proc.onEvent(event => events.push(event))
++  const text = 'first\u2028second\u2029third'
++  await writeLine(stdout, { type: 'message_update', text })
++  assert.deepEqual(events, [{ type: 'message_update', text }])
++})
++
++test('PiRpcProcess broadcasts exit even after accepted RPC and rejects subsequent commands', async () => {
++  const { child } = makeFakeChild()
++  const proc = makeProcess(child)
++  const events: unknown[] = []
++  proc.onEvent(event => events.push(event))
++  child.emit('exit', 71, null)
++  assert.equal((events[0] as { type: string }).type, 'process_error')
++  await assert.rejects(proc.getState(), /code=71/)
++})
+diff --git a/test/unit/pi-rpc-session-path.test.ts b/test/unit/pi-rpc-session-path.test.ts
+index 3948748..86821e4 100644
+--- a/test/unit/pi-rpc-session-path.test.ts
++++ b/test/unit/pi-rpc-session-path.test.ts
+@@ -82,7 +82,8 @@ test(
+     try {
+       Object.defineProperty(process, 'platform', { value: 'win32' })
+       const proc = await PiRpcProcess.spawn({ cwd: root, piCommand: launcher, sessionPath })
+-      proc.dispose()
++      await proc.getState()
++      await proc.dispose()
+       assert.equal(readFileSync(sessionPath, 'utf8'), 'started\n')
+     } finally {
+       Object.defineProperty(process, 'platform', { value: originalPlatform })
+diff --git a/tsup.config.ts b/tsup.config.ts
+index fcfc64c..33e51da 100644
+--- a/tsup.config.ts
++++ b/tsup.config.ts
+@@ -1,16 +1,27 @@
+ import { defineConfig } from 'tsup'
+ 
+-export default defineConfig({
+-  entry: ['src/index.ts'],
+-  format: ['esm'],
+-  platform: 'node',
+-  target: 'node22',
+-  sourcemap: true,
+-  clean: true,
+-  dts: false,
+-  splitting: false,
+-  minify: false,
+-  banner: {
+-    js: '#!/usr/bin/env node'
++export default defineConfig([
++  {
++    entry: ['src/index.ts'],
++    format: ['esm'],
++    platform: 'node',
++    target: 'node22',
++    sourcemap: true,
++    clean: false,
++    dts: false,
++    splitting: false,
++    minify: false,
++    banner: { js: '#!/usr/bin/env node' }
++  },
++  {
++    entry: ['src/pi-rpc/ownership-preload.ts'],
++    format: ['cjs'],
++    platform: 'node',
++    target: 'node22',
++    sourcemap: true,
++    clean: false,
++    dts: false,
++    splitting: false,
++    minify: false
+   }
+-})
++])
+diff --git a/src/acp/empty-session.ts b/src/acp/empty-session.ts
+new file mode 100644
+index 0000000..bfdc91d
+--- /dev/null
++++ b/src/acp/empty-session.ts
+@@ -0,0 +1,59 @@
++import { createReadStream } from 'node:fs'
++import { createInterface } from 'node:readline'
++
++export type EmptySessionConfiguration = { provider?: string; modelId?: string; thinkingLevel?: string }
++
++// Pi 1.3 restores model/thinking from a session only after it contains messages.
++// Read setup-only branches before startup can append the user's global defaults.
++export async function readEmptySessionConfiguration(path: string): Promise<EmptySessionConfiguration | undefined> {
++  const input = createReadStream(path, { encoding: 'utf8' })
++  const lines = createInterface({ input, crlfDelay: Infinity })
++  const entries = new Map<string, Record<string, unknown>>()
++  let header = false
++  let leaf: string | null = null
++  try {
++    for await (const line of lines) {
++      if (!line.trim()) continue
++      if (line.length > 1_048_576 || entries.size > 100_000) return undefined
++      const entry: Record<string, unknown> = JSON.parse(line)
++      if (!header) {
++        if (entry.type !== 'session' || entry.version !== 3) return undefined
++        header = true
++        continue
++      }
++      if (entry.type === 'message' || entry.type === 'compaction') return undefined
++      if (typeof entry.id !== 'string' || entries.has(entry.id)) throw new Error('Invalid Pi setup entry identity')
++      entries.set(entry.id, entry)
++      leaf = entry.id
++    }
++  } finally {
++    lines.close()
++    input.destroy()
++  }
++  const configuration: EmptySessionConfiguration = {}
++  const visited = new Set<string>()
++  while (leaf !== null) {
++    if (visited.has(leaf)) throw new Error('Invalid Pi setup branch cycle')
++    visited.add(leaf)
++    const entry = entries.get(leaf)
++    if (!entry) throw new Error('Missing Pi setup branch entry')
++    if (
++      !configuration.modelId &&
++      entry.type === 'model_change' &&
++      typeof entry.provider === 'string' &&
++      typeof entry.modelId === 'string'
++    ) {
++      configuration.provider = entry.provider
++      configuration.modelId = entry.modelId
++    }
++    if (
++      !configuration.thinkingLevel &&
++      entry.type === 'thinking_level_change' &&
++      typeof entry.thinkingLevel === 'string'
++    )
++      configuration.thinkingLevel = entry.thinkingLevel
++    if (entry.parentId !== null && typeof entry.parentId !== 'string') throw new Error('Invalid Pi setup branch parent')
++    leaf = entry.parentId
++  }
++  return configuration
++}
+diff --git a/src/pi-rpc/owned-signal.ts b/src/pi-rpc/owned-signal.ts
+new file mode 100644
+index 0000000..4da6159
+--- /dev/null
++++ b/src/pi-rpc/owned-signal.ts
+@@ -0,0 +1,28 @@
++import { execFileSync } from 'node:child_process'
++
++export function leaderExecuting(pid: number): boolean {
++  try {
++    process.kill(pid, 0)
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code === 'ESRCH') return false
++  }
++  const state = execFileSync('ps', ['-p', String(pid), '-o', 'stat='], { encoding: 'utf8', timeout: 1_000 }).trim()
++  return state.length > 0 && !state.startsWith('Z')
++}
++
++export function signalOwnedGroup(
++  pid: number,
++  leaderExited: boolean,
++  signal: NodeJS.Signals,
++  inspect = leaderExecuting,
++  kill = process.kill.bind(process)
++): void {
++  if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error('Invalid owned process group')
++  if (leaderExited && inspect(pid))
++    throw new Error(`Process group ${pid} has a live leader after its original exit; ownership is uncertain`)
++  try {
++    kill(-pid, signal)
++  } catch (error) {
++    if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error
++  }
++}
+diff --git a/src/pi-rpc/ownership-preload.ts b/src/pi-rpc/ownership-preload.ts
+new file mode 100644
+index 0000000..924ff81
+--- /dev/null
++++ b/src/pi-rpc/ownership-preload.ts
+@@ -0,0 +1,78 @@
++import childProcess, { type ChildProcess, type SpawnSyncReturns } from 'node:child_process'
++import { signalOwnedGroup } from './owned-signal.js'
++import { syncBuiltinESMExports } from 'node:module'
++
++const token = process.env.PI_ACP_OWNER_TOKEN
++if (token && process.send && process.env.PI_ACP_ADAPTER_PID === String(process.ppid)) {
++  const groups = new Map<number, boolean>()
++  const send = (message: Record<string, unknown>): void => {
++    if (process.connected) process.send?.({ piAcpOwner: token, ...message }, undefined, undefined, () => {})
++  }
++  const detached = (args: unknown[]): boolean => {
++    const options = args.find(
++      value => value && typeof value === 'object' && !Array.isArray(value) && 'detached' in value
++    )
++    return Boolean(options && typeof options === 'object' && 'detached' in options && options.detached)
++  }
++  const track = (pid: number | undefined, group: boolean): void => {
++    if (!pid) return
++    if (group) groups.set(pid, false)
++    send({ type: 'spawn', pid, group })
++  }
++  const seen = new WeakSet<ChildProcess>()
++  const launcher = <
++    T extends
++      | typeof childProcess.spawn
++      | typeof childProcess.exec
++      | typeof childProcess.execFile
++      | typeof childProcess.fork
++  >(
++    target: T
++  ): T =>
++    new Proxy(target, {
++      apply(target, thisArg, args: unknown[]) {
++        const child = Reflect.apply(target, thisArg, args) as ChildProcess
++        if (seen.has(child)) return child
++        seen.add(child)
++        const group = detached(args)
++        track(child.pid, group)
++        child.on('exit', () => {
++          if (child.pid) {
++            if (groups.has(child.pid)) groups.set(child.pid, true)
++            try {
++              process.kill(-child.pid, 0)
++            } catch (error) {
++              if ((error as NodeJS.ErrnoException).code === 'ESRCH') groups.delete(child.pid)
++            }
++            send({ type: 'exit', pid: child.pid, group })
++          }
++        })
++        return child
++      }
++    })
++  childProcess.spawn = launcher(childProcess.spawn)
++  childProcess.exec = launcher(childProcess.exec)
++  childProcess.execFile = launcher(childProcess.execFile)
++  childProcess.fork = launcher(childProcess.fork)
++  childProcess.spawnSync = new Proxy(childProcess.spawnSync, {
++    apply(target, thisArg, args: unknown[]) {
++      const child = Reflect.apply(target, thisArg, args) as SpawnSyncReturns<Buffer>
++      track(child.pid, detached(args))
++      send({ type: 'exit', pid: child.pid, group: detached(args) })
++      return child
++    }
++  })
++  syncBuiltinESMExports()
++  // IPC is independent of Pi's stdout JSON protocol. Do not keep print mode alive.
++  process.channel?.unref()
++  process.on('disconnect', () => {
++    for (const [pid, exited] of groups) {
++      try {
++        signalOwnedGroup(pid, exited, 'SIGTERM')
++      } catch {
++        /* already exited */
++      }
++    }
++  })
++  send({ type: 'ready', pid: process.pid })
++}
+diff --git a/src/pi-rpc/ownership.ts b/src/pi-rpc/ownership.ts
+new file mode 100644
+index 0000000..4951654
+--- /dev/null
++++ b/src/pi-rpc/ownership.ts
+@@ -0,0 +1,46 @@
++import { randomUUID } from 'node:crypto'
++import { writeFileSync, renameSync } from 'node:fs'
++
++type OwnedProcess = { pid: number; group: boolean; kind: 'pi' | 'child'; exited: boolean }
++const processes = new Map<number, OwnedProcess>()
++const path = process.env.PI_ACP_RUNTIME_FILE
++const token = process.env.PI_ACP_OWNER_TOKEN ?? randomUUID()
++let phase: 'active' | 'closed' | 'uncertain' = 'active'
++let diagnostic: string | undefined
++
++function persist(): void {
++  if (!path) return
++  const temporary = `${path}.${process.pid}.tmp`
++  writeFileSync(
++    temporary,
++    JSON.stringify({
++      version: 1,
++      token,
++      adapterPid: process.pid,
++      phase,
++      processes: [...processes.values()],
++      diagnostic
++    }) + '\n',
++    { mode: 0o600 }
++  )
++  renameSync(temporary, path)
++}
++
++export const ownershipToken = token
++export function trackProcess(pid: number, group: boolean, kind: 'pi' | 'child'): void {
++  processes.set(pid, { pid, group, kind, exited: false })
++  persist()
++}
++export function markExited(pid: number): void {
++  const entry = processes.get(pid)
++  if (entry) entry.exited = true
++  persist()
++}
++export function finishOwnership(error?: string): void {
++  phase = error ? 'uncertain' : 'closed'
++  diagnostic = error
++  persist()
++}
++export function initializeOwnership(): void {
++  persist()
++}
+diff --git a/test/component/session-reliability.test.ts b/test/component/session-reliability.test.ts
+new file mode 100644
+index 0000000..aae02ac
+--- /dev/null
++++ b/test/component/session-reliability.test.ts
+@@ -0,0 +1,284 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { PiAcpSession } from '../../src/acp/session.js'
++import { PiRpcProcess } from '../../src/pi-rpc/process.js'
++import { FakeAgentSideConnection, FakePiRpcProcess, asAgentConn } from '../helpers/fakes.js'
++
++function fixture(nativeBridge = false) {
++  const proc = new FakePiRpcProcess()
++  const session = new PiAcpSession({
++    sessionId: 's',
++    nativeBridge,
++    cwd: process.cwd(),
++    mcpServers: [],
++    proc: proc as unknown as PiRpcProcess,
++    conn: asAgentConn(new FakeAgentSideConnection())
++  })
++  return { proc, session }
++}
++
++test('accepted input consumed without a run settles after the native idle barrier', { timeout: 500 }, async () => {
++  const { proc, session } = fixture()
++  proc.getState = async () => ({ isStreaming: false, isCompacting: false, pendingMessageCount: 0 })
++  assert.equal(await session.prompt('handled'), 'end_turn')
++})
++
++test('Pi started disposition cannot finish in the idle gap before agent_start', async () => {
++  const { proc, session } = fixture(true)
++  proc.prompt = async () => 'started'
++  proc.getState = async () => ({ isStreaming: false, isCompacting: false, pendingMessageCount: 0 })
++  let resolved = false
++  const turn = session.prompt('task').then(reason => {
++    resolved = true
++    return reason
++  })
++  await new Promise<void>(resolve => setImmediate(resolve))
++  assert.equal(resolved, false)
++  proc.emit({ type: 'agent_start' })
++  proc.emit({ type: 'agent_settled' })
++  assert.equal(await turn, 'end_turn')
++})
++
++test('cancel clears native queues before abort and preserves the removed input', async () => {
++  const proc = new FakePiRpcProcess()
++  const conn = new FakeAgentSideConnection()
++  const session = new PiAcpSession({
++    sessionId: 's',
++    nativeBridge: true,
++    cwd: process.cwd(),
++    mcpServers: [],
++    proc: proc as unknown as PiRpcProcess,
++    conn: asAgentConn(conn)
++  })
++  const order: string[] = []
++  proc.clearQueue = async () => {
++    order.push('clear')
++    return { steering: ['steer'], followUp: ['follow'] }
++  }
++  proc.abort = async () => {
++    order.push('abort')
++  }
++  await session.cancel()
++  await session.publishContextUsage()
++  assert.deepEqual(order, ['clear', 'abort'])
++  assert(
++    conn.updates.some(update =>
++      JSON.stringify(update).includes('"clearedQueue":{"steering":["steer"],"followUp":["follow"]}')
++    )
++  )
++})
++
++test('queue-clear failure still aborts the native run', async () => {
++  const { proc, session } = fixture(true)
++  proc.clearQueue = async () => {
++    throw new Error('clear failed')
++  }
++  await assert.rejects(session.cancel(), /clear failed/)
++  assert.equal(proc.abortCount, 1)
++})
++
++test('Pi 1.3 native aborted settlement identifies cancellation even with an error message', async () => {
++  const { proc, session } = fixture(true)
++  const turn = session.prompt('task')
++  proc.emit({ type: 'agent_start' })
++  await session.cancel()
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'error', errorMessage: 'This operation was aborted' }
++  })
++  proc.emit({ type: 'agent_settled', aborted: true })
++  assert.equal(await turn, 'cancelled')
++  assert.equal(session.turnMetadata().nativeStopReason, 'error')
++})
++
++test('late cancellation does not hide an already observed provider error', async () => {
++  const { proc, session } = fixture(true)
++  const rejected = assert.rejects(session.prompt('task'), /provider rejected/)
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'error', errorMessage: 'provider rejected' }
++  })
++  await session.cancel()
++  proc.emit({ type: 'agent_settled', aborted: true })
++  await rejected
++})
++
++test('native provider error rejects instead of reporting end_turn', async () => {
++  const { proc, session } = fixture()
++  const turn = session.prompt('task')
++  const rejected = assert.rejects(turn, /provider rejected/)
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'error', errorMessage: 'provider rejected' }
++  })
++  proc.emit({ type: 'agent_end' })
++  proc.emit({ type: 'agent_settled' })
++  await rejected
++})
++
++test('a successful native retry recovers the earlier error', async () => {
++  const { proc, session } = fixture()
++  const turn = session.prompt('task')
++  proc.emit({ type: 'agent_start' })
++  proc.emit({ type: 'message_end', message: { role: 'assistant', stopReason: 'error', errorMessage: 'temporary' } })
++  proc.emit({ type: 'agent_end' })
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'stop', content: [{ type: 'text', text: 'OK' }] }
++  })
++  proc.emit({ type: 'agent_end' })
++  proc.emit({ type: 'agent_settled' })
++  assert.equal(await turn, 'end_turn')
++})
++
++test('process exit after prompt acceptance rejects the active and queued turns', { timeout: 500 }, async () => {
++  const { proc, session } = fixture()
++  const first = assert.rejects(session.prompt('task'), /pi crashed/)
++  const second = assert.rejects(session.prompt('queued'), /pi crashed/)
++  proc.emit({ type: 'process_error', error: 'pi crashed' })
++  await Promise.all([first, second])
++})
++
++test('idle between native retry runs must not finish the ACP turn', async () => {
++  const { proc, session } = fixture()
++  proc.prompt = async () => {
++    proc.emit({ type: 'agent_start' })
++    proc.emit({ type: 'agent_end' })
++  }
++  proc.getState = async () => ({ isStreaming: false, isCompacting: false, pendingMessageCount: 0 })
++  let resolved = false
++  const turn = session.prompt('task').then(reason => {
++    resolved = true
++    return reason
++  })
++  await new Promise<void>(resolve => setImmediate(resolve))
++  assert.equal(resolved, false)
++  proc.emit({ type: 'agent_settled' })
++  assert.equal(await turn, 'end_turn')
++})
++
++test('cancelling an unanswered native selection sends one cancellation and ignores a late answer', async () => {
++  const proc = new FakePiRpcProcess()
++  const conn = new FakeAgentSideConnection()
++  let answer!: (value: Awaited<ReturnType<typeof conn.requestPermission>>) => void
++  conn.requestPermission = () =>
++    new Promise(resolve => {
++      answer = resolve
++    })
++  const session = new PiAcpSession({
++    sessionId: 's',
++    cwd: process.cwd(),
++    mcpServers: [],
++    proc: proc as unknown as PiRpcProcess,
++    conn: asAgentConn(conn),
++    nativeBridge: true
++  })
++  proc.emit({ type: 'extension_ui_request', id: 'choice', method: 'select', options: ['first', 'second'] })
++  await session.cancel()
++  await new Promise<void>(resolve => setImmediate(resolve))
++  assert.deepEqual(proc.extensionUiResponses, [{ id: 'choice', cancelled: true }])
++  answer({ outcome: { outcome: 'selected', optionId: 'choice-1' } })
++  await new Promise<void>(resolve => setImmediate(resolve))
++  assert.equal(proc.extensionUiResponses.length, 1)
++})
++
++test('negotiated native mode rejects concurrent prompt instead of emulating a Pi queue', async () => {
++  const { proc, session } = fixture(true)
++  const first = session.prompt('first')
++  await assert.rejects(session.prompt('second'), error =>
++    String((error as { data?: unknown }).data).includes('use native steer')
++  )
++  proc.emit({ type: 'agent_start' })
++  proc.emit({ type: 'agent_settled' })
++  await first
++})
++
++test('final native metadata keeps text separate from thinking and tool results', async () => {
++  const { proc, session } = fixture(true)
++  const turn = session.prompt('task')
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: {
++      role: 'assistant',
++      stopReason: 'stop',
++      content: [
++        { type: 'thinking', thinking: 'private reasoning' },
++        { type: 'text', text: 'delivered' }
++      ]
++    }
++  })
++  proc.emit({ type: 'agent_settled' })
++  await turn
++  assert.equal(session.turnMetadata().finalText, 'delivered')
++  assert.equal(session.turnMetadata().nativeStopReason, 'stop')
++})
++
++test('native compaction failure is exposed as maintenance evidence instead of success text', async () => {
++  const { proc, session } = fixture(true)
++  const turn = session.prompt('task')
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'stop', content: [{ type: 'text', text: 'delivered' }] }
++  })
++  proc.emit({ type: 'agent_end' })
++  proc.emit({ type: 'compaction_start', reason: 'threshold' })
++  proc.emit({ type: 'compaction_end', reason: 'threshold', errorMessage: 'compactor unavailable', aborted: false })
++  proc.emit({ type: 'agent_settled' })
++  assert.equal(await turn, 'end_turn')
++  assert.equal(session.turnMetadata().outcome, 'settled_with_warnings')
++  assert.deepEqual(session.turnMetadata().maintenanceErrors, ['compactor unavailable'])
++})
++
++test('slow ACP output applies native stdout backpressure and releases it after draining', async () => {
++  const proc = new FakePiRpcProcess() as FakePiRpcProcess & { pauseEvents: () => void; resumeEvents: () => void }
++  let paused = 0,
++    resumed = 0
++  proc.pauseEvents = () => {
++    paused++
++  }
++  proc.resumeEvents = () => {
++    resumed++
++  }
++  const conn = new FakeAgentSideConnection()
++  let release!: () => void
++  const gate = new Promise<void>(resolve => {
++    release = resolve
++  })
++  conn.sessionUpdate = async () => {
++    await gate
++  }
++  new PiAcpSession({
++    sessionId: 's',
++    cwd: process.cwd(),
++    mcpServers: [],
++    proc: proc as unknown as PiRpcProcess,
++    conn: asAgentConn(conn)
++  })
++  for (let i = 0; i < 4; i++)
++    proc.emit({ type: 'message_update', assistantMessageEvent: { type: 'text_delta', delta: 'x'.repeat(1024 * 1024) } })
++  assert.equal(paused, 1)
++  assert.equal(resumed, 0)
++  release()
++  await new Promise<void>(resolve => setImmediate(resolve))
++  assert.equal(resumed, 1)
++})
++
++test('a late cancel does not replace an already observed native provider failure', async () => {
++  const { proc, session } = fixture(true)
++  const turn = session.prompt('task')
++  const rejected = assert.rejects(turn, /provider failed before cancel/)
++  proc.emit({ type: 'agent_start' })
++  proc.emit({
++    type: 'message_end',
++    message: { role: 'assistant', stopReason: 'error', errorMessage: 'provider failed before cancel' }
++  })
++  await session.cancel()
++  proc.emit({ type: 'agent_end' })
++  proc.emit({ type: 'agent_settled' })
++  await rejected
++})
+diff --git a/test/unit/empty-session.test.ts b/test/unit/empty-session.test.ts
+new file mode 100644
+index 0000000..e7dc2f9
+--- /dev/null
++++ b/test/unit/empty-session.test.ts
+@@ -0,0 +1,46 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join } from 'node:path'
++import { readEmptySessionConfiguration } from '../../src/acp/empty-session.js'
++
++async function inspect(entries: unknown[]) {
++  const directory = mkdtempSync(join(tmpdir(), 'pi-empty-settings-'))
++  const path = join(directory, 'session.jsonl')
++  const content =
++    [{ type: 'session', version: 3, id: 'session' }, ...entries].map(e => JSON.stringify(e)).join('\n') + '\n'
++  writeFileSync(path, content)
++  try {
++    const result = await readEmptySessionConfiguration(path)
++    assert.equal(readFileSync(path, 'utf8'), content)
++    return result
++  } finally {
++    rmSync(directory, { recursive: true })
++  }
++}
++
++test('empty-session restore follows the active branch rather than the latest model elsewhere', async () => {
++  assert.deepEqual(
++    await inspect([
++      { type: 'model_change', id: 'a', parentId: null, provider: 'p', modelId: 'first' },
++      { type: 'model_change', id: 'b', parentId: 'a', provider: 'p', modelId: 'other-branch' },
++      { type: 'thinking_level_change', id: 'c', parentId: 'a', thinkingLevel: 'high' }
++    ]),
++    { provider: 'p', modelId: 'first', thinkingLevel: 'high' }
++  )
++})
++
++test('sessions with conversation messages retain Pi native restoration', async () => {
++  assert.equal(
++    await inspect([{ type: 'message', id: 'a', parentId: null, message: { role: 'user', content: 'hi' } }]),
++    undefined
++  )
++})
++
++test('empty-session restoration rejects broken branches', async () => {
++  await assert.rejects(
++    inspect([{ type: 'model_change', id: 'a', parentId: 'missing', provider: 'p', modelId: 'm' }]),
++    /Missing Pi setup branch/
++  )
++})
+diff --git a/test/unit/owned-signal.test.ts b/test/unit/owned-signal.test.ts
+new file mode 100644
+index 0000000..43e27c3
+--- /dev/null
++++ b/test/unit/owned-signal.test.ts
+@@ -0,0 +1,37 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { signalOwnedGroup } from '../../src/pi-rpc/owned-signal.js'
++
++test('an exited group leader whose pid is reused is never signalled', () => {
++  const signals: unknown[] = []
++  assert.throws(
++    () =>
++      signalOwnedGroup(
++        123,
++        true,
++        'SIGKILL',
++        () => true,
++        (...args) => {
++          signals.push(args)
++          return true
++        }
++      ),
++    /ownership is uncertain/
++  )
++  assert.deepEqual(signals, [])
++})
++
++test('a remaining group with no original leader is signalled using the owned group id', () => {
++  const signals: unknown[] = []
++  signalOwnedGroup(
++    123,
++    true,
++    'SIGTERM',
++    () => false,
++    (...args) => {
++      signals.push(args)
++      return true
++    }
++  )
++  assert.deepEqual(signals, [[-123, 'SIGTERM']])
++})
+diff --git a/test/unit/process-ownership.test.ts b/test/unit/process-ownership.test.ts
+new file mode 100644
+index 0000000..a9ffd09
+--- /dev/null
++++ b/test/unit/process-ownership.test.ts
+@@ -0,0 +1,109 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join } from 'node:path'
++import { PiRpcProcess } from '../../src/pi-rpc/process.js'
++
++test(
++  'owned detached execFile bash is stopped after the native Node process is killed',
++  { timeout: 8_000, skip: process.platform === 'win32' },
++  async () => {
++    const root = mkdtempSync(join(tmpdir(), 'pi-acp-owned-'))
++    const command = join(root, 'native.mjs')
++    writeFileSync(
++      command,
++      `#!/usr/bin/env node
++import { createInterface } from 'node:readline';
++import { execFile } from 'node:child_process';
++createInterface({input:process.stdin}).on('line', line => {
++  const c = JSON.parse(line);
++  if (c.type === 'get_state') process.stdout.write(JSON.stringify({type:'response', id:c.id, success:true, data:{pid:process.pid}})+'\\n');
++  if (c.type === 'prompt') {
++    const child = execFile('/bin/sh', ['-c','sleep 30'], {detached:true});
++    child.on('error', () => {});
++    process.stdout.write(JSON.stringify({type:'test_child', pid:child.pid})+'\\n');
++    process.stdout.write(JSON.stringify({type:'response', id:c.id, success:true})+'\\n');
++  }
++});
++`,
++      { mode: 0o755 }
++    )
++    let proc: PiRpcProcess | undefined
++    let pid: number | undefined
++    let group: number | undefined
++    try {
++      proc = await PiRpcProcess.spawn({ cwd: root, piCommand: command })
++      pid = ((await proc.getState()) as { pid: number }).pid
++      const child = new Promise<number>(resolve =>
++        proc?.onEvent(event => {
++          if (event.type === 'test_child') resolve(Number(event.pid))
++        })
++      )
++      await proc.prompt('start')
++      group = await child
++      process.kill(pid, 'SIGKILL')
++      await proc.dispose()
++      assert.throws(() => process.kill(-group!, 0), { code: 'ESRCH' })
++    } finally {
++      await proc?.dispose().catch(() => {})
++      if (pid) {
++        try {
++          process.kill(pid, 'SIGKILL')
++        } catch {}
++      }
++      if (group) {
++        try {
++          process.kill(-group, 'SIGKILL')
++        } catch {}
++      }
++      rmSync(root, { recursive: true, force: true })
++    }
++  }
++)
++
++test(
++  'ownership preload does not inject bookkeeping messages into an extension fork channel',
++  { timeout: 8_000, skip: process.platform === 'win32' },
++  async () => {
++    const root = mkdtempSync(join(tmpdir(), 'pi-acp-fork-'))
++    const command = join(root, 'native.mjs')
++    writeFileSync(
++      join(root, 'extension-child.mjs'),
++      "process.send({fromExtension:'hello'}); setTimeout(()=>process.exit(0),20);\n"
++    )
++    writeFileSync(
++      command,
++      `#!/usr/bin/env node
++import { createInterface } from 'node:readline'; import { fork } from 'node:child_process';
++createInterface({input:process.stdin}).on('line', line => {
++ const c=JSON.parse(line); const send=value=>process.stdout.write(JSON.stringify(value)+'\\n');
++ if(c.type==='get_state') send({type:'response',id:c.id,success:true,data:{}});
++ if(c.type==='prompt') {
++  const child=fork(${JSON.stringify(join(root, 'extension-child.mjs'))},[],{stdio:['ignore','ignore','ignore','ipc']});
++  child.on('message',message=>send({type:'extension_child_message',message}));
++  child.on('exit',()=>send({type:'extension_child_end'}));
++  send({type:'response',id:c.id,success:true});
++ }
++});
++`,
++      { mode: 0o755 }
++    )
++    const proc = await PiRpcProcess.spawn({ cwd: root, piCommand: command })
++    try {
++      const messages: unknown[] = []
++      const ended = new Promise<void>(resolve =>
++        proc.onEvent(event => {
++          if (event.type === 'extension_child_message') messages.push(event.message)
++          if (event.type === 'extension_child_end') resolve()
++        })
++      )
++      await proc.prompt('fork')
++      await ended
++      assert.deepEqual(messages, [{ fromExtension: 'hello' }])
++    } finally {
++      await proc.dispose()
++      rmSync(root, { recursive: true, force: true })
++    }
++  }
++)
+diff --git a/test/unit/session-store-concurrency.test.ts b/test/unit/session-store-concurrency.test.ts
+new file mode 100644
+index 0000000..c060372
+--- /dev/null
++++ b/test/unit/session-store-concurrency.test.ts
+@@ -0,0 +1,53 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { spawn } from 'node:child_process'
++import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
++import { tmpdir } from 'node:os'
++import { join } from 'node:path'
++import { SessionStore } from '../../src/acp/session-store.js'
++
++test('session map keeps all entries across concurrent adapter processes', { timeout: 15_000 }, async () => {
++  const root = mkdtempSync(join(tmpdir(), 'pi-acp-map-'))
++  const path = join(root, 'map.json')
++  const moduleUrl = new URL('../../src/acp/session-store.ts', import.meta.url).href
++  const code = `import { SessionStore } from ${JSON.stringify(moduleUrl)};
++    const store = new SessionStore(process.argv[1]);
++    for (let i = 0; i < 30; i++) store.upsert({sessionId: process.argv[2] + '-' + i, cwd: '/project', sessionFile: '/session'});`
++  try {
++    await Promise.all(
++      Array.from(
++        { length: 4 },
++        (_, index) =>
++          new Promise<void>((resolve, reject) => {
++            const child = spawn(
++              process.execPath,
++              ['--import', 'tsx', '--input-type=module', '-e', code, path, String(index)],
++              { stdio: ['ignore', 'ignore', 'pipe'] }
++            )
++            let stderr = ''
++            child.stderr.on('data', chunk => {
++              stderr += String(chunk)
++            })
++            child.once('error', reject)
++            child.once('exit', code => (code === 0 ? resolve() : reject(new Error(stderr))))
++          })
++      )
++    )
++    assert.equal(Object.keys(JSON.parse(readFileSync(path, 'utf8')).sessions).length, 120)
++  } finally {
++    rmSync(root, { recursive: true, force: true })
++  }
++})
++
++test('a corrupt session map is retained instead of silently replacing bindings', () => {
++  const root = mkdtempSync(join(tmpdir(), 'pi-acp-map-'))
++  const path = join(root, 'map.json')
++  try {
++    writeFileSync(path, '{truncated')
++    const store = new SessionStore(path)
++    assert.throws(() => store.upsert({ sessionId: 's', cwd: '/project', sessionFile: '/session' }))
++    assert.equal(readFileSync(path, 'utf8'), '{truncated')
++  } finally {
++    rmSync(root, { recursive: true, force: true })
++  }
++})

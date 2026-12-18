@@ -1,0 +1,4 @@
+{
+  "name": "fixture-plan.md",
+  "text": "# fixture 计划\n\n- 第一步\n- 第二步\n\n```rust\nfn main() { let x = 1; }\n```\n"
+}

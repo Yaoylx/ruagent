@@ -1,0 +1,46 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "The main window: the shell's commands, the managed-daemon service panel, the project folder picker, opening links, opening local files through the controlled open_local_path command, and notifications. No shell or fs plugin.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "allow-kernel-request",
+    "allow-kernel-subscribe",
+    "allow-memory-decide-confirmed",
+    "allow-session-delete-confirmed",
+    "allow-kernel-restart",
+    "allow-quit-confirmed",
+    "allow-open-local-path",
+    "allow-service-get-state",
+    "allow-service-open-login-items",
+    "allow-service-set-launch-at-login",
+    "allow-service-request-start",
+    "allow-service-request-stop",
+    "allow-service-request-restart",
+    "allow-service-repair-prefs",
+    "allow-service-reregister",
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "dialog:allow-open",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://*"
+        },
+        {
+          "url": "http://*"
+        }
+      ]
+    },
+    "opener:allow-reveal-item-in-dir",
+    "allow-notify-auth-status",
+    "allow-notify-request-auth",
+    "allow-ui-get-language",
+    "allow-ui-set-language",
+    "allow-ui-get-appearance",
+    "allow-ui-set-appearance"
+  ]
+}

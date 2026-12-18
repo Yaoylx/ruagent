@@ -1,0 +1,52 @@
+{
+  "backend": {
+    "backend": "genericAgent",
+    "record": {
+      "adapter_pid": null,
+      "adapter_start_token": null,
+      "agent_info": null,
+      "artifact_directory": "<root>/home/projects/<project-key>/tasks/recoverable.artifacts",
+      "binding": null,
+      "browser_journal": null,
+      "browser_target": null,
+      "cancellation_requested": null,
+      "cancelled_natively": false,
+      "capabilities": null,
+      "delivery": "",
+      "end_proof": null,
+      "error": null,
+      "event_log": null,
+      "final_message": null,
+      "idle_confirmed": true,
+      "inputs": [],
+      "model": null,
+      "native_result": null,
+      "notes_file": null,
+      "observations": [],
+      "owned_processes": [],
+      "ownership_path": null,
+      "ownership_token": null,
+      "phase": "finished",
+      "question": null,
+      "session_lost": true,
+      "stop_confirmed": true,
+      "termination": "",
+      "truncated": false
+    }
+  },
+  "cwd": "<root>/home/projects/<project-key>/tasks/recoverable.artifacts",
+  "sessionId": "<uuid>",
+  "summary": {
+    "attempt": 1,
+    "candidate": {
+      "state": "notApplicable"
+    },
+    "createdAtMs": "<ms>",
+    "lastError": "ACP stdout closed",
+    "profile": "stub",
+    "prompt": "exit immediately",
+    "status": "unknown",
+    "taskId": "recoverable",
+    "updatedAtMs": "<ms>"
+  }
+}

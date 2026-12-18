@@ -1,0 +1,13 @@
+{
+  "firstMessageId": 1,
+  "hasMoreBefore": false,
+  "lastMessageId": 1,
+  "legacyFormat": false,
+  "rows": [
+    {
+      "kind": "user",
+      "messageId": 1,
+      "text": "fixture first prompt"
+    }
+  ]
+}

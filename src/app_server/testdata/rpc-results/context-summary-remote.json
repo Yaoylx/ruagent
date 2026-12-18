@@ -1,0 +1,173 @@
+{
+  "blockCounts": {
+    "active": 0,
+    "inactive": 0
+  },
+  "cacheReadRatio": null,
+  "calibrationStatus": "fixed",
+  "contextMap": {
+    "calibration": "fixed",
+    "capacity": 100000,
+    "classes": [
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "核心规则",
+            "tokens": 1949
+          }
+        ],
+        "key": "policy",
+        "label": "系统与规则",
+        "tokens": 1949
+      },
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "search_context",
+            "tokens": 809
+          },
+          {
+            "count": 1,
+            "name": "memory_write",
+            "tokens": 505
+          },
+          {
+            "count": 1,
+            "name": "read_context",
+            "tokens": 480
+          },
+          {
+            "count": 1,
+            "name": "context_outline",
+            "tokens": 424
+          },
+          {
+            "count": 1,
+            "name": "work_agent",
+            "tokens": 240
+          },
+          {
+            "count": 1,
+            "name": "compress_context",
+            "tokens": 209
+          },
+          {
+            "count": 1,
+            "name": "working_state_update",
+            "tokens": 193
+          },
+          {
+            "count": 1,
+            "name": "search_files",
+            "tokens": 169
+          },
+          {
+            "count": 1,
+            "name": "list_files",
+            "tokens": 147
+          },
+          {
+            "count": 1,
+            "name": "read_delivery",
+            "tokens": 135
+          },
+          {
+            "count": 1,
+            "name": "resume_work_agent",
+            "tokens": 122
+          },
+          {
+            "count": 1,
+            "name": "context_status",
+            "tokens": 114
+          },
+          {
+            "count": 1,
+            "name": "file_read",
+            "tokens": 78
+          },
+          {
+            "count": 1,
+            "name": "工具列表结构",
+            "tokens": 2
+          }
+        ],
+        "key": "tools",
+        "label": "工具定义",
+        "tokens": 3627
+      },
+      {
+        "items": [
+          {
+            "count": 2,
+            "name": "用户文字",
+            "tokens": 53
+          },
+          {
+            "count": 1,
+            "name": "时间标记",
+            "tokens": 7
+          }
+        ],
+        "key": "conversation",
+        "label": "对话",
+        "tokens": 60
+      },
+      {
+        "items": [
+          {
+            "count": 1,
+            "name": "运行时尾部",
+            "tokens": 79
+          },
+          {
+            "count": 1,
+            "name": "协议封装",
+            "tokens": 10
+          }
+        ],
+        "key": "runtime",
+        "label": "运行时与封装",
+        "tokens": 89
+      }
+    ],
+    "compressAt": 88855,
+    "compressionOccupancy": 0.9,
+    "estimate": 5725,
+    "headroomRequests": null,
+    "last": {
+      "actualInput": null,
+      "cachedCreated": null,
+      "cachedRead": null,
+      "model": "first"
+    },
+    "localEstimate": 16355,
+    "maintenance": false,
+    "occupancy": 0.0687,
+    "safetyMargin": 1145,
+    "series": [
+      5677
+    ],
+    "stale": false,
+    "toolReserve": 8000,
+    "warningOccupancy": 0.8,
+    "zone": "normal"
+  },
+  "lastSent": {
+    "actualInput": null,
+    "cachedCreated": null,
+    "cachedRead": null,
+    "model": "first",
+    "sameConfig": true
+  },
+  "limits": {
+    "contextWindow": 110000,
+    "maxInputTokens": 100000,
+    "maxOutputTokens": 10000
+  },
+  "occupancy": 0.0687,
+  "predictionStatus": "ready",
+  "zone": "normal"
+}

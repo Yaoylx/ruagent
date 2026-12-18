@@ -1,0 +1,28 @@
+[
+  {
+    "taskId": "task-fixture-a",
+    "profile": "worker-pi",
+    "status": "running",
+    "createdAtMs": 1764000001000,
+    "updatedAtMs": 1764000002000,
+    "promptPreview": "implement the feature xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "taskId": "task-fixture-b",
+    "profile": "worker-claude",
+    "status": "completed",
+    "createdAtMs": 1764000000000,
+    "updatedAtMs": 1764000003000,
+    "promptPreview": "review the diff",
+    "result": "done: three findings fixed"
+  },
+  {
+    "taskId": "task-fixture-c",
+    "profile": "worker-codex",
+    "status": "failed",
+    "createdAtMs": 1764000004000,
+    "updatedAtMs": 1764000006000,
+    "promptPreview": "repair the build",
+    "result": "worker process exited before producing a result"
+  }
+]

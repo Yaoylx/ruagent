@@ -1,0 +1,13 @@
+[
+  {
+    "id": "2fdabf14-3e60-471a-8fa5-b646618d582f",
+    "model": "local/first (unspecified)",
+    "owner": {
+      "kind": "thisServer"
+    },
+    "status": "active",
+    "tags": [],
+    "title": "fixture first prompt",
+    "updatedAt": "2026-12-12T05:00:45.324Z"
+  }
+]
