@@ -115,9 +115,11 @@ Command Line Tools 时 SwiftUI 宏插件不可用，UI 视图层（`Views.swift`
 需要装 Xcode 后验证。
 
 **有 Xcode 的开发者**：直接双击打开 `mobile/RuagentMobile.xcodeproj`，选择
-`RuagentMobileApp` scheme 与目标设备（你的 iPhone）。首次运行需要在
-Signing & Capabilities 里选择你的开发团队（个人开发者账号即可）；iPhone
-用数据线连接并在手机上信任该 Mac。`xcodebuild` 验证（不签名，仅编译）：
+`RuagentMobileApp` scheme 与目标设备（你的 iPhone）。首次运行前在
+`mobile/Signing.local.xcconfig`（被 git 忽略）写一行
+`DEVELOPMENT_TEAM = <你的团队编号>`（个人开发者账号即可）；也可以在 Xcode 的
+Signing & Capabilities 里选团队，但 Xcode 会把编号写进 `project.pbxproj`，
+这处改动不要提交。iPhone 用数据线连接并在手机上信任该 Mac。`xcodebuild` 验证（不签名，仅编译）：
 正式 app scheme 是 **RuagentMobileApp**（`-scheme RuagentMobile` 会错误解析
 为 SPM 库目标，构建的不是 app）：
 `cd mobile && xcodebuild -project RuagentMobile.xcodeproj -scheme RuagentMobileApp \

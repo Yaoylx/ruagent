@@ -10,5 +10,11 @@ desktop/node_modules/
 desktop/dist/
 desktop/src-tauri/binaries/
 
-# SwiftPM checkouts/build products for the mobile package
-mobile/.build/
+# SwiftPM checkouts/build products (repo root and the mobile package)
+.build/
+
+# Xcode per-user state
+xcuserdata/
+
+# Per-developer signing settings (see mobile/Signing.xcconfig)
+mobile/Signing.local.xcconfig

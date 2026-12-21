@@ -899,8 +899,10 @@ tailscale serve --bg --https=443 http://127.0.0.1:<port>
      `mobile/app/RuagentMobile.push-dev.entitlements`（development）/
      `RuagentMobile.push-prod.entitlements`（production），需要含推送能力的
      provisioning profile。
-2. 首次运行需在 Signing & Capabilities 选择用户自己的开发团队（个人开发者账号即可）
-   【用户本人操作】。iPhone 数据线连接并在手机上信任该 Mac。
+2. 首次运行前在 `mobile/Signing.local.xcconfig`（被 git 忽略）写一行
+   `DEVELOPMENT_TEAM = <自己的团队编号>`（个人开发者账号即可）【用户本人操作】。
+   也可以在 Xcode 的 Signing & Capabilities 里选团队，但 Xcode 会把编号写进
+   `project.pbxproj`，这处改动不要提交。iPhone 数据线连接并在手机上信任该 Mac。
 3. 无头编译验证（不签名、不部署）：
 
    ```sh

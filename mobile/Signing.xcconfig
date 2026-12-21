@@ -1,0 +1,10 @@
+// Shared signing base for the RuagentMobile target (all configurations).
+//
+// Each developer keeps their own signing settings in the git-ignored
+// Signing.local.xcconfig next to this file, one line:
+//
+//     DEVELOPMENT_TEAM = <your team ID>
+//
+// The include is optional: without that file the project still opens and
+// builds, just with no development team set.
+#include? "Signing.local.xcconfig"

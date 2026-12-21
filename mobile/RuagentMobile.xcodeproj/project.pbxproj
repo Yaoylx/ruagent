@@ -19,6 +19,7 @@
 		A2000000000000000000002 /* RuagentMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RuagentMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A2000000000000000000005 /* PushCapability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushCapability.swift; sourceTree = "<group>"; };
+		A2000000000000000000006 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +38,7 @@
 		A4000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				A2000000000000000000006 /* Signing.xcconfig */,
 				A4000000000000000000002 /* app */,
 				A4000000000000000000003 /* Products */,
 			);
@@ -260,10 +262,10 @@
 		};
 		AA00000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ruagent;
@@ -289,10 +291,10 @@
 		};
 		AA00000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ruagent;
@@ -431,12 +433,12 @@
 		};
 		AA00000000000000000009 /* Debug-Push */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG PUSH_BUILD";
 				CODE_SIGN_ENTITLEMENTS = app/RuagentMobile.push-dev.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ruagent;
@@ -462,12 +464,12 @@
 		};
 		AA0000000000000000000A /* Release-Push */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = A2000000000000000000006 /* Signing.xcconfig */;
 			buildSettings = {
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "PUSH_BUILD";
 				CODE_SIGN_ENTITLEMENTS = app/RuagentMobile.push-prod.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = ruagent;
