@@ -337,7 +337,7 @@ flowchart TB
 
 ### 8.3 隔离分支会话
 
-隔离会话是一种代码隔离机制。创建时从主目录 HEAD 提交建一个 git worktree 到 `$RUAGENT_HOME/w/<session-id>`，分支名 `ruagent/<session-id>`（[src/session/checkout.rs](../src/session/checkout.rs)）。主目录的未提交改动不会带进隔离环境，起点是提交不是工作区。会话的默认工作目录就是这个检出，常规相对路径操作都落在那里，Pi、Claude、Codex、Antigravity 这些 CurrentDirectory 模式的 worker 都在检出里干活，Grok 在隔离会话里被拒绝（它自己的 worktree 机制会冲突），GenericAgent 照旧在自己的独立任务目录工作。会话尾注里程序明确告诉模型，交付前要把改动提交在隔离分支上并保持工作树干净，然后报告分支名和完整 tip OID，由主目录会话按 `$RUAGENT_HOME/session-merge.md` 指引合入，合入本身也由 worker 执行，主 agent 验收后用户拍板。删除隔离会话会清理 worktree，有未确认停止的进程时删除会被拒绝。
+隔离会话是一种代码隔离机制。创建时从主目录 HEAD 提交建一个 git worktree 到 `$RUAGENT_HOME/w/<session-id>`，分支名 `ruagent/<session-id>`（[src/session/checkout.rs](../src/session/checkout.rs)）。主目录的未提交改动不会带进隔离环境，起点是提交不是工作区。会话的默认工作目录就是这个检出，常规相对路径操作都落在那里，Pi、Claude、Codex、Antigravity 这些 CurrentDirectory 模式的 worker 都在检出里干活，Grok 在隔离会话里被拒绝（它自己的 worktree 机制会冲突），GenericAgent 照旧在自己的独立任务目录工作。会话尾注里程序明确告诉模型，交付前要把改动提交在隔离分支上并保持工作树干净，然后报告分支名和完整 tip OID。程序不会自动合入，用户在主目录会话里要求合并时，主 agent 按普通任务处理，可以派 worker 执行，主目录会话不会收到常驻的合入指令。删除隔离会话会清理 worktree，有未确认停止的进程时删除会被拒绝。
 
 边界要说清楚。隔离分支的作用是把默认工作目录切到隔离检出，常规相对路径操作落在那里，进程仍然可以访问其系统权限允许的其他路径，包括主目录。隔离不是操作系统级的沙箱，它的价值在于默认行为与并行实验互不干扰，第十一章对进程权限有统一说明。
 
@@ -352,7 +352,7 @@ flowchart TB
 - `daemon/` socket、锁与日志
 - `browser-resources/` 浏览器资源租用标记
 - `w/` 隔离会话的 worktree
-- `session-merge.md`、`grok-merge.md` 程序自动维护的合入指引
+- `grok-merge.md` 程序自动维护的 Grok 候选合入指引
 - `notify-state.json` 通知开关状态
 
 会话目录里 `context.journal` 是增量上下文存储（追加式帧加提交帧，损坏帧分类恢复），`events.jsonl` 是会话生命周期记录（创建、恢复、归档、修复事实）加 agent 事件镜像，`trace.jsonl` 是 agent 循环的完整事件轨迹。三者的分工是，journal 存上下文真相，events 存生命周期边界与恢复事实，trace 存模型与工具事件的详细流。上下文投影（发给模型的内容）是从 journal 状态临时算出来的，不落盘。

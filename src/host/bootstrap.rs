@@ -371,8 +371,12 @@ pub(crate) fn open_session_runtime(
         }
     }
     context_runtime.mount_sources(paths.clone(), project.clone());
-    let tail_note = match &metadata.checkout {
-        Some(checkout) => Some(format!(
+    // Only an isolated session carries a tail note: it states facts of
+    // this session's own checkout. A main-directory session gets none —
+    // merging a delivered branch is an ordinary user request, not a
+    // standing instruction of every Git session.
+    let tail_note = metadata.checkout.as_ref().map(|checkout| {
+        format!(
             concat!(
                 "Isolated checkout: branch {} (base {}); the main project directory {} does not belong to this session. ",
                 "Before delivering changes, commit them on this branch and leave the working tree clean, then report the branch name and the full tip OID; a main-directory session performs the merge. ",
@@ -381,16 +385,8 @@ pub(crate) fn open_session_runtime(
             checkout.branch,
             checkout.base,
             project.root.display()
-        )),
-        None if project.is_git => Some(format!(
-            concat!(
-                "Merging an isolated session's branch: from this session, dispatch a current-directory worker to follow {}/session-merge.md at the project root, ",
-                "with the branch name and the delivered full tip OID in the task brief; when the branch has been accepted and has no conflicts, merge into the working tree only and check the Git state, without rerunning the branch's existing tests and without committing automatically."
-            ),
-            paths.root().display()
-        )),
-        None => None,
-    };
+        )
+    });
     context_runtime.set_workspace(workspace.root().to_path_buf(), tail_note);
     context_runtime.set_session_lineage(crate::session::session_lineage(
         &paths,
@@ -473,8 +469,6 @@ pub(crate) fn open_session_runtime(
         crate::prompt::write_grok_merge_guide(paths.root())
             .map_err(|error| reported("Grok merge guide", error))?;
     }
-    crate::prompt::write_session_merge_guide(paths.root())
-        .map_err(|error| reported("session merge guide", error))?;
     let memory_service =
         crate::memory::MemoryService::new(&paths, &project).with_session_id(&metadata.id);
     // One-time migration of the global development preference into the

@@ -120,22 +120,22 @@
           {
             "count": 1,
             "name": "运行时尾部",
-            "tokens": 79
+            "tokens": 22
           },
           {
             "count": 1,
             "name": "协议封装",
-            "tokens": 10
+            "tokens": 11
           }
         ],
         "key": "runtime",
         "label": "运行时与封装",
-        "tokens": 89
+        "tokens": 33
       }
     ],
-    "compressAt": 88855,
+    "compressAt": 88866,
     "compressionOccupancy": 0.9,
-    "estimate": 5725,
+    "estimate": 5669,
     "headroomRequests": null,
     "last": {
       "actualInput": null,
@@ -143,12 +143,12 @@
       "cachedRead": null,
       "model": "first"
     },
-    "localEstimate": 16355,
+    "localEstimate": 16195,
     "maintenance": false,
-    "occupancy": 0.0687,
-    "safetyMargin": 1145,
+    "occupancy": 0.06803,
+    "safetyMargin": 1134,
     "series": [
-      5677
+      5621
     ],
     "stale": false,
     "toolReserve": 8000,
@@ -167,7 +167,7 @@
     "maxInputTokens": 100000,
     "maxOutputTokens": 10000
   },
-  "occupancy": 0.0687,
+  "occupancy": 0.06803,
   "predictionStatus": "ready",
   "zone": "normal"
 }

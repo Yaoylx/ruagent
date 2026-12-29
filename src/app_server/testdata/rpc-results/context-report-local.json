@@ -124,22 +124,22 @@
           {
             "count": 1,
             "name": "运行时尾部",
-            "tokens": 79
+            "tokens": 22
           },
           {
             "count": 1,
             "name": "协议封装",
-            "tokens": 10
+            "tokens": 11
           }
         ],
         "key": "runtime",
         "label": "运行时与封装",
-        "tokens": 89
+        "tokens": 33
       }
     ],
-    "compressAt": 88855,
+    "compressAt": 88866,
     "compressionOccupancy": 0.9,
-    "estimate": 5725,
+    "estimate": 5669,
     "headroomRequests": null,
     "last": {
       "actualInput": null,
@@ -147,12 +147,12 @@
       "cachedRead": null,
       "model": "first"
     },
-    "localEstimate": 16355,
+    "localEstimate": 16195,
     "maintenance": false,
-    "occupancy": 0.0687,
-    "safetyMargin": 1145,
+    "occupancy": 0.06803,
+    "safetyMargin": 1134,
     "series": [
-      5677
+      5621
     ],
     "stale": false,
     "toolReserve": 8000,
@@ -177,12 +177,12 @@
       "calibration_note": "protocol default estimate at 35% of local; no valid usage sample yet",
       "calibration_status": "fixed",
       "capacity": 100000,
-      "estimate": 5677,
-      "local_estimate": 16218,
+      "estimate": 5621,
+      "local_estimate": 16058,
       "method": "utf8_json_bytes_div3_fixed_budget_v2",
-      "occupancy": 0.06813,
-      "remaining": 85187,
-      "safety_margin": 1136,
+      "occupancy": 0.06746,
+      "remaining": 85254,
+      "safety_margin": 1125,
       "tool_reserve": 8000,
       "zone": "normal"
     },
@@ -289,8 +289,8 @@
         "reference": null
       },
       {
-        "bytes": 669,
-        "estimated_tokens": 223,
+        "bytes": 189,
+        "estimated_tokens": 63,
         "name": "tail",
         "reference": null
       },
@@ -306,7 +306,7 @@
     "raw_usage": null,
     "request_hash": "<hash>",
     "request_id": "<uuid>",
-    "total_estimate": 16218,
+    "total_estimate": 16058,
     "view_revision": 0
   },
   "latest_real_user_ref": "m00001",
@@ -323,19 +323,19 @@
       "calibration_note": "protocol default estimate at 35% of local; no valid usage sample yet",
       "calibration_status": "fixed",
       "capacity": 100000,
-      "estimate": 5725,
-      "local_estimate": 16355,
+      "estimate": 5669,
+      "local_estimate": 16195,
       "method": "utf8_json_bytes_div3_fixed_budget_v2",
-      "occupancy": 0.0687,
-      "remaining": 85130,
-      "safety_margin": 1145,
+      "occupancy": 0.06803,
+      "remaining": 85197,
+      "safety_margin": 1134,
       "tool_reserve": 8000,
       "zone": "normal"
     },
     "cached_created": null,
     "cached_read": null,
     "capability_version": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "estimated_reprocess_tokens": 410,
+    "estimated_reprocess_tokens": 250,
     "first_changed_position": 2,
     "largest": [
       {
@@ -435,8 +435,8 @@
         "reference": null
       },
       {
-        "bytes": 669,
-        "estimated_tokens": 223,
+        "bytes": 189,
+        "estimated_tokens": 63,
         "name": "tail",
         "reference": null
       },
@@ -452,7 +452,7 @@
     "raw_usage": null,
     "request_hash": "<hash>",
     "request_id": "<hash>",
-    "total_estimate": 16355,
+    "total_estimate": 16195,
     "view_revision": 0
   },
   "next_preview_status": "ready",

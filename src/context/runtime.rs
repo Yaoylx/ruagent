@@ -1494,8 +1494,8 @@ impl ContextRuntime {
     }
 
     /// The workspace root plus an optional extra tail line (the isolated
-    /// checkout notice, or the merge-guide pointer of a main-directory
-    /// session). Tool descriptions and the system prompt never carry
+    /// checkout notice; a main-directory session has none). Tool
+    /// descriptions and the system prompt never carry
     /// paths; the `<runtime>` tail is the one place they appear.
     pub(crate) fn set_workspace(&mut self, root: PathBuf, tail_note: Option<String>) {
         self.workspace_root = Some(root);

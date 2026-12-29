@@ -108,7 +108,7 @@ Linux 上只能前台手动跑 `ruagent daemon`，同样未经验收。
 | 工具 | 要求 | 用于 | 依据 |
 |------|------|------|------|
 | Rust / Cargo | **≥ 1.85**（edition 2024 的最低版本） | 构建内核与 Desktop | `Cargo.toml` `edition = "2024"` |
-| Git | **≥ 2.36** 支持检出功能，**≥ 2.40** 支持合入指引 | 隔离会话（git worktree）、`session-merge.md` | `README.md` 发布说明 |
+| Git | **≥ 2.36** 支持检出功能，**≥ 2.40** 支持 Grok 合入指引 | 隔离会话（git worktree）、`grok-merge.md` | `README.md` 发布说明 |
 | Node.js | pi-acp 构建 **≥ 22.19**，claude/codex 适配器 **≥ 22**，Desktop 前端 **^20.19 或 ≥ 22.12**（Vite 8）。统一装 **Node ≥ 22.19** 即可全部满足 | worker 适配器、Desktop 构建 | 各 `package.json`/`README.md` |
 | Python | **3.10 – 3.13** | GenericAgent | `integrations/generic-agent/README.md` |
 | Xcode | 完整 Xcode（非仅 CLT） | iPhone 客户端构建（SwiftUI 宏插件需要） | `mobile/README.md` |
@@ -406,7 +406,7 @@ launchctl kickstart -k gui/$(id -u)/ru.agent.daemon
 - 升级二进制后，**先重启后台服务**（bootout 后重新 bootstrap，或桌面“正常重启”），
   再建新的隔离会话。
 - 降级前必须先删除隔离会话（v2 schema 旧二进制读不了）。
-- 检出功能要求 Git ≥ 2.36，合入指引（`$RUAGENT_HOME/session-merge.md`）要求 Git ≥ 2.40。
+- 检出功能要求 Git ≥ 2.36，Grok 合入指引（`$RUAGENT_HOME/grok-merge.md`）要求 Git ≥ 2.40。
 
 ---
 
@@ -1018,11 +1018,11 @@ sandbox = false               # 开发签名（aps-environment development）用
 | 桌面受管 prefs | `~/Library/Application Support/dev.ruagent.desktop/daemon-prefs.json` | `src/daemon/managed.rs` |
 | 协议版本 | v8（`initialize` 不匹配即拒绝） | `src/protocol.rs` |
 | 通知开关状态 | `~/.ruagent/notify-state.json`（0600，损坏则投递整体停用） | `src/notify/state.rs` |
-| Git 版本门槛 | 检出 ≥ 2.36，合入指引 ≥ 2.40 | `README.md` |
+| Git 版本门槛 | 检出 ≥ 2.36，Grok 合入指引 ≥ 2.40 | `README.md` |
 | workerRunTimeoutSecs 默认 | 21600 秒（6 小时） | `src/config.rs` |
 | pi-acp 固定组合 | pi-acp 0.0.34 / Pi 1.4.0 / ACP SDK 0.26.0 | `integrations/pi-acp/upstream.json` |
 | claude 适配器固定 | 0.117.1（SDK 0.3.341 / Claude Code 2.1.341） | `integrations/claude-agent-acp/package.json` |
 | codex 适配器固定 | 2.14.1（@openai/codex 0.177.4） | `integrations/codex-acp/package.json` |
 | GA 兼容版本 | compatibility 0.2.0 / 扩展 2.2.0 | `integrations/generic-agent/upstream.json` |
 | iOS 最低版本 | iOS 17（IPHONEOS_DEPLOYMENT_TARGET = 17.0） | `mobile/RuagentMobile.xcodeproj` |
-| 常用维护文件 | `$RUAGENT_HOME/session-merge.md`、`grok-merge.md`（配置了 grok 时自动生成） | `src/prompt.rs` |
+| 常用维护文件 | `$RUAGENT_HOME/grok-merge.md`（配置了 grok 时自动生成） | `src/prompt.rs` |

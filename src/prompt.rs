@@ -210,27 +210,6 @@ fn rules_update(rules: &str) -> String {
 }
 
 const GROK_MERGE_GUIDE: &str = include_str!("prompt/grok-merge.md");
-const SESSION_MERGE_GUIDE: &str = include_str!("prompt/session-merge.md");
-
-pub(crate) fn session_merge_guide_path(home: &std::path::Path) -> std::path::PathBuf {
-    home.join("session-merge.md")
-}
-
-/// The merge guide of isolated-session branches is written for every
-/// session, not only when one exists: the guide must already be there
-/// when the first isolated session is created by any client.
-pub(crate) fn write_session_merge_guide(home: &std::path::Path) -> std::io::Result<()> {
-    let path = session_merge_guide_path(home);
-    match std::fs::read_to_string(&path) {
-        Ok(existing) if existing == SESSION_MERGE_GUIDE => Ok(()),
-        Ok(_) => crate::persist::atomic_write(&path, SESSION_MERGE_GUIDE),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            crate::persist::atomic_write(&path, SESSION_MERGE_GUIDE)
-        }
-        Err(error) => Err(error),
-    }
-}
-
 pub(crate) fn grok_merge_guide_path(home: &std::path::Path) -> std::path::PathBuf {
     home.join("grok-merge.md")
 }

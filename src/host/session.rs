@@ -1529,6 +1529,13 @@ pub(crate) mod tests {
     /// path itself to carry meaning (e.g. a marker substring in the
     /// context file's parent) pick it; everything else uses `test_host`.
     pub(crate) fn test_host_in(root: PathBuf) -> TestFixture {
+        test_host_at(root, false)
+    }
+
+    /// `test_host_in` with the project's Git flag chosen: the identity
+    /// is recorded as a Git project without running Git, the same shape
+    /// `ProjectIdentity::from_recorded_root` gives a resumed session.
+    fn test_host_at(root: PathBuf, is_git: bool) -> TestFixture {
         use std::os::unix::fs::PermissionsExt;
         let home = root.join("home");
         let project_root = root.join("project");
@@ -1553,7 +1560,7 @@ pub(crate) mod tests {
         let paths = crate::project::RuagentPaths::from_root_for_test(home.clone());
         let fixture_paths = paths.clone();
         let project =
-            crate::project::ProjectIdentity::from_recorded_root(&project_root, false).unwrap();
+            crate::project::ProjectIdentity::from_recorded_root(&project_root, is_git).unwrap();
         let config = crate::config::AppConfig::load(
             &home.join("config.toml"),
             &project_root.join(".ruagent/config.toml"),
@@ -1597,6 +1604,39 @@ pub(crate) mod tests {
             paths: fixture_paths,
             project_root,
         }
+    }
+
+    /// A main-directory session of a Git project carries no merge
+    /// instruction in its `<runtime>` tail, and opening it writes no
+    /// session merge guide into the home: merging an isolated branch is
+    /// an ordinary user request, never a standing instruction.
+    #[tokio::test]
+    async fn main_directory_git_session_carries_no_merge_instruction() {
+        let fixture = test_host_at(
+            std::env::temp_dir().join(format!("ruagent-ut-{}", uuid::Uuid::new_v4())),
+            true,
+        );
+        let tail = fixture
+            .host
+            .context()
+            .lock()
+            .unwrap()
+            .runtime_body(&crate::context::clock::SystemClock)
+            .unwrap()
+            .text()
+            .to_owned();
+        // A fresh session's tail is the clock line and the Workspace line,
+        // nothing appended after it.
+        let lines = tail.lines().collect::<Vec<_>>();
+        assert_eq!(
+            lines.get(1..),
+            Some(&[format!("Workspace: {}", fixture.project_root.display()).as_str()][..]),
+            "no extra line after the workspace in a main-directory session: {tail}"
+        );
+        assert!(
+            !fixture.paths.root().join("session-merge.md").exists(),
+            "no session merge guide is written"
+        );
     }
 
     /// K7: the turn stamp is read at CLAIM time through the fallible
